@@ -33,3 +33,8 @@ powershell -File .\scripts\update-and-push.ps1 -Message "update: 说明"
 - 路径：`space-log/`
 - 在线：https://octo328.github.io/Octo-Graduation/space-log/
 - 录入：时间、人数、位置、使用方式、照片；时间轴查看流动
+## Space Flow（推荐）
+- 源码：`apps/space-log`（Vite + React + framer-motion + zustand）
+- 在线：https://octo328.github.io/Octo-Graduation/flow/
+- 构建：`cd apps/space-log && pnpm build`，产物同步到 `flow/`
+- 旧静态版仍保留：`/space-log/`
