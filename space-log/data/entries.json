@@ -1,0 +1,66 @@
+{
+  "title": "FLC Lab Use Log",
+  "scope": "Advanced Prototyping Lab + Electronic Lab",
+  "timezone": "Asia/Shanghai",
+  "updated": "2026-11-30",
+  "activityTypes": [
+    {"id": "prototype", "label": "原型制作", "color": "#3D8BFF"},
+    {"id": "electronics", "label": "电路/焊接", "color": "#FF8A3D"},
+    {"id": "meeting", "label": "讨论/开会", "color": "#7B61FF"},
+    {"id": "class", "label": "课程/工作坊", "color": "#12B886"},
+    {"id": "idle", "label": "空置/路过", "color": "#ADB5BD"},
+    {"id": "other", "label": "其他", "color": "#868E96"}
+  ],
+  "entries": [
+    {
+      "id": "e1",
+      "start": "2026-11-24T10:00:00+08:00",
+      "end": "2026-11-24T12:30:00+08:00",
+      "zoneId": "advanced-prototyping",
+      "people": 4,
+      "activity": "prototype",
+      "note": "小组在做结构件打样（示例，可改）",
+      "images": []
+    },
+    {
+      "id": "e2",
+      "start": "2026-11-24T14:00:00+08:00",
+      "end": "2026-11-24T17:00:00+08:00",
+      "zoneId": "electronic-lab",
+      "people": 2,
+      "activity": "electronics",
+      "note": "焊接与调试（示例）",
+      "images": []
+    },
+    {
+      "id": "e3",
+      "start": "2026-11-25T09:30:00+08:00",
+      "end": "2026-11-25T11:00:00+08:00",
+      "zoneId": "advanced-prototyping",
+      "people": 6,
+      "activity": "class",
+      "note": "上午课程占用（示例）",
+      "images": []
+    },
+    {
+      "id": "e4",
+      "start": "2026-11-25T19:00:00+08:00",
+      "end": "2026-11-25T22:00:00+08:00",
+      "zoneId": "advanced-prototyping",
+      "people": 3,
+      "activity": "prototype",
+      "note": "晚间加急（示例）",
+      "images": []
+    },
+    {
+      "id": "e5",
+      "start": "2026-11-26T13:00:00+08:00",
+      "end": "2026-11-26T16:00:00+08:00",
+      "zoneId": "electronic-lab",
+      "people": 5,
+      "activity": "meeting",
+      "note": "跨组对电路方案（示例）",
+      "images": []
+    }
+  ]
+}
