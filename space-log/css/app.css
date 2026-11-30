@@ -67,11 +67,11 @@ a { color: var(--accent); text-decoration: none; }
 .map-stage {
   position: relative; width: 100%; border-radius: 16px; overflow: hidden;
   background: #10140f; border: 1px solid var(--line);
-  aspect-ratio: 2.05 / 1; isolation: isolate;
+  aspect-ratio: 1000 / 520; isolation: isolate;
 }
 .map-stage img.map {
-  width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92;
-  filter: saturate(1.05) contrast(1.04);
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  background: #0e1210;
 }
 .zone-layer, .dot-layer { position: absolute; inset: 0; pointer-events: none; }
 .zone {
@@ -185,3 +185,18 @@ input[type="range"] {
   display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35);
 }
 .selected-line { color: var(--kv); font-size: 12px; margin: 0; }
+/* station-redraw */
+.station-redraw .station {
+  background: rgba(255,255,255,0.02) !important;
+  border: 1.5px solid rgba(255,255,255,0.0);
+}
+.station-redraw .station:hover {
+  background: rgba(255,255,255,0.10) !important;
+  border-color: rgba(255,255,255,0.55);
+}
+.station-redraw .station.active {
+  background: rgba(111,191,125,0.14) !important;
+  border-color: #b6f0c0;
+}
+.station-redraw .st-label { display: none; }
+.station-redraw .room-wash { display: none; }
