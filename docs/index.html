@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>总览 · Octo Graduation</title>
+  <link rel="stylesheet" href="./css/site.css" />
+</head>
+<body data-data-base="./data/tree.json">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <div class="brand-mark">OG</div>
+        <div>
+          Octo Graduation
+          <small>导图投影 · 双线并行</small>
+        </div>
+      </div>
+      <nav>
+        <a href="./index.html">总览</a>
+        <a href="./pages/map.html">放射导图</a>
+        <a href="./pages/fieldwork.html">访谈树</a>
+        <a href="./pages/insights.html">Insights</a>
+        <a href="./pages/system.html">系统与双线</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="kicker">Projection Hub</div>
+        <h1>毕业设计导图投影站</h1>
+        <p class="lead">
+          本站是 FigJam 灵感板的<strong>系统化投影</strong>：方便串联页面、答辩演示与版本回溯。
+          手改仍以 Figma 为主；这里强调<strong>清晰层级</strong>（只保留父子关系），避免缆绳式连线。
+        </p>
+        <div class="quote">「同一种可视程度，对不同人是完全不同的社会功能。」</div>
+        <div class="meta-row">
+          <span class="chip">宋泽灏 2353742</span>
+          <span class="chip">Future Learning Center</span>
+          <span class="chip">Phase: Discovery → Interpretation</span>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="panel">
+          <h3>双线并行</h3>
+          <div class="dual">
+            <div><strong>Figma</strong>手改、灵感、空间并置。等 MCP 额度后再自动重排。</div>
+            <div><strong>本站 / GitHub</strong>投影、叙事、多页串联。AI 可持续改文件。</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>下一步可接的网页</h3>
+          <p class="lead" style="margin:0">观察日志 · 原型实验 · Maker Faire · 中期叙事……都可作为 <code>网站/xxx</code> 新目录挂进来。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>页面入口</h2>
+      <p>先看结构，再钻内容</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="./pages/map.html">
+        <h3>放射导图</h3>
+        <p>中心主张 → 一级分支 → 二级来源 → 叶子。只画父子边。</p>
+        <span class="go">打开 →</span>
+      </a>
+      <a class="card" href="./pages/fieldwork.html">
+        <h3>访谈树</h3>
+        <p>访谈只接陈凯 / Stefano；各自内容只挂在对应父节点下。</p>
+        <span class="go">打开 →</span>
+      </a>
+      <a class="card" href="./pages/insights.html">
+        <h3>Insights</h3>
+        <p>区位、陈凯导出、Stefano 导出；仍停在调研层，不进方案。</p>
+        <span class="go">打开 →</span>
+      </a>
+      <a class="card" href="./pages/system.html">
+        <h3>系统说明</h3>
+        <p>仓库结构、双线约定、如何加下一张网页。</p>
+        <span class="go">打开 →</span>
+      </a>
+      <a class="card" href="https://www.figma.com/board/2nLWISrrHMqoqCbEd2Heih" target="_blank" rel="noopener">
+        <h3>FigJam 原板</h3>
+        <p>手改主场。本站不取代它，只做 projection。</p>
+        <span class="go">外链 →</span>
+      </a>
+      <a class="card" href="./data/tree.json">
+        <h3>数据源 tree.json</h3>
+        <p>导图的单一数据源。改这里即可更新层级页与放射投影。</p>
+        <span class="go">查看 →</span>
+      </a>
+    </div>
+  </main>
+  <footer class="footer">
+    Octo Graduation · 私有课题站点 · FigJam 手改 / 本站投影 · KV #466B4C
+  </footer>
+  <script src="./js/nav.js"></script>
+</body>
+</html>
