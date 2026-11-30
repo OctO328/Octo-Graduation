@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Space Use Log · Octo Graduation</title>
-  <meta name="description" content="Future Learning Center lab occupancy over time — map, people, activity, photos." />
+  <title>Space Use Log · Stations · Octo Graduation</title>
+  <meta name="description" content="Station-level occupancy log for Advanced Prototyping Lab and Electronic Lab." />
   <link rel="stylesheet" href="./css/app.css" />
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="eyebrow"><i></i> Field instrument · Stefano-aligned</div>
-        <h1>全时段空间使用日志</h1>
-        <p>针对 Advanced Prototyping Lab 与 Electronic Lab：记录<strong>时间 · 人数 · 位置 · 使用方式</strong>，在平面图上看到人的分布与流动，并可附现场照片。数据存在浏览器，可导出 JSON 回写 GitHub。</p>
+        <div class="eyebrow"><i></i> Station-level field instrument</div>
+        <h1>全时段空间使用 · 工位级</h1>
+        <p>在 Advanced Prototyping / Electronic 两间实验室内，按<strong>工位/桌组</strong>记录时间、人数、使用方式与照片。点击地图色块选择位置；时间轴查看人员在工位间的分布与流动。</p>
+        <p class="selected-line">当前选中：<span id="selectedReadout">—</span></p>
       </div>
       <div class="actions">
         <a class="btn ghost" href="../index.html">← 导图总览</a>
@@ -27,21 +28,22 @@
     <div class="layout">
       <section class="card">
         <div class="card-hd">
-          <h2>平面图 · 人 × 活动</h2>
+          <h2>平面图 · 工位 × 人</h2>
           <span id="clockReadout">—</span>
         </div>
         <div class="map-wrap">
           <div class="map-stage" id="mapStage">
             <img class="map" id="mapImg" alt="Labs floor map" />
-            <div class="zone-layer" id="zoneLayer"></div>
+            <div class="zone-layer" id="roomLayer"></div>
+            <div class="zone-layer" id="stationLayer"></div>
             <div class="dot-layer" id="dotLayer"></div>
           </div>
         </div>
         <div class="legend" id="legend"></div>
         <div class="timeline">
           <div class="timeline-meta">
-            <span>时间轴（拖动查看该时刻谁在哪）</span>
-            <span>步长感受：播放时 +15 min</span>
+            <span>时间轴 · 拖动查看该时刻各工位占用</span>
+            <span>播放步长 +15 min</span>
           </div>
           <input type="range" id="timeSlider" />
           <div class="ticks"><span id="tickStart"></span><span id="tickEnd"></span></div>
@@ -51,15 +53,16 @@
       <aside class="side">
         <section class="card">
           <div class="card-hd"><h2>此刻</h2><span>live slice</span></div>
-          <div class="stat-row">
+          <div class="stat-row" style="grid-template-columns:repeat(4,1fr)">
             <div class="stat"><span>人数</span><b id="statPeople">0</b></div>
-            <div class="stat"><span>占用房间</span><b id="statRooms">0</b></div>
-            <div class="stat"><span>并行事件</span><b id="statEvents">0</b></div>
+            <div class="stat"><span>工位</span><b id="statStations">0</b></div>
+            <div class="stat"><span>房间</span><b id="statRooms">0</b></div>
+            <div class="stat"><span>事件</span><b id="statEvents">0</b></div>
           </div>
         </section>
 
         <section class="card">
-          <div class="card-hd"><h2>录入观察</h2><span>core fields</span></div>
+          <div class="card-hd"><h2>录入观察</h2><span>station fields</span></div>
           <form class="form" id="entryForm">
             <div class="row2">
               <div class="field">
@@ -71,31 +74,31 @@
                 <input type="datetime-local" id="endInput" />
               </div>
             </div>
+            <div class="field">
+              <label>工位位置（也可点地图）</label>
+              <select id="stationSelect" required></select>
+            </div>
             <div class="row2">
-              <div class="field">
-                <label>位置（点地图或下拉）</label>
-                <select id="zoneSelect" required></select>
-              </div>
               <div class="field">
                 <label>人数</label>
                 <input id="peopleInput" required type="number" min="0" max="40" value="1" />
               </div>
-            </div>
-            <div class="field">
-              <label>使用方式</label>
-              <select id="activitySelect" required></select>
+              <div class="field">
+                <label>使用方式</label>
+                <select id="activitySelect" required></select>
+              </div>
             </div>
             <div class="field">
               <label>备注 / 在做什么</label>
-              <textarea id="noteInput" rows="2" placeholder="例如：打样结构件 / 焊接 / 空置但灯亮…"></textarea>
+              <textarea id="noteInput" rows="2" placeholder="例如：中央岛台打样 / 焊接台焊接 / 设备角切割…"></textarea>
             </div>
             <div class="field">
-              <label>现场照片（可多选，保存在本地浏览器）</label>
+              <label>现场照片</label>
               <input id="imageInput" type="file" accept="image/*" multiple />
             </div>
             <div class="form-actions">
-              <button class="btn primary" type="submit">保存记录</button>
-              <button class="btn" type="button" id="btnReset">恢复示例数据</button>
+              <button class="btn primary" type="submit">保存到该工位</button>
+              <button class="btn" type="button" id="btnReset">恢复示例</button>
             </div>
           </form>
         </section>
@@ -108,11 +111,9 @@
     </div>
 
     <p class="footer-note">
-      范围：平面图左上 <strong>Advanced Prototyping Lab</strong> + <strong>Electronic Lab</strong>。
-      对应 Stefano 所提：对建筑做分时段、分角色的 use plan，而不是只凭一次印象。
-      本地修改在 browser localStorage；导出 JSON 后可替换仓库 <code>space-log/data/entries.json</code> 并发布。
-      · <a href="https://github.com/OctO328/Octo-Graduation">GitHub</a>
-      · <a href="https://octo328.github.io/Octo-Graduation/">站点首页</a>
+      工位划分为调研用逻辑分区（西侧长桌 / 中央岛台 / 设备角 / 焊接台 / 调试台等），便于 use plan，不必等于物业官方命名。
+      可按现场再微调 <code>assets/map-meta.json</code> 多边形。
+      · <a href="https://octo328.github.io/Octo-Graduation/space-log/">在线地址</a>
     </p>
   </div>
   <div class="toast" id="toast"></div>
