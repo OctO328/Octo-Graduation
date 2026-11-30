@@ -1,0 +1,12 @@
+{
+  "image": "assets/labs-map-raw.png",
+  "display": "assets/labs-map.png",
+  "width": 854,
+  "height": 424,
+  "zones": [
+    {"id": "advanced-prototyping", "name": "Advanced Prototyping Lab", "name_zh": "高级原型实验室", "color": "#6f93c4",
+     "poly": [[0.02,0.06],[0.48,0.06],[0.48,0.94],[0.02,0.94]]},
+    {"id": "electronic-lab", "name": "Electronic Lab", "name_zh": "电子实验室", "color": "#e0a46a",
+     "poly": [[0.48,0.06],[0.98,0.06],[0.98,0.94],[0.48,0.94]]}
+  ]
+}
