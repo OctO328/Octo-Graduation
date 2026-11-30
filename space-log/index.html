@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Space Use Log · Stations · Octo Graduation</title>
-  <meta name="description" content="Station-level occupancy log for Advanced Prototyping Lab and Electronic Lab." />
-  <link rel="stylesheet" href="./css/app.css" />
+  <title>Space Use Log v3 · SVG · Octo Graduation</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="stylesheet" href="./css/app.20261130c.css?v=20261130c" />
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="eyebrow"><i></i> Station-level field instrument</div>
+        <div class="eyebrow"><i></i> v3 · SVG redraw · station-level</div>
         <h1>全时段空间使用 · 工位级</h1>
-        <p>平面为<strong>矢量重绘</strong>（非原图擦字）。在 Advanced Prototyping / Electronic 内按<strong>工位/桌组</strong>记录时间、人数、使用方式与照片。点击地图色块选择位置；时间轴查看人员在工位间的分布与流动。</p>
-        <p class="selected-line">当前选中：<span id="selectedReadout">—</span></p>
+        <p>平面为<strong>矢量重绘</strong>（不是原图擦字）。在 Advanced Prototyping / Electronic 内按<strong>工位/桌组</strong>记录时间、人数、使用方式与照片。若仍看到旧蓝橙糊图，请用下方「强制新版」链接或无痕窗口。</p>
+        <p class="selected-line">当前选中：<span id="selectedReadout">—</span> · build <code>20261130c</code></p>
       </div>
       <div class="actions">
         <a class="btn ghost" href="../index.html">← 导图总览</a>
+        <a class="btn ghost" href="./index.html?v=20261130c">强制新版</a>
         <button class="btn" id="btnImport" type="button">导入 JSON</button>
         <input id="importFile" type="file" accept="application/json" hidden />
         <button class="btn" id="btnExport" type="button">导出 JSON</button>
@@ -33,7 +36,7 @@
         </div>
         <div class="map-wrap">
           <div class="map-stage station-redraw" id="mapStage">
-            <img class="map" id="mapImg" alt="Labs floor map" />
+            <img class="map" id="mapImg" alt="Labs SVG plan" />
             <div class="zone-layer" id="roomLayer"></div>
             <div class="zone-layer" id="stationLayer"></div>
             <div class="dot-layer" id="dotLayer"></div>
@@ -111,12 +114,11 @@
     </div>
 
     <p class="footer-note">
-      工位划分为调研用逻辑分区（西侧长桌 / 中央岛台 / 设备角 / 焊接台 / 调试台等），便于 use plan，不必等于物业官方命名。
-      可按现场再微调 <code>assets/map-meta.json</code> 多边形。
-      · <a href="https://octo328.github.io/Octo-Graduation/space-log/">在线地址</a>
+      版本 <strong>20261130c</strong>：矢量平面 + 工位级点击。若标题仍是「全时段空间使用日志」且地图是糊的蓝橙块，说明浏览器缓存未刷新。
+      请打开：<a href="./?v=20261130c">./?v=20261130c</a>
     </p>
   </div>
   <div class="toast" id="toast"></div>
-  <script src="./js/app.js"></script>
+  <script src="./js/app.20261130c.js?v=20261130c"></script>
 </body>
 </html>
