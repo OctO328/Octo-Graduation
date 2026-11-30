@@ -29,3 +29,7 @@ powershell -File .\scripts\update-and-push.ps1 -Message "update: 说明"
 - 根目录 `index.html` + `css/` `js/` `pages/` `data/` → Pages 直接发布
 - `.nojekyll` 保证静态资源不被 Jekyll 过滤
 - `导图/` 保留作编辑备份源
+## Space Use Log
+- 路径：`space-log/`
+- 在线：https://octo328.github.io/Octo-Graduation/space-log/
+- 录入：时间、人数、位置、使用方式、照片；时间轴查看流动
