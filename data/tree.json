@@ -7,7 +7,7 @@
     "figma": "https://www.figma.com/board/2nLWISrrHMqoqCbEd2Heih",
     "site": "https://octo328.github.io/Octo-Graduation/",
     "updated": "2026-11-30",
-    "note": "FigJam 手改主场；本站为层级投影。只保留父子关系。已并入 Week11 Review 对本人课题有用的部分，邻题已降级标注。"
+    "note": "FigJam 手改主场；本站为层级投影。Stefano 材料以个人会谈录音为准，班级 Week11 Review 汇总不采用。"
   },
   "center": {
     "id": "center",
@@ -38,15 +38,14 @@
           "id": "stefano",
           "title": "Stefano Maffei · POLI.factory",
           "kind": "source",
-          "meta": "阜新路281 · ~22min + Week11",
+          "meta": "阜新路281 · ~22min · 个人录音",
           "children": [
             { "id": "st-public", "title": "公私是活动状态", "body": "private 因活动临时成立，不是地契意义上的属于我。", "kind": "phenomenon" },
-            { "id": "st-method", "title": "方法债 · 扩视角", "body": "ideal types；含保安等其他主角；对齐 real use plan；继续调查边界两侧体验。", "kind": "spark" },
+            { "id": "st-method", "title": "方法债 · 扩视角", "body": "ideal types；含保安等其他主角；对齐 real use plan；勿只靠自己的体感。", "kind": "spark" },
             { "id": "st-rhythm", "title": "建筑有时间节奏", "body": "早/午/夜光·人·温会改写安全与舒适；必须 contextual。", "kind": "phenomenon" },
             { "id": "st-strategy", "title": "两条策略（灵感）", "body": "环境可重构的“盾” vs 随身伪装/隐身；先定主价值，别做瑞士军刀。", "kind": "lit" },
             { "id": "st-timebank", "title": "Time bank / 信号", "body": "时长配额、剩余显示、红绿与灯光赶人；无声公共控制。", "kind": "claim" },
-            { "id": "st-modular", "title": "可调/模块化边界（原则候选）", "body": "Week11：边界传达开放/保护/邀请/排斥；可调边界让使用者决定可见度与配置。仍是原则，不是定案产品。", "kind": "claim" },
-            { "id": "st-entry", "title": "潜在用户的进入门槛", "body": "Week11 补强：路人好奇、内部暴露之外，还有人觉得空间陌生/不欢迎/不敢进。三边体验都要查。", "kind": "tension" }
+            { "id": "st-situated", "title": "Situated · 1–2 空间", "body": "概念可宽，方案只落摸得清的具体空间；不是 good-for-all 产品。", "kind": "claim" }
           ]
         }
       ]
@@ -75,8 +74,7 @@
           "children": [
             { "id": "m-glass", "title": "同一扇玻璃", "body": "张力仍在；路径是信号+时段，不是先改可视硬件。", "kind": "claim" },
             { "id": "m-distance", "title": "区位数字中性", "body": "社会功能取决于谁站在过道哪一侧。", "kind": "spark" },
-            { "id": "m-spectrum", "title": "边界距离谱（未定案）", "body": "工作台—过道—观看距—触碰距。", "kind": "spark" },
-            { "id": "m-principle", "title": "中心原则草稿", "body": "临时边界要完成的社会功能：调节可见/保护/进入/时间归属；用可逆、使用者可操作的家具尺度手段，而非永久隔断。", "kind": "claim" }
+            { "id": "m-spectrum", "title": "边界距离谱（未定案）", "body": "工作台—过道—观看距—触碰距。", "kind": "spark" }
           ]
         }
       ]
@@ -112,9 +110,8 @@
           "children": [
             { "id": "ins-i", "title": "Insight I", "body": "主轴从“地是谁的/透不透”→状态多久、何时结束、如何被读取。", "kind": "spark" },
             { "id": "ins-j", "title": "Insight J", "body": "时间配额·环境信号·盾/隐身仍是研究线索，不是定案。", "kind": "spark" },
-            { "id": "ins-k", "title": "Insight K", "body": "他在帮收窄 research path，不是给可售产品。", "kind": "spark" },
-            { "id": "ins-bias", "title": "自我中心风险", "body": "你的被看烦躁≠所有人需求结构；需分型。", "kind": "tension" },
-            { "id": "ins-testable", "title": "Insight L · 可测化", "body": "Week11 通用：先钉 outcome/principle，再做一个小原型测原则；可视化=制作，不只是效果图。", "kind": "spark" }
+            { "id": "ins-k", "title": "Insight K", "body": "收窄到情境化路径，不是给可售通用产品。", "kind": "spark" },
+            { "id": "ins-bias", "title": "自我中心风险", "body": "你的被看烦躁≠所有人需求结构；需分型。", "kind": "tension" }
           ]
         }
       ]
@@ -146,9 +143,8 @@
           "title": "开题批次",
           "kind": "topic",
           "children": [
-            { "id": "non-user", "title": "非使用者 / 路人", "body": "看见有人工作使我安心与振奋；也可能好奇凝视。", "kind": "observe" },
+            { "id": "non-user", "title": "非使用者", "body": "看见有人工作使我安心与振奋。", "kind": "observe" },
             { "id": "user", "title": "使用者", "body": "反复被观看烦躁；半成品需要保护。", "kind": "tension" },
-            { "id": "would-be", "title": "潜在进入者", "body": "空间陌生、规范不清、觉得不欢迎→不敢进。Week11 强调的第三边。", "kind": "tension" },
             { "id": "glass", "title": "同一扇玻璃", "body": "外面要生机，里面要保护。", "kind": "tension" },
             { "id": "wip", "title": "半成品困境", "body": "误触/被扔/被当完成品；时间改写意义。", "kind": "phenomenon" }
           ]
@@ -162,15 +158,13 @@
       "children": [
         {
           "id": "next",
-          "title": "仍属调研 · 可行动",
+          "title": "仍属调研",
           "kind": "topic",
           "children": [
             { "id": "ib-mf", "title": "Maker Faire 待写入", "body": "占用、围观、展示与保护如何同时发生。", "kind": "gray" },
             { "id": "ib-verify", "title": "待验证 · 分时段", "body": "安全/舒适是否随时间改写？信号是否被读懂？", "kind": "gray" },
-            { "id": "ib-observe", "title": "观察表补字段", "body": "到离时间、剩余可感知信息、进入犹豫、三边角色。", "kind": "gray" },
-            { "id": "ib-proto", "title": "一个小实验（未开做）", "body": "选 1 个 FLC 空间 + 1 个可调边界假设 → 物/空间小测；测原则不是测社区 App。", "kind": "gray" },
-            { "id": "ib-neighbor", "title": "邻题已降级", "body": "Week11 的社区 service system / 入门认证 / 声音主线：仅作对照，不并入本课题一级 hub。", "kind": "gray" },
-            { "id": "ib-next", "title": "下一步清单", "body": "英国图尺寸 · lab 实测 · 原则一句话定稿草稿 · 不进方案细化。", "kind": "gray" }
+            { "id": "ib-observe", "title": "观察表补字段", "body": "到离时间、剩余可感知信息、多角色视角。", "kind": "gray" },
+            { "id": "ib-next", "title": "下一步清单", "body": "英国图尺寸 · lab 实测 · 时间维证据加厚 · 不进方案细化。", "kind": "gray" }
           ]
         }
       ]
