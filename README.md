@@ -1,33 +1,31 @@
 # Octo Graduation
 
-私有课题站点：[OctO328/Octo-Graduation](https://github.com/OctO328/Octo-Graduation)
+毕业设计网页投影（公开仓库，可直接打开）。
 
-FigJam 手改 · 本仓库网页投影，可持续 push 更新。
+## 在线打开（GitHub Pages）
 
-## 怎么看网页
+**https://octo328.github.io/Octo-Graduation/**
 
-1. **本地**（推荐开发时）
-   ```powershell
-   cd 导图
-   python -m http.server 8765
-   ```
-   http://127.0.0.1:8765/
+| 页面 | 链接 |
+| --- | --- |
+| 总览 | https://octo328.github.io/Octo-Graduation/ |
+| 放射导图 | https://octo328.github.io/Octo-Graduation/pages/map.html |
+| 访谈树 | https://octo328.github.io/Octo-Graduation/pages/fieldwork.html |
+| Insights | https://octo328.github.io/Octo-Graduation/pages/insights.html |
+| 系统说明 | https://octo328.github.io/Octo-Graduation/pages/system.html |
 
-2. **GitHub Pages 在线**（开启后）
-   https://octo328.github.io/Octo-Graduation/
+仓库：https://github.com/OctO328/Octo-Graduation
 
-3. **仓库页**只是代码，不是渲染站点：
-   https://github.com/OctO328/Octo-Graduation
+## 怎么更新到网上
 
-## 怎么持续更新到 GitHub
+改根目录网页文件（或先改 `导图/` 再复制），然后：
+
 ```powershell
 cd "D:\大四作业\毕业设计\工作台\codex\网站"
-powershell -File .\scripts\update-and-push.ps1 -Message "update: 你的说明"
+powershell -File .\scripts\update-and-push.ps1 -Message "update: 说明"
 ```
-会：同步 导图→docs → commit → push。
 
-## 目录
-- `导图/` 编辑这里
-- `docs/` Pages 发布（勿手改，用脚本同步）
-- `scripts/update-and-push.ps1`
-- `如何更新.md`
+## 结构（对齐 rolo-feed）
+- 根目录 `index.html` + `css/` `js/` `pages/` `data/` → Pages 直接发布
+- `.nojekyll` 保证静态资源不被 Jekyll 过滤
+- `导图/` 保留作编辑备份源
