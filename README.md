@@ -1,47 +1,31 @@
 # Octo Graduation
 
+毕业设计网页投影（公开仓库，可直接打开）。
 
-## 结构
+## 在线打开（GitHub Pages）
 
-```
-网站/
-  导图/     ← 第一张网：调研思维导图投影
-  （后续可加：观察日志、原型实验、中期叙事…）
-```
+**https://octo328.github.io/Octo-Graduation/**
 
-## 导图站
-
-路径：`导图/`
-
-| 页面 | 作用 |
+| 页面 | 链接 |
 | --- | --- |
-| `index.html` | 总览与入口 |
-| `pages/map.html` | 放射导图投影（父子边） |
-| `pages/fieldwork.html` | 访谈树层级阅读 |
-| `pages/insights.html` | Insights 投影 |
-| `pages/system.html` | 双线与扩展约定 |
-| `data/tree.json` | **单一数据源** |
+| 总览 | https://octo328.github.io/Octo-Graduation/ |
+| 放射导图 | https://octo328.github.io/Octo-Graduation/pages/map.html |
+| 访谈树 | https://octo328.github.io/Octo-Graduation/pages/fieldwork.html |
+| Insights | https://octo328.github.io/Octo-Graduation/pages/insights.html |
+| 系统说明 | https://octo328.github.io/Octo-Graduation/pages/system.html |
 
-## 本地预览
+仓库：https://github.com/OctO328/Octo-Graduation
 
-`tree.json` 需通过 HTTP 加载。在 `导图/` 目录：
+## 怎么更新到网上
 
-```bash
-# Python
-python -m http.server 8765
+改根目录网页文件（或先改 `导图/` 再复制），然后：
 
-# 或 Node
-npx --yes serve -p 8765
+```powershell
+cd "D:\大四作业\毕业设计\工作台\codex\网站"
+powershell -File .\scripts\update-and-push.ps1 -Message "update: 说明"
 ```
 
-浏览器打开：http://localhost:8765/
-
-## FigJam
-
-https://www.figma.com/board/2nLWISrrHMqoqCbEd2Heih
-
-## 约定
-
-- 叶子只挂在父节点下（访谈 → 陈凯/Stefano → 内容）
-- 本站暂不写「设计方案 / 原型细节」页（调研未到）
-- KV：`#466B4C`
+## 结构（对齐 rolo-feed）
+- 根目录 `index.html` + `css/` `js/` `pages/` `data/` → Pages 直接发布
+- `.nojekyll` 保证静态资源不被 Jekyll 过滤
+- `导图/` 保留作编辑备份源
