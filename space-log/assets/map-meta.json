@@ -3,10 +3,102 @@
   "display": "assets/labs-map.png",
   "width": 854,
   "height": 424,
-  "zones": [
-    {"id": "advanced-prototyping", "name": "Advanced Prototyping Lab", "name_zh": "高级原型实验室", "color": "#6f93c4",
-     "poly": [[0.02,0.06],[0.48,0.06],[0.48,0.94],[0.02,0.94]]},
-    {"id": "electronic-lab", "name": "Electronic Lab", "name_zh": "电子实验室", "color": "#e0a46a",
-     "poly": [[0.48,0.06],[0.98,0.06],[0.98,0.94],[0.48,0.94]]}
+  "rooms": [
+    {
+      "id": "advanced-prototyping",
+      "name": "Advanced Prototyping Lab",
+      "name_zh": "高级原型实验室",
+      "color": "#6f93c4",
+      "bounds": [0.02, 0.06, 0.48, 0.94]
+    },
+    {
+      "id": "electronic-lab",
+      "name": "Electronic Lab",
+      "name_zh": "电子实验室",
+      "color": "#e0a46a",
+      "bounds": [0.48, 0.06, 0.98, 0.94]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ap-door",
+      "roomId": "advanced-prototyping",
+      "name": "入口/过道侧",
+      "name_zh": "入口带",
+      "kind": "circulation",
+      "poly": [[0.04,0.72],[0.22,0.72],[0.22,0.92],[0.04,0.92]]
+    },
+    {
+      "id": "ap-bench-a",
+      "roomId": "advanced-prototyping",
+      "name": "西侧长桌 A",
+      "name_zh": "西侧工位 A",
+      "kind": "bench",
+      "poly": [[0.04,0.12],[0.22,0.12],[0.22,0.68],[0.04,0.68]]
+    },
+    {
+      "id": "ap-bench-b",
+      "roomId": "advanced-prototyping",
+      "name": "中央岛台 B",
+      "name_zh": "中央工位 B",
+      "kind": "bench",
+      "poly": [[0.24,0.18],[0.36,0.18],[0.36,0.70],[0.24,0.70]]
+    },
+    {
+      "id": "ap-machine",
+      "roomId": "advanced-prototyping",
+      "name": "设备/加工角",
+      "name_zh": "设备角",
+      "kind": "machine",
+      "poly": [[0.37,0.12],[0.47,0.12],[0.47,0.55],[0.37,0.55]]
+    },
+    {
+      "id": "ap-collab",
+      "roomId": "advanced-prototyping",
+      "name": "协作/讨论角",
+      "name_zh": "讨论角",
+      "kind": "collab",
+      "poly": [[0.28,0.72],[0.47,0.72],[0.47,0.92],[0.28,0.92]]
+    },
+    {
+      "id": "el-door",
+      "roomId": "electronic-lab",
+      "name": "入口/过道侧",
+      "name_zh": "入口带",
+      "kind": "circulation",
+      "poly": [[0.50,0.72],[0.68,0.72],[0.68,0.92],[0.50,0.92]]
+    },
+    {
+      "id": "el-bench-a",
+      "roomId": "electronic-lab",
+      "name": "西侧焊接台",
+      "name_zh": "焊接工位 A",
+      "kind": "bench",
+      "poly": [[0.50,0.12],[0.68,0.12],[0.68,0.68],[0.50,0.68]]
+    },
+    {
+      "id": "el-bench-b",
+      "roomId": "electronic-lab",
+      "name": "东侧调试台",
+      "name_zh": "调试工位 B",
+      "kind": "bench",
+      "poly": [[0.70,0.12],[0.88,0.12],[0.88,0.68],[0.70,0.68]]
+    },
+    {
+      "id": "el-storage",
+      "roomId": "electronic-lab",
+      "name": "器件/储物",
+      "name_zh": "器件柜区",
+      "kind": "storage",
+      "poly": [[0.89,0.12],[0.97,0.12],[0.97,0.55],[0.89,0.55]]
+    },
+    {
+      "id": "el-collab",
+      "roomId": "electronic-lab",
+      "name": "讨论/示教",
+      "name_zh": "讨论角",
+      "kind": "collab",
+      "poly": [[0.70,0.72],[0.97,0.72],[0.97,0.92],[0.70,0.92]]
+    }
   ]
 }
