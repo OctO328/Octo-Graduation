@@ -1,0 +1,32 @@
+{
+  "mode": "svg",
+  "image": "assets/labs-plan.20261130d.svg",
+  "width": 1000,
+  "height": 520,
+  "rooms": [
+    {"id": "advanced-prototyping", "name": "Advanced Prototyping Lab", "name_zh": "高级原型实验室", "color": "#6f93c4", "bounds": [0.048, 0.092, 0.488, 0.842]},
+    {"id": "electronic-lab", "name": "Electronic Lab", "name_zh": "电子实验室", "color": "#e0a46a", "bounds": [0.512, 0.092, 0.952, 0.842]}
+  ],
+  "stations": [
+    {"id": "ap-bench-a", "roomId": "advanced-prototyping", "name_zh": "西侧工位 A", "kind": "bench",
+      "poly": [[0.072,0.231],[0.182,0.231],[0.182,0.712],[0.072,0.712]]},
+    {"id": "ap-bench-b", "roomId": "advanced-prototyping", "name_zh": "中央岛台 B", "kind": "bench",
+      "poly": [[0.210,0.279],[0.330,0.279],[0.330,0.683],[0.210,0.683]]},
+    {"id": "ap-machine", "roomId": "advanced-prototyping", "name_zh": "设备角", "kind": "machine",
+      "poly": [[0.360,0.231],[0.460,0.231],[0.460,0.519],[0.360,0.519]]},
+    {"id": "ap-collab", "roomId": "advanced-prototyping", "name_zh": "讨论角", "kind": "collab",
+      "poly": [[0.250,0.702],[0.460,0.702],[0.460,0.808],[0.250,0.808]]},
+    {"id": "ap-door", "roomId": "advanced-prototyping", "name_zh": "入口带", "kind": "circulation",
+      "poly": [[0.175,0.820],[0.280,0.820],[0.280,0.860],[0.175,0.860]]},
+    {"id": "el-bench-a", "roomId": "electronic-lab", "name_zh": "焊接工位 A", "kind": "bench",
+      "poly": [[0.540,0.231],[0.670,0.231],[0.670,0.712],[0.540,0.712]]},
+    {"id": "el-bench-b", "roomId": "electronic-lab", "name_zh": "调试工位 B", "kind": "bench",
+      "poly": [[0.700,0.231],[0.830,0.231],[0.830,0.712],[0.700,0.712]]},
+    {"id": "el-storage", "roomId": "electronic-lab", "name_zh": "器件柜区", "kind": "storage",
+      "poly": [[0.860,0.231],[0.930,0.231],[0.930,0.519],[0.860,0.519]]},
+    {"id": "el-collab", "roomId": "electronic-lab", "name_zh": "讨论/示教", "kind": "collab",
+      "poly": [[0.700,0.702],[0.930,0.702],[0.930,0.808],[0.700,0.808]]},
+    {"id": "el-door", "roomId": "electronic-lab", "name_zh": "入口带", "kind": "circulation",
+      "poly": [[0.590,0.820],[0.700,0.820],[0.700,0.860],[0.590,0.860]]}
+  ]
+}

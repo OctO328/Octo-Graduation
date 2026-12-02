@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Use Log v4 · Motion · Octo Graduation</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="stylesheet" href="./css/app.20261130d.css?v=20261130d" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow"><i></i> v4 · enter/exit motion</div>
+        <h1>全时段空间使用 · 工位级</h1>
+        <p>圆点有稳定身份：时间推进时从<strong>入口走入工位</strong>，离开时<strong>走回入口再消失</strong>，不再整表闪烁重绘。拖动时间轴或点「播放流动」查看。</p>
+        <p class="selected-line">当前选中：<span id="selectedReadout">—</span> · build <code>20261130d</code></p>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="../index.html">← 导图总览</a>
+        <a class="btn ghost" href="./?v=20261130d">强制新版</a>
+        <button class="btn" id="btnImport" type="button">导入 JSON</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+        <button class="btn" id="btnExport" type="button">导出 JSON</button>
+        <button class="btn primary" id="btnPlay" type="button">播放流动</button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="card">
+        <div class="card-hd"><h2>平面图 · 流动</h2><span id="clockReadout">—</span></div>
+        <div class="map-wrap">
+          <div class="map-stage station-redraw" id="mapStage">
+            <img class="map" id="mapImg" alt="Labs SVG plan" />
+            <div class="zone-layer" id="roomLayer"></div>
+            <div class="zone-layer" id="stationLayer"></div>
+            <div class="dot-layer" id="dotLayer"></div>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="timeline">
+          <div class="timeline-meta"><span>时间轴</span><span>播放约 18 分钟 / 秒</span></div>
+          <input type="range" id="timeSlider" />
+          <div class="ticks"><span id="tickStart"></span><span id="tickEnd"></span></div>
+        </div>
+      </section>
+      <aside class="side">
+        <section class="card">
+          <div class="card-hd"><h2>此刻</h2><span>live</span></div>
+          <div class="stat-row" style="grid-template-columns:repeat(4,1fr)">
+            <div class="stat"><span>人数</span><b id="statPeople">0</b></div>
+            <div class="stat"><span>工位</span><b id="statStations">0</b></div>
+            <div class="stat"><span>房间</span><b id="statRooms">0</b></div>
+            <div class="stat"><span>事件</span><b id="statEvents">0</b></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-hd"><h2>录入观察</h2><span>station</span></div>
+          <form class="form" id="entryForm">
+            <div class="row2">
+              <div class="field"><label>开始时间</label><input required type="datetime-local" id="startInput" /></div>
+              <div class="field"><label>结束时间</label><input type="datetime-local" id="endInput" /></div>
+            </div>
+            <div class="field"><label>工位位置</label><select id="stationSelect" required></select></div>
+            <div class="row2">
+              <div class="field"><label>人数</label><input id="peopleInput" required type="number" min="0" max="40" value="1" /></div>
+              <div class="field"><label>使用方式</label><select id="activitySelect" required></select></div>
+            </div>
+            <div class="field"><label>备注</label><textarea id="noteInput" rows="2"></textarea></div>
+            <div class="field"><label>照片</label><input id="imageInput" type="file" accept="image/*" multiple /></div>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">保存</button>
+              <button class="btn" type="button" id="btnReset">恢复示例</button>
+            </div>
+          </form>
+        </section>
+        <section class="card">
+          <div class="card-hd"><h2>记录列表</h2><span>newest</span></div>
+          <div class="list" id="entryList"></div>
+        </section>
+      </aside>
+    </div>
+    <p class="footer-note">v4 动效：进入/离开沿入口路径缓动。请用 <a href="./?v=20261130d">?v=20261130d</a> 打开避免缓存。</p>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="./js/app.20261130d.js?v=20261130d"></script>
+</body>
+</html>
