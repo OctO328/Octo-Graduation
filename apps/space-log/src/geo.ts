@@ -35,6 +35,14 @@ export function slotInStation(st: Station, index: number, total: number) {
   return { x, y };
 }
 
+/** Door / circulation station used when agents walk in or out. */
 export function doorId(roomId: string) {
-  return roomId === "electronic-lab" ? "el-door" : "ap-door";
+  if (roomId === "site" || roomId === "electronic-lab") return "el-door";
+  return "ap-door";
+}
+
+export function normalizeRoomId(roomId?: string) {
+  if (!roomId) return "workshop";
+  if (roomId === "advanced-prototyping" || roomId === "electronic-lab") return "workshop";
+  return roomId;
 }

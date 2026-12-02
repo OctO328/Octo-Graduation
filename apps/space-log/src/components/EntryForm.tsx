@@ -128,7 +128,7 @@ export function EntryForm({ editing, onDone }: { editing?: Entry | null; onDone?
         <input type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} />
       </label>
       <button className="btn primary" type="submit">
-        {editing ? "更新记录" : "保存（人会从入口走入）"}
+        {editing ? "更新" : "保存"}
       </button>
     </form>
   );

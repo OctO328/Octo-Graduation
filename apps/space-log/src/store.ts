@@ -2,18 +2,29 @@ import { create } from "zustand";
 import type { Agent, Entry, LogData, MapMeta } from "./types";
 import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
+import { normalizeRoomId } from "./geo";
 
-const LS_KEY = "octo-flow-v2-presence";
+const LS_KEY = "octo-flow-v5-lineplan";
+
+const STATION_FALLBACK: Record<string, string> = {
+  // keep known ids; map anything unknown to a safe bench
+};
 
 function migrate(e: Entry): Entry {
-  if (e.stationId) return e;
-  if (e.zoneId === "electronic-lab") {
-    return { ...e, roomId: "electronic-lab", stationId: "el-bench-a" };
+  const stationId = e.stationId || (e.zoneId === "electronic-lab" ? "el-bench-a" : "ap-bench-b");
+  let roomId = e.roomId || "";
+  if (roomId === "advanced-prototyping") roomId = "workshop";
+  if (roomId === "electronic-lab") {
+    // site-facing stations stay on site; benches stay workshop
+    roomId =
+      stationId === "el-collab" || stationId === "el-door" ? "site" : "workshop";
   }
+  if (!roomId) roomId = normalizeRoomId(e.roomId);
+  const known = (mapMeta as MapMeta).stations.some((s) => s.id === stationId);
   return {
     ...e,
-    roomId: e.roomId || "advanced-prototyping",
-    stationId: e.stationId || "ap-bench-b",
+    roomId,
+    stationId: known ? stationId : STATION_FALLBACK[stationId] || "ap-bench-b",
   };
 }
 
@@ -28,7 +39,7 @@ function loadData(): LogData {
   } catch {
     /* ignore */
   }
-  const d = seed as LogData;
+  const d = structuredClone(seed) as LogData;
   d.entries = (d.entries || []).map(migrate);
   return d;
 }
@@ -85,10 +96,11 @@ export const useStore = create<Store>((set, get) => {
     },
     upsertEntry: (e) => {
       const cur = get().data;
-      const exists = cur.entries.some((x) => x.id === e.id);
+      const entry = migrate(e);
+      const exists = cur.entries.some((x) => x.id === entry.id);
       const entries = exists
-        ? cur.entries.map((x) => (x.id === e.id ? e : x))
-        : [...cur.entries, e];
+        ? cur.entries.map((x) => (x.id === entry.id ? entry : x))
+        : [...cur.entries, entry];
       set({ data: { ...cur, entries } });
       get().persist();
     },
@@ -106,9 +118,9 @@ export const useStore = create<Store>((set, get) => {
     },
     resetData: () => {
       localStorage.removeItem(LS_KEY);
-      const d = seed as LogData;
+      const d = structuredClone(seed) as LogData;
       d.entries = (d.entries || []).map(migrate);
-      set({ data: structuredClone(d) });
+      set({ data: d });
       const r = rangeOf(d.entries);
       set({ t: r.min + (r.max - r.min) * 0.35 });
     },
@@ -126,10 +138,8 @@ export const useStore = create<Store>((set, get) => {
       const types = get().data.activityTypes;
       const list: Agent[] = [];
       for (const e of act) {
-        const color =
-          types.find((a) => a.id === e.activity)?.color || "#868E96";
-        const label =
-          types.find((a) => a.id === e.activity)?.label || e.activity;
+        const color = types.find((a) => a.id === e.activity)?.color || "#5A6570";
+        const label = types.find((a) => a.id === e.activity)?.label || e.activity;
         const n = Math.max(0, Math.min(14, Number(e.people) || 0));
         const st = get().meta.stations.find((s) => s.id === e.stationId);
         for (let i = 0; i < n; i++) {
@@ -137,11 +147,11 @@ export const useStore = create<Store>((set, get) => {
             id: `${e.id}#${i}`,
             entryId: e.id,
             stationId: e.stationId,
-            roomId: e.roomId || st?.roomId || "advanced-prototyping",
+            roomId: e.roomId || st?.roomId || "workshop",
             color,
             index: i,
             total: n,
-            label: `${e.stationId} · ${label}`,
+            label: `${st?.name_zh || e.stationId} · ${label}`,
           });
         }
       }

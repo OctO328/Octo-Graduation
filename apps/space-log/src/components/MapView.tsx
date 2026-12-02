@@ -17,7 +17,7 @@ export function MapView() {
 
   return (
     <div className="map-stage">
-      <img className="map-img" src={planUrl} alt="Lab plan" draggable={false} />
+      <img className="map-img" src={planUrl} alt="实验室平面线稿" draggable={false} />
       <div className="overlay">
         {meta.stations.map((st) => {
           const b = polyBox(st.poly);
@@ -26,7 +26,11 @@ export function MapView() {
             <button
               key={st.id}
               type="button"
-              className={"station" + (selected === st.id ? " active" : "")}
+              className={
+                "station" +
+                (st.kind === "circulation" ? " circulation" : "") +
+                (selected === st.id ? " active" : "")
+              }
               style={{
                 left: `${b.left * 100}%`,
                 top: `${b.top * 100}%`,
@@ -34,6 +38,7 @@ export function MapView() {
                 height: `${b.height * 100}%`,
               }}
               onClick={() => setSelected(st.id)}
+              aria-label={st.name_zh}
               title={st.name_zh}
             >
               {n > 0 && <span className="badge">{n}</span>}

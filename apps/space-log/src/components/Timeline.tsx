@@ -4,7 +4,7 @@ import { useStore } from "../store";
 function fmt(ts: number) {
   const d = new Date(ts);
   const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
 export function Timeline() {
@@ -25,7 +25,8 @@ export function Timeline() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      let next = useStore.getState().t + dt * 20 * 60 * 1000; // 20 min / sec
+      // Scrub is interruptible: playing flag cleared on range input
+      let next = useStore.getState().t + dt * 20 * 60 * 1000;
       const r = useStore.getState().range();
       if (next > r.max) next = r.min;
       setT(next);
@@ -41,10 +42,10 @@ export function Timeline() {
         <span>{fmt(t)}</span>
         <button
           type="button"
-          className={"btn " + (playing ? "" : "primary")}
+          className={"btn" + (playing ? "" : " primary")}
           onClick={() => setPlaying(!playing)}
         >
-          {playing ? "暂停流动" : "播放流动"}
+          {playing ? "暂停" : "播放"}
         </button>
       </div>
       <input
@@ -52,10 +53,12 @@ export function Timeline() {
         min={min}
         max={max}
         value={Math.min(max, Math.max(min, t))}
+        aria-label="时间轴"
         onChange={(e) => {
           setPlaying(false);
           setT(Number(e.target.value));
         }}
+        onPointerDown={() => setPlaying(false)}
       />
       <div className="ticks">
         <span>{fmt(min)}</span>

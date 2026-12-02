@@ -1,0 +1,77 @@
+{
+  "source": "C:\\Users\\64468\\Desktop\\lab.blend",
+  "blender_version": "5.1.1",
+  "units_in_blend": "METRIC meters as stored; do not treat numbers as real-world meters on the website",
+  "user_nominal_length_m": 15,
+  "note": "User said the space is about 15m on the long side. Website should use proportion only, not real lengths. Ignore the oversized Default-material extent as a map frame.",
+  "frame_source": "detail",
+  "detail_face_count": 45063,
+  "detail_box": {
+    "min": [
+      -1059.4300537109375,
+      287.57958984375,
+      -4.922040939331055
+    ],
+    "max": [
+      -955.483642578125,
+      505.0306091308594,
+      52.570552825927734
+    ]
+  },
+  "detail_span": [
+    103.9464111328125,
+    217.45101928710938,
+    57.49259376525879
+  ],
+  "curve_box": {
+    "min": [
+      -1037.0875244140625,
+      -280.6486511230469,
+      -8.979092672234401e-05
+    ],
+    "max": [
+      2708.5869140625,
+      1189.3167724609375,
+      9.773316383361816
+    ]
+  },
+  "curve_span": [
+    3745.6744384765625,
+    1469.9654235839844,
+    9.773406174288539
+  ],
+  "curve_polyline_count": 15600,
+  "curve_polylines_in_frame": 37,
+  "frame_box": {
+    "min": [
+      -1065.6668383789063,
+      274.53252868652345,
+      -4.922040939331055
+    ],
+    "max": [
+      -949.2468579101562,
+      518.077670288086,
+      52.570552825927734
+    ]
+  },
+  "frame_span": [
+    116.41998046875005,
+    243.54514160156253,
+    57.49259376525879
+  ],
+  "outputs": {
+    "site_plan_svg": "D:\\grok_bot\\lab-plan\\site-plan.svg",
+    "site_plan_curves_all_svg": "D:\\grok_bot\\lab-plan\\site-plan-curves-all.svg",
+    "lab_plan_png": "D:\\grok_bot\\lab-plan\\lab-plan.png",
+    "lab_detail_plan_png": "D:\\grok_bot\\lab-plan\\lab-detail-plan.png"
+  },
+  "svg_counts": {
+    "all": 15600,
+    "framed": 37
+  },
+  "orientation": "Rotated 90 degrees clockwise on 2026-12-02 15:00 Asia/Shanghai, as requested by the user. Unrotated originals are in D:\\grok_bot\\lab-plan\\unrotated-backup\\.",
+  "image_size_px_after_rotation": [
+    3600,
+    1720
+  ]
+}

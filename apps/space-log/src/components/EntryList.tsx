@@ -6,7 +6,7 @@ import { EntryForm } from "./EntryForm";
 function fmt(iso: string) {
   const d = new Date(iso);
   const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
 export function EntryList() {
@@ -39,7 +39,7 @@ export function EntryList() {
         <div className="edit-box">
           <EntryForm editing={editing} onDone={() => setEditing(null)} />
           <button type="button" className="btn" onClick={() => setEditing(null)}>
-            取消编辑
+            取消
           </button>
         </div>
       )}
@@ -52,9 +52,9 @@ export function EntryList() {
                 {label(e.stationId)} · {actLabel(e.activity)} · {e.people}人
               </h3>
               <p>
-                {fmt(e.start)} → {fmt(e.end || e.start)}
+                {fmt(e.start)} – {fmt(e.end || e.start)}
               </p>
-              <p>{e.note || "（无备注）"}</p>
+              <p>{e.note || "—"}</p>
             </div>
             <div className="ops">
               <button
@@ -76,7 +76,12 @@ export function EntryList() {
             </div>
           </article>
         ))}
-        {!sorted.length && <p className="empty">还没有记录</p>}
+        {!sorted.length && (
+          <div className="empty">
+            <p>还没有记录</p>
+            <span>在「记录」里写下一笔，人会从通道走入平面</span>
+          </div>
+        )}
       </div>
     </div>
   );
