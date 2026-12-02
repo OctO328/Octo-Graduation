@@ -5,8 +5,9 @@
     "student": "宋泽灏 2353742",
     "kv": "#466B4C",
     "figma": "https://www.figma.com/board/2nLWISrrHMqoqCbEd2Heih",
+    "site": "https://octo328.github.io/Octo-Graduation/",
     "updated": "2026-11-30",
-    "note": "本站是 FigJam 的只读投影（projection），手改仍以 Figma 为主；层级只保留父子关系。"
+    "note": "FigJam 手改主场；本站为层级投影。Stefano 材料以个人会谈录音为准，班级 Week11 Review 汇总不采用。"
   },
   "center": {
     "id": "center",
@@ -37,13 +38,14 @@
           "id": "stefano",
           "title": "Stefano Maffei · POLI.factory",
           "kind": "source",
-          "meta": "阜新路281 · ~22min",
+          "meta": "阜新路281 · ~22min · 个人录音",
           "children": [
             { "id": "st-public", "title": "公私是活动状态", "body": "private 因活动临时成立，不是地契意义上的属于我。", "kind": "phenomenon" },
-            { "id": "st-method", "title": "方法债 · 扩视角", "body": "ideal types；含保安等其他主角；对齐 real use plan。", "kind": "spark" },
+            { "id": "st-method", "title": "方法债 · 扩视角", "body": "ideal types；含保安等其他主角；对齐 real use plan；勿只靠自己的体感。", "kind": "spark" },
             { "id": "st-rhythm", "title": "建筑有时间节奏", "body": "早/午/夜光·人·温会改写安全与舒适；必须 contextual。", "kind": "phenomenon" },
-            { "id": "st-strategy", "title": "两条策略（灵感）", "body": "环境可重构的“盾” vs 随身伪装/隐身；先定主价值。", "kind": "lit" },
-            { "id": "st-timebank", "title": "Time bank / 信号", "body": "时长配额、剩余显示、红绿与灯光赶人；无声公共控制。", "kind": "claim" }
+            { "id": "st-strategy", "title": "两条策略（灵感）", "body": "环境可重构的“盾” vs 随身伪装/隐身；先定主价值，别做瑞士军刀。", "kind": "lit" },
+            { "id": "st-timebank", "title": "Time bank / 信号", "body": "时长配额、剩余显示、红绿与灯光赶人；无声公共控制。", "kind": "claim" },
+            { "id": "st-situated", "title": "Situated · 1–2 空间", "body": "概念可宽，方案只落摸得清的具体空间；不是 good-for-all 产品。", "kind": "claim" }
           ]
         }
       ]
@@ -108,7 +110,7 @@
           "children": [
             { "id": "ins-i", "title": "Insight I", "body": "主轴从“地是谁的/透不透”→状态多久、何时结束、如何被读取。", "kind": "spark" },
             { "id": "ins-j", "title": "Insight J", "body": "时间配额·环境信号·盾/隐身仍是研究线索，不是定案。", "kind": "spark" },
-            { "id": "ins-k", "title": "Insight K", "body": "他在帮收窄 research path，不是给可售产品。", "kind": "spark" },
+            { "id": "ins-k", "title": "Insight K", "body": "收窄到情境化路径，不是给可售通用产品。", "kind": "spark" },
             { "id": "ins-bias", "title": "自我中心风险", "body": "你的被看烦躁≠所有人需求结构；需分型。", "kind": "tension" }
           ]
         }
@@ -161,7 +163,8 @@
           "children": [
             { "id": "ib-mf", "title": "Maker Faire 待写入", "body": "占用、围观、展示与保护如何同时发生。", "kind": "gray" },
             { "id": "ib-verify", "title": "待验证 · 分时段", "body": "安全/舒适是否随时间改写？信号是否被读懂？", "kind": "gray" },
-            { "id": "ib-next", "title": "下一步", "body": "英国图尺寸 · lab 实测 · 观察表补时间维 · 不进方案细化。", "kind": "gray" }
+            { "id": "ib-observe", "title": "观察表补字段", "body": "到离时间、剩余可感知信息、多角色视角。", "kind": "gray" },
+            { "id": "ib-next", "title": "下一步清单", "body": "英国图尺寸 · lab 实测 · 时间维证据加厚 · 不进方案细化。", "kind": "gray" }
           ]
         }
       ]

@@ -1,0 +1,40 @@
+{
+  "title": "FLC Presence Flow",
+  "scope": "Advanced Prototyping + Electronic · one observational week",
+  "timezone": "Asia/Shanghai",
+  "updated": "2026-11-30",
+  "schemaVersion": 3,
+  "activityTypes": [
+    {"id": "prototype", "label": "原型制作", "color": "#5B8CFF"},
+    {"id": "electronics", "label": "电路/焊接", "color": "#FF9F43"},
+    {"id": "meeting", "label": "讨论", "color": "#A78BFA"},
+    {"id": "class", "label": "课程", "color": "#34D399"},
+    {"id": "machine", "label": "设备", "color": "#FBBF24"},
+    {"id": "idle", "label": "路过", "color": "#94A3B8"},
+    {"id": "other", "label": "其他", "color": "#64748B"}
+  ],
+  "entries": [
+    {"id":"m1","start":"2026-11-24T09:00:00+08:00","end":"2026-11-24T09:40:00+08:00","roomId":"advanced-prototyping","stationId":"ap-door","people":2,"activity":"idle","note":"早到 · 入口徘徊","images":[]},
+    {"id":"m2","start":"2026-11-24T09:20:00+08:00","end":"2026-11-24T12:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-a","people":3,"activity":"prototype","note":"西侧长桌打样","images":[]},
+    {"id":"m3","start":"2026-11-24T10:00:00+08:00","end":"2026-11-24T13:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-b","people":4,"activity":"prototype","note":"中央岛台组装","images":[]},
+    {"id":"m4","start":"2026-11-24T11:00:00+08:00","end":"2026-11-24T12:30:00+08:00","roomId":"advanced-prototyping","stationId":"ap-machine","people":2,"activity":"machine","note":"设备角切割","images":[]},
+    {"id":"m5","start":"2026-11-24T12:00:00+08:00","end":"2026-11-24T12:40:00+08:00","roomId":"advanced-prototyping","stationId":"ap-collab","people":5,"activity":"meeting","note":"午饭前对方案","images":[]},
+    {"id":"m6","start":"2026-11-24T14:00:00+08:00","end":"2026-11-24T17:30:00+08:00","roomId":"electronic-lab","stationId":"el-bench-a","people":3,"activity":"electronics","note":"焊接峰值","images":[]},
+    {"id":"m7","start":"2026-11-24T15:00:00+08:00","end":"2026-11-24T18:00:00+08:00","roomId":"electronic-lab","stationId":"el-bench-b","people":4,"activity":"electronics","note":"调试台连测","images":[]},
+    {"id":"m8","start":"2026-11-24T16:00:00+08:00","end":"2026-11-24T16:30:00+08:00","roomId":"electronic-lab","stationId":"el-storage","people":1,"activity":"other","note":"取电阻电容","images":[]},
+    {"id":"m9","start":"2026-11-24T19:00:00+08:00","end":"2026-11-24T22:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-b","people":3,"activity":"prototype","note":"夜场加急","images":[]},
+    {"id":"m10","start":"2026-11-24T20:00:00+08:00","end":"2026-11-24T21:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-collab","people":6,"activity":"meeting","note":"跨组夜会","images":[]},
+    {"id":"m11","start":"2026-11-25T09:30:00+08:00","end":"2026-11-25T11:30:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-a","people":8,"activity":"class","note":"上午工作坊占满西侧","images":[]},
+    {"id":"m12","start":"2026-11-25T09:30:00+08:00","end":"2026-11-25T11:30:00+08:00","roomId":"advanced-prototyping","stationId":"ap-machine","people":2,"activity":"class","note":"同课设备演示","images":[]},
+    {"id":"m13","start":"2026-11-25T13:00:00+08:00","end":"2026-11-25T16:00:00+08:00","roomId":"electronic-lab","stationId":"el-collab","people":5,"activity":"meeting","note":"示教讨论","images":[]},
+    {"id":"m14","start":"2026-11-25T14:00:00+08:00","end":"2026-11-25T17:00:00+08:00","roomId":"electronic-lab","stationId":"el-bench-a","people":2,"activity":"electronics","note":"焊接收尾","images":[]},
+    {"id":"m15","start":"2026-11-26T10:00:00+08:00","end":"2026-11-26T12:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-b","people":1,"activity":"prototype","note":"低峰 lone maker","images":[]},
+    {"id":"m16","start":"2026-11-26T15:00:00+08:00","end":"2026-11-26T18:30:00+08:00","roomId":"electronic-lab","stationId":"el-bench-b","people":3,"activity":"electronics","note":"下午调试回流","images":[]},
+    {"id":"m17","start":"2026-11-26T18:00:00+08:00","end":"2026-11-26T19:00:00+08:00","roomId":"electronic-lab","stationId":"el-door","people":4,"activity":"idle","note":"放学潮 · 门口聚散","images":[]},
+    {"id":"m18","start":"2026-11-27T11:00:00+08:00","end":"2026-11-27T15:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-a","people":2,"activity":"prototype","note":"周四稳态","images":[]},
+    {"id":"m19","start":"2026-11-27T13:00:00+08:00","end":"2026-11-27T14:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-door","people":3,"activity":"idle","note":"访客路过观望","images":[]},
+    {"id":"m20","start":"2026-11-28T16:00:00+08:00","end":"2026-11-28T21:00:00+08:00","roomId":"advanced-prototyping","stationId":"ap-bench-b","people":5,"activity":"prototype","note":"周五冲刺","images":[]},
+    {"id":"m21","start":"2026-11-28T17:00:00+08:00","end":"2026-11-28T20:00:00+08:00","roomId":"electronic-lab","stationId":"el-bench-a","people":3,"activity":"electronics","note":"并行焊接","images":[]},
+    {"id":"m22","start":"2026-11-28T19:30:00+08:00","end":"2026-11-28T20:30:00+08:00","roomId":"electronic-lab","stationId":"el-collab","people":7,"activity":"meeting","note":"交付前站会","images":[]}
+  ]
+}
