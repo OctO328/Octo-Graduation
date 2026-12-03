@@ -1,12 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap");
 
 :root {
-  --bg: #f7f7f6;
-  --paper: #fcfcfb;
-  --ink: #161616;
-  --muted: #6d6d6d;
-  --line: rgba(22, 22, 22, 0.12);
-  --line-strong: rgba(22, 22, 22, 0.28);
+  --bg: #f6f3f0;
+  --paper: #fbf8f6;
+  --ink: #1c1714;
+  --muted: #8a7068;
+  --accent: #c83c2f;
+  --line: rgba(28, 23, 20, 0.12);
+  --line-strong: rgba(28, 23, 20, 0.28);
   --font: "Space Grotesk", "Noto Sans SC", sans-serif;
   --step-0: 0.9375rem;
   --step-1: 1.125rem;
@@ -61,7 +62,9 @@ textarea {
   margin: 0 0 4px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 h1 {
@@ -100,12 +103,17 @@ h1 {
 
 .btn:hover {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 .btn.primary {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.btn.is-live {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .map-panel {
@@ -120,7 +128,7 @@ h1 {
   position: relative;
   width: 100%;
   aspect-ratio: 3600 / 1720;
-  background: #fcfcfb;
+  background: var(--paper);
 }
 
 .map-img {
@@ -146,13 +154,13 @@ h1 {
 }
 
 .station:hover {
-  background: rgba(22, 22, 22, 0.04);
+  background: rgba(200, 60, 47, 0.07);
 }
 
 .station.active {
-  outline: 1px solid #161616;
+  outline: 1px solid var(--accent);
   outline-offset: -1px;
-  background: rgba(22, 22, 22, 0.035);
+  background: rgba(200, 60, 47, 0.08);
 }
 
 .station.circulation {
@@ -162,7 +170,7 @@ h1 {
 .station.circulation:hover,
 .station.circulation.active {
   background: transparent;
-  outline: 1px dashed rgba(22, 22, 22, 0.45);
+  outline: 1px dashed rgba(200, 60, 47, 0.55);
   outline-offset: -1px;
 }
 
@@ -172,8 +180,8 @@ h1 {
   right: 2px;
   min-width: 16px;
   height: 16px;
-  background: var(--ink);
-  color: #fcfcfb;
+  background: var(--accent);
+  color: var(--paper);
   font-size: 0.625rem;
   font-weight: 500;
   display: grid;
@@ -185,11 +193,11 @@ h1 {
 
 .agent {
   position: absolute;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
   border-radius: 50%;
-  border: 1px solid #fcfcfb;
+  border: 1.5px solid #fff;
   pointer-events: none;
   z-index: 5;
 }
@@ -261,7 +269,7 @@ h1 {
 }
 
 .status.on {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .timeline-meta {
@@ -277,7 +285,7 @@ h1 {
 
 .timeline input[type="range"] {
   width: 100%;
-  accent-color: #161616;
+  accent-color: var(--accent);
   height: 22px;
   cursor: pointer;
 }
@@ -360,8 +368,8 @@ h1 {
 }
 
 .tabs button.on {
-  color: var(--ink);
-  box-shadow: inset 0 -1px 0 var(--ink);
+  color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
 }
 
 .below-body {
@@ -457,7 +465,7 @@ h1 {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 .row2 {

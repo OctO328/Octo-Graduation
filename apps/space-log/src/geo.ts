@@ -35,10 +35,10 @@ export function slotInStation(st: Station, index: number, total: number) {
   return { x, y };
 }
 
-/** Door / circulation station used when agents walk in or out. */
+/** South entrance only. ap-door is an internal aisle, not the way in. */
 export function doorId(roomId: string) {
-  if (roomId === "site" || roomId === "electronic-lab") return "el-door";
-  return "ap-door";
+  void roomId;
+  return "el-door";
 }
 
 export function normalizeRoomId(roomId?: string) {

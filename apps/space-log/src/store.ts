@@ -5,6 +5,22 @@ import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
 
 const LS_KEY = "octo-flow-v5-lineplan";
+const ACCENT = "#C83C2F";
+
+function withSeedPalette(d: LogData): LogData {
+  const seedTypes = (seed as LogData).activityTypes;
+  const saved = d.activityTypes || [];
+  const byId = new Map(saved.map((a) => [a.id, a]));
+  const activityTypes = seedTypes.map((a) => ({
+    ...(byId.get(a.id) || {}),
+    ...a,
+    color: a.color,
+  }));
+  for (const a of saved) {
+    if (!seedTypes.some((s) => s.id === a.id)) activityTypes.push(a);
+  }
+  return { ...d, activityTypes };
+}
 
 const STATION_FALLBACK: Record<string, string> = {
   // keep known ids; map anything unknown to a safe bench
@@ -34,14 +50,14 @@ function loadData(): LogData {
     if (raw) {
       const d = JSON.parse(raw) as LogData;
       d.entries = (d.entries || []).map(migrate);
-      return d;
+      return withSeedPalette(d);
     }
   } catch {
     /* ignore */
   }
   const d = structuredClone(seed) as LogData;
   d.entries = (d.entries || []).map(migrate);
-  return d;
+  return withSeedPalette(d);
 }
 
 function rangeOf(entries: Entry[]) {
@@ -110,15 +126,15 @@ export const useStore = create<Store>((set, get) => {
       get().persist();
     },
     importData: (d) => {
-      d.entries = (d.entries || []).map(migrate);
-      set({ data: d });
+      const next = withSeedPalette({ ...d, entries: (d.entries || []).map(migrate) });
+      set({ data: next });
       get().persist();
-      const r = rangeOf(d.entries);
+      const r = rangeOf(next.entries);
       set({ t: r.min + (r.max - r.min) * 0.35 });
     },
     resetData: () => {
       localStorage.removeItem(LS_KEY);
-      const d = structuredClone(seed) as LogData;
+      const d = withSeedPalette(structuredClone(seed) as LogData);
       d.entries = (d.entries || []).map(migrate);
       set({ data: d });
       const r = rangeOf(d.entries);
@@ -138,10 +154,13 @@ export const useStore = create<Store>((set, get) => {
       const types = get().data.activityTypes;
       const list: Agent[] = [];
       for (const e of act) {
-        const color = types.find((a) => a.id === e.activity)?.color || "#5A6570";
+        const color = types.find((a) => a.id === e.activity)?.color || ACCENT;
         const label = types.find((a) => a.id === e.activity)?.label || e.activity;
         const n = Math.max(0, Math.min(14, Number(e.people) || 0));
         const st = get().meta.stations.find((s) => s.id === e.stationId);
+        const start = new Date(e.start).getTime();
+        const endRaw = new Date(e.end || e.start).getTime();
+        const end = Number.isFinite(endRaw) && endRaw > start ? endRaw : start + 60_000;
         for (let i = 0; i < n; i++) {
           list.push({
             id: `${e.id}#${i}`,
@@ -152,6 +171,8 @@ export const useStore = create<Store>((set, get) => {
             index: i,
             total: n,
             label: `${st?.name_zh || e.stationId} · ${label}`,
+            start,
+            end,
           });
         }
       }

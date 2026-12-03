@@ -30,7 +30,7 @@ export function EntryList() {
     return data.activityTypes.find((a) => a.id === id)?.label || id;
   }
   function actColor(id: string) {
-    return data.activityTypes.find((a) => a.id === id)?.color || "#888";
+    return data.activityTypes.find((a) => a.id === id)?.color || "#C83C2F";
   }
 
   return (
@@ -79,7 +79,7 @@ export function EntryList() {
         {!sorted.length && (
           <div className="empty">
             <p>还没有记录</p>
-            <span>在「记录」里写下一笔，人会从通道走入平面</span>
+            <span>在「记录」里写下一笔，人会从南侧门口走进来</span>
           </div>
         )}
       </div>

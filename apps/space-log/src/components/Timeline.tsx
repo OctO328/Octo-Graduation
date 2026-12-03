@@ -42,7 +42,7 @@ export function Timeline() {
         <span>{fmt(t)}</span>
         <button
           type="button"
-          className={"btn" + (playing ? "" : " primary")}
+          className={"btn" + (playing ? " is-live" : " primary")}
           onClick={() => setPlaying(!playing)}
         >
           {playing ? "暂停" : "播放"}

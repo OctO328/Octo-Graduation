@@ -8,37 +8,37 @@
     {
       "id": "prototype",
       "label": "制作",
-      "color": "#1B4F8A"
+      "color": "#C83C2F"
     },
     {
       "id": "electronics",
       "label": "电路",
-      "color": "#B23A48"
+      "color": "#7C1F30"
     },
     {
       "id": "meeting",
       "label": "讨论",
-      "color": "#3F4C8A"
+      "color": "#E25B32"
     },
     {
       "id": "class",
       "label": "课程",
-      "color": "#2F6F8F"
+      "color": "#A33E58"
     },
     {
       "id": "machine",
       "label": "设备",
-      "color": "#5A6570"
+      "color": "#5C2432"
     },
     {
       "id": "idle",
       "label": "路过",
-      "color": "#9A9A9A"
+      "color": "#B85A4E"
     },
     {
       "id": "other",
       "label": "其他",
-      "color": "#6E6E6E"
+      "color": "#8A3044"
     }
   ],
   "entries": [

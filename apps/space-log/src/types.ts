@@ -60,4 +60,6 @@ export type Agent = {
   index: number;
   total: number;
   label: string;
+  start: number;
+  end: number;
 };

@@ -61,9 +61,9 @@ export default function App() {
   }, [meta, selected]);
 
   const story = useMemo(() => {
-    if (!stats.people) return "此刻偏空。拖动时间，看人从通道走入，再离开。";
+    if (!stats.people) return "此刻偏空。拖动时间，看人从南侧门口进来，在场地里走动，再离开。";
     if (stats.workshop > stats.site * 1.4) return "人主要停在右侧工位与设备旁。";
-    if (stats.site > stats.workshop * 1.2) return "开放场地有聚集，对照南侧通道的进出。";
+    if (stats.site > stats.workshop * 1.2) return "开放场地有聚集，进出仍走南侧门口。";
     return "工位区与开放场地同时有人。";
   }, [stats]);
 
@@ -208,7 +208,7 @@ export default function App() {
                 {act.map((e) => {
                   const st = meta.stations.find((s) => s.id === e.stationId);
                   const room = meta.rooms.find((r) => r.id === st?.roomId);
-                  const color = data.activityTypes.find((a) => a.id === e.activity)?.color || "#888";
+                  const color = data.activityTypes.find((a) => a.id === e.activity)?.color || "#C83C2F";
                   const label = data.activityTypes.find((a) => a.id === e.activity)?.label || e.activity;
                   return (
                     <article key={e.id} className="live-row">
