@@ -111,12 +111,31 @@ function renderDiagram(svg, data, focusId, onPick) {
   });
 }
 
-const QUOTE = "the problem is always time, it's not the space itself.";
+function paragraphs(text) {
+  return String(text || "")
+    .replace(/\r\n/g, "\n")
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
 
-function renderBody(text) {
-  const p = document.createElement("p");
-  p.textContent = text;
-  return p;
+function isQuotedLine(text) {
+  const line = text.trim();
+  return line.length > 2 && line.startsWith("「") && line.endsWith("」");
+}
+
+function appendBody(parent, text) {
+  paragraphs(text).forEach((part) => {
+    if (isQuotedLine(part)) {
+      const quote = document.createElement("blockquote");
+      quote.textContent = part;
+      parent.appendChild(quote);
+      return;
+    }
+    const p = document.createElement("p");
+    p.textContent = part;
+    parent.appendChild(p);
+  });
 }
 
 function renderReading(root, branch) {
@@ -126,6 +145,13 @@ function renderReading(root, branch) {
   h2.id = branch.id;
   h2.textContent = branch.title;
   root.appendChild(h2);
+
+  if (paragraphs(branch.body).length) {
+    const intro = document.createElement("div");
+    intro.className = "intro";
+    appendBody(intro, branch.body);
+    root.appendChild(intro);
+  }
 
   (branch.children || []).forEach((child) => {
     const article = document.createElement("article");
@@ -143,25 +169,30 @@ function renderReading(root, branch) {
       article.appendChild(meta);
     }
 
-    if (child.body) article.appendChild(renderBody(child.body));
+    if (paragraphs(child.body).length) appendBody(article, child.body);
 
     (child.children || []).forEach((leaf) => {
-      if ((leaf.body || "").trim() === QUOTE) {
-        const quote = document.createElement("blockquote");
-        quote.id = leaf.id;
-        quote.textContent = QUOTE;
-        article.appendChild(quote);
+      const title = String(leaf.title || "").trim();
+      const body = String(leaf.body || "").trim();
+      if (!title && body) {
+        paragraphs(body).forEach((part, index) => {
+          const quote = document.createElement("blockquote");
+          if (index === 0 && leaf.id) quote.id = leaf.id;
+          quote.textContent = part;
+          article.appendChild(quote);
+        });
         return;
       }
+      if (!title && !body) return;
       const note = document.createElement("div");
       note.className = "note";
-      note.id = leaf.id;
-      if (leaf.title) {
+      if (leaf.id) note.id = leaf.id;
+      if (title) {
         const h4 = document.createElement("h4");
         h4.textContent = leaf.title;
         note.appendChild(h4);
       }
-      if (leaf.body) note.appendChild(renderBody(leaf.body));
+      if (body) appendBody(note, body);
       article.appendChild(note);
     });
 
