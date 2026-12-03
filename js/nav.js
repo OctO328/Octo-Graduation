@@ -1,17 +1,11 @@
 (function () {
   const here = location.pathname.replace(/\\/g, "/");
+  const onMap = /\/pages\/map\.html$/.test(here);
+  const onFlow = /\/flow(\/|$)/.test(here);
   document.querySelectorAll("nav a").forEach((a) => {
     const href = a.getAttribute("href") || "";
-    if (!href || href === "#") return;
-    const norm = href.replace(/^\.\.\//, "/").replace(/^\.\//, "/");
-    if (here.endsWith(href.replace("../", "/").replace("./", "/")) || here.endsWith(href)) {
-      a.classList.add("active");
-    }
-    // pages vs root
     const file = href.split("/").pop();
-    if (file && here.endsWith("/" + file)) a.classList.add("active");
-    if ((here.endsWith("/导图/") || here.endsWith("/导图/index.html") || /index\.html$/.test(here)) && file === "index.html") {
-      a.classList.add("active");
-    }
+    const active = (onMap && file === "map.html") || (onFlow && href.indexOf("flow") !== -1);
+    if (active) a.classList.add("active");
   });
 })();

@@ -2,19 +2,8 @@ param([string]$Message = "update site")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$src = Join-Path $root "导图"
-if (-not (Test-Path $src)) { throw "missing 导图/" }
 
-# sync to root (Pages /)
-foreach ($name in @("index.html","css","js","pages","data","assets")) {
-  $from = Join-Path $src $name
-  $to = Join-Path $root $name
-  if (-not (Test-Path $from)) { continue }
-  if (Test-Path $to) { Remove-Item $to -Recurse -Force }
-  Copy-Item $from $to -Recurse -Force
-}
-Set-Content -Path (Join-Path $root ".nojekyll") -Value "" -Encoding ascii
-Write-Host "synced 导图 -> repo root (Pages)"
+# Root is the publish source. Never copy 导图/ over it.
 
 git add -A
 $porcelain = git status --porcelain

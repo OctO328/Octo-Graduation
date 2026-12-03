@@ -3,52 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>放射导图 · Octo Graduation</title>
+  <title>导图 · 从公共工作台到个人空间</title>
   <link rel="stylesheet" href="../css/site.css" />
 </head>
 <body data-data-base="../data/tree.json">
   <header class="site-header">
-    <div class="site-header-inner">
-      <div class="brand">
-        <div class="brand-mark">OG</div>
-        <div>
-          Octo Graduation
-          <small>导图投影 · 双线并行</small>
-        </div>
-      </div>
-      <nav>
-        <a href="../index.html">总览</a>
-        <a href="../pages/map.html">放射导图</a>
-        <a href="../pages/fieldwork.html">访谈树</a>
-        <a href="../pages/insights.html">Insights</a>
-        <a href="../pages/brief-stefano.html">Stefano brief</a>
-        <a href="../pages/system.html">系统与双线</a>
-      </nav>
-    </div>
+    <a class="brand" href="../index.html">宋泽灏</a>
+    <nav>
+      <a href="./map.html">导图</a>
+      <a href="../flow/">Space Flow</a>
+    </nav>
   </header>
-  <main class="wrap">
-    <div class="kicker">Radial projection</div>
-    <h1>放射导图</h1>
-    <p class="lead">中心只连一级分支；一级只连二级；叶子只连自己的父节点。不画 hub→所有叶子 的缆绳。</p>
-    <div id="legend" class="legend"></div>
-    <div id="map-stage">
-      <svg id="radial" viewBox="0 0 1200 800" role="img" aria-label="放射思维导图"></svg>
+  <main class="map-page">
+    <h1><span>同一种可视程度，</span><span>对不同人是完全不同的社会功能。</span></h1>
+    <nav id="branch-switch" class="branch-switch" aria-label="branches"></nav>
+    <div class="map-stage">
+      <svg id="radial" aria-label="课题导图"></svg>
     </div>
-    <p class="hint">示意投影：叶子在最外圈用小点表示；完整文字见「访谈树」页。数据来自 <code>data/tree.json</code>。</p>
-    <script src="../js/tree.js"></script>
-    <script>
-      (async () => {
-        const data = await OctoMap.loadTree();
-        OctoMap.renderLegend(document.getElementById("legend"));
-        OctoMap.renderRadial(document.getElementById("radial"), data);
-      })().catch(err => {
-        document.getElementById("map-stage").innerHTML = `<div style="padding:24px;color:#a00">${err.message}<br/>请用本地静态服务器打开（见 README）。</div>`;
-      });
-    </script>
+    <div id="reading" class="reading"></div>
+    <p id="map-error" class="map-error" hidden>这一页需要用本地服务器打开，才能读到导图。</p>
   </main>
-  <footer class="footer">
-    Octo Graduation · 私有课题站点 · FigJam 手改 / 本站投影 · KV #466B4C
-  </footer>
+  <script src="../js/tree.js"></script>
+  <script>
+    (async () => {
+      const data = await OctoMap.loadTree();
+      const svg = document.getElementById("radial");
+      const reading = document.getElementById("reading");
+      const pick = (id, scroll) => {
+        const branch = OctoMap.findBranch(data, id);
+        if (!branch) return;
+        OctoMap.renderDiagram(svg, data, branch.id, (next) => {
+          history.replaceState(null, "", "#" + next);
+          pick(next, false);
+        });
+        OctoMap.renderSwitch(document.getElementById("branch-switch"), data, branch.id, (next) => {
+          history.replaceState(null, "", "#" + next);
+          pick(next, false);
+        });
+        OctoMap.renderReading(reading, branch);
+        if (!scroll || !id || id === branch.id) return;
+        const node = document.getElementById(id);
+        if (node) node.scrollIntoView({ block: "start" });
+      };
+      const hash = () => decodeURIComponent(location.hash.replace(/^#/, ""));
+      pick(hash(), true);
+      window.addEventListener("hashchange", () => pick(hash(), true));
+    })().catch(() => {
+      document.getElementById("map-error").hidden = false;
+    });
+  </script>
   <script src="../js/nav.js"></script>
 </body>
 </html>

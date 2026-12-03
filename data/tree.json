@@ -1,170 +1,311 @@
 {
   "meta": {
-    "title": "Octo Graduation · 调研导图投影",
+    "title": "从公共工作台到个人空间",
     "project": "从公共工作台到个人空间：未来学习中心的模块化边界设计",
-    "student": "宋泽灏 2353742",
-    "kv": "#466B4C",
+    "student": "宋泽灏",
     "figma": "https://www.figma.com/board/2nLWISrrHMqoqCbEd2Heih",
-    "site": "https://octo328.github.io/Octo-Graduation/",
-    "updated": "2026-11-30",
-    "note": "FigJam 手改主场；本站为层级投影。Stefano 材料以个人会谈录音为准，班级 Week11 Review 汇总不采用。"
+    "updated": "2026-12-03"
   },
   "center": {
     "id": "center",
-    "title": "同一种可视程度，对不同人是完全不同的社会功能",
-    "kind": "claim"
+    "title": "同一种可视程度，对不同人是完全不同的社会功能"
   },
   "branches": [
     {
       "id": "interview",
       "title": "访谈",
-      "kind": "hub",
       "children": [
         {
           "id": "chen-kai",
           "title": "陈凯 · 清华 iCenter",
-          "kind": "source",
-          "meta": "阜新路271 · ~51min",
+          "meta": "阜新路 271，约五十一分钟",
           "children": [
-            { "id": "ck-presence", "title": "在场性", "body": "一天约14小时；“我一直会在，谁都可以来”。社区首先靠人在场。", "kind": "observe" },
-            { "id": "ck-seat", "title": "工位与占用", "body": "长桌、先到先得；东西摊满=默认占用；靠默契不靠名牌。", "kind": "phenomenon" },
-            { "id": "ck-signal", "title": "开放度信号", "body": "玻璃围观时先想到门口标志/白板，未必先上隔断。", "kind": "spark" },
-            { "id": "ck-time", "title": "约时间", "body": "隐私 vs 开放 → “更好的方案是约时间”；像看病，三次不来取消。", "kind": "claim" },
-            { "id": "ck-youyou", "title": "从游与代际", "body": "大鱼带小鱼；微信群常驻；generation to generation。", "kind": "observe" },
-            { "id": "ck-share", "title": "知识分享张力", "body": "强制公开≠无竞争；资源稀缺时仍可能保留一手。", "kind": "tension" }
+            {
+              "id": "ck-presence",
+              "title": "在场性",
+              "body": "他一天大约在这里十四个小时。“我一直会在，谁都可以来。”社区先靠人在，不靠一块牌子。"
+            },
+            {
+              "id": "ck-seat",
+              "title": "工位与占用",
+              "body": "长桌，先到先得。东西摊开，这个位置就算有人。靠默契，不靠名牌。"
+            },
+            {
+              "id": "ck-signal",
+              "title": "开放的信号",
+              "body": "玻璃外有人看的时候，他先想到门口的标志和白板，不一定先加隔断。"
+            },
+            {
+              "id": "ck-time",
+              "title": "约时间",
+              "body": "要留隐私，又要开放，比较好的办法是约时间。像看病：约了三次不来，就取消。"
+            },
+            {
+              "id": "ck-youyou",
+              "title": "从游",
+              "body": "大鱼带小鱼。群里有人常在，一代带一代。"
+            },
+            {
+              "id": "ck-share",
+              "title": "分享的限度",
+              "body": "要求公开，不等于没有竞争。资源紧的时候，一手经验还是可能被留着。"
+            }
           ]
         },
         {
           "id": "stefano",
           "title": "Stefano Maffei · POLI.factory",
-          "kind": "source",
-          "meta": "阜新路281 · ~22min · 个人录音",
+          "meta": "阜新路 281，约二十二分钟",
           "children": [
-            { "id": "st-public", "title": "公私是活动状态", "body": "private 因活动临时成立，不是地契意义上的属于我。", "kind": "phenomenon" },
-            { "id": "st-method", "title": "方法债 · 扩视角", "body": "ideal types；含保安等其他主角；对齐 real use plan；勿只靠自己的体感。", "kind": "spark" },
-            { "id": "st-rhythm", "title": "建筑有时间节奏", "body": "早/午/夜光·人·温会改写安全与舒适；必须 contextual。", "kind": "phenomenon" },
-            { "id": "st-strategy", "title": "两条策略（灵感）", "body": "环境可重构的“盾” vs 随身伪装/隐身；先定主价值，别做瑞士军刀。", "kind": "lit" },
-            { "id": "st-timebank", "title": "Time bank / 信号", "body": "时长配额、剩余显示、红绿与灯光赶人；无声公共控制。", "kind": "claim" },
-            { "id": "st-situated", "title": "Situated · 1–2 空间", "body": "概念可宽，方案只落摸得清的具体空间；不是 good-for-all 产品。", "kind": "claim" }
+            {
+              "id": "st-quote",
+              "title": "",
+              "body": "the problem is always time, it's not the space itself."
+            },
+            {
+              "id": "st-public",
+              "title": "公私随活动变化",
+              "body": "私人不是地契上的属于我。一节课、一次实验，可以让公共的地方临时变成私人的。"
+            },
+            {
+              "id": "st-share",
+              "title": "共享是进入，不是占有",
+              "body": "共享应当是谁都可以进入，不是先到的人永远占着。"
+            },
+            {
+              "id": "st-timebank",
+              "title": "状态要能被读到",
+              "body": "可以给一段时间的配额，把剩下的时间显示出来，用红绿和灯光把人送走。控制是无声的，但别人要读得懂。"
+            },
+            {
+              "id": "st-rhythm",
+              "title": "建筑有节奏",
+              "body": "早、午、夜，光、人和温度会改写安全和舒适。离开具体时段，空间说不清楚。"
+            },
+            {
+              "id": "st-strategy",
+              "title": "两条路",
+              "body": "一种是从环境里取用的盾，一种是随身的伪装。先定要保护什么，不要做成瑞士军刀。"
+            },
+            {
+              "id": "st-method",
+              "title": "不能只写自己",
+              "body": "被看时的烦躁，不是所有人的需求。保安和其他使用者也要算进去，对照真实的使用，而不是只靠自己的感觉。"
+            },
+            {
+              "id": "st-situated",
+              "title": "只做一两个空间",
+              "body": "概念可以宽。落下去，只做摸得清的一两个地方，不是一个对谁都合适的东西。"
+            }
           ]
         }
       ]
     },
     {
       "id": "meaning",
-      "title": "意义 / 互证",
-      "kind": "hub",
+      "title": "对照",
       "children": [
         {
           "id": "time-consensus",
-          "title": "时间维共识",
-          "kind": "topic",
+          "title": "时间",
           "children": [
-            { "id": "m-boundary-time", "title": "边界可时间化", "body": "用“这段时间归你”替代“这块地永远是你的”。", "kind": "claim" },
-            { "id": "m-resource", "title": "资源=空间×时间", "body": "陈凯：最核心是空间和时间。", "kind": "claim" },
-            { "id": "m-problem-time", "title": "问题从来是时间", "body": "Stefano: the problem is always time, not the space itself.", "kind": "claim" },
-            { "id": "m-cross", "title": "跨案例互证", "body": "两边独立指向时间分配与状态可读。", "kind": "lit" },
-            { "id": "m-occupy", "title": "占用=状态不是产权", "body": "先到≠永久特权。", "kind": "spark" }
+            {
+              "id": "m-boundary-time",
+              "title": "边界可以按时间成立",
+              "body": "用“这段时间归你”，代替“这块地方永远是你的”。"
+            },
+            {
+              "id": "m-resource",
+              "title": "资源是空间乘时间",
+              "body": "陈凯说，最核心的是空间和时间。"
+            },
+            {
+              "id": "m-problem-time",
+              "title": "问题在时间",
+              "body": "Stefano 说，问题从来是时间，不是空间本身。"
+            },
+            {
+              "id": "m-cross",
+              "title": "两次访谈碰到一处",
+              "body": "一边讲约时间，一边讲状态要能被读到。都不是先去改玻璃透不透。"
+            },
+            {
+              "id": "m-occupy",
+              "title": "先到不是特权",
+              "body": "先到，只是一个状态，不是产权。"
+            }
           ]
         },
         {
           "id": "link-thesis",
-          "title": "对接开题",
-          "kind": "topic",
+          "title": "和开题的关系",
           "children": [
-            { "id": "m-glass", "title": "同一扇玻璃", "body": "张力仍在；路径是信号+时段，不是先改可视硬件。", "kind": "claim" },
-            { "id": "m-distance", "title": "区位数字中性", "body": "社会功能取决于谁站在过道哪一侧。", "kind": "spark" },
-            { "id": "m-spectrum", "title": "边界距离谱（未定案）", "body": "工作台—过道—观看距—触碰距。", "kind": "spark" }
+            {
+              "id": "m-glass",
+              "title": "同一扇玻璃还在",
+              "body": "外面要看见人，里面要保住没做完的东西。这条张力还在。眼下更值得看的是信号，和这段时间归谁。"
+            },
+            {
+              "id": "m-distance",
+              "title": "站在哪一侧",
+              "body": "同一段距离，社会功能取决于谁站在过道的哪一边。"
+            },
+            {
+              "id": "m-spectrum",
+              "title": "距离还没定下来",
+              "body": "工作台、过道、可以看的距离、伸手能够到的距离，目前只是一条谱。"
+            }
           ]
         }
       ]
     },
     {
       "id": "insights",
-      "title": "Insights",
-      "kind": "hub",
+      "title": "判断",
       "children": [
         {
           "id": "ins-space",
-          "title": "区位 / 观看",
-          "kind": "topic",
+          "title": "观看",
           "children": [
-            { "id": "ins-d", "title": "Insight D", "body": "安全距离图例可重读为：可被靠近 / 可被打扰的边界。", "kind": "spark" },
-            { "id": "ins-e", "title": "Insight E", "body": "同一过道：路人=舒适观看距；制作者=侵入压迫距。", "kind": "spark" }
+            {
+              "id": "ins-d",
+              "title": "安全距离可以另读",
+              "body": "图例里的安全距离，也可以看成：别人可以靠近到哪里，从哪里开始算打扰。"
+            },
+            {
+              "id": "ins-e",
+              "title": "同一条过道，两种距离",
+              "body": "对路过的人，那是舒服的观看距离。对正在做的人，那是侵入。"
+            }
           ]
         },
         {
           "id": "ins-ck",
-          "title": "陈凯导出",
-          "kind": "topic",
+          "title": "从陈凯看出的",
           "children": [
-            { "id": "ins-f", "title": "Insight F", "body": "开放度常被问成隔/透多少；实践常先答信号+时间归属。", "kind": "spark" },
-            { "id": "ins-g", "title": "Insight G", "body": "硬约束=有限空间×可分配时间；时间维材料仍薄。", "kind": "spark" },
-            { "id": "ins-h", "title": "Insight H", "body": "社区感依赖稳定在场与代际线，不只靠线上系统。", "kind": "spark" }
+            {
+              "id": "ins-f",
+              "title": "问题常常被问成隔断",
+              "body": "开放被问成隔多少、透多少。实际先要回答的，是信号，以及这段时间归谁。"
+            },
+            {
+              "id": "ins-g",
+              "title": "硬的限制",
+              "body": "空间有限，时间可以分配。时间这一侧的材料还少。"
+            },
+            {
+              "id": "ins-h",
+              "title": "社区不是系统",
+              "body": "人稳定地在，一代带一代，比一个线上系统更先构成社区。"
+            }
           ]
         },
         {
           "id": "ins-st",
-          "title": "Stefano 导出",
-          "kind": "topic",
+          "title": "从 Stefano 看出的",
           "children": [
-            { "id": "ins-i", "title": "Insight I", "body": "主轴从“地是谁的/透不透”→状态多久、何时结束、如何被读取。", "kind": "spark" },
-            { "id": "ins-j", "title": "Insight J", "body": "时间配额·环境信号·盾/隐身仍是研究线索，不是定案。", "kind": "spark" },
-            { "id": "ins-k", "title": "Insight K", "body": "收窄到情境化路径，不是给可售通用产品。", "kind": "spark" },
-            { "id": "ins-bias", "title": "自我中心风险", "body": "你的被看烦躁≠所有人需求结构；需分型。", "kind": "tension" }
+            {
+              "id": "ins-i",
+              "title": "问题换了问法",
+              "body": "从“地是谁的、透不透”，换成状态持续多久、什么时候结束、别人怎么知道。"
+            },
+            {
+              "id": "ins-j",
+              "title": "三条线索",
+              "body": "时间配额，环境里的信号，盾或者隐身。都还只是线索。"
+            },
+            {
+              "id": "ins-k",
+              "title": "收到具体情境里",
+              "body": "往一个具体情境里收，不是做一个放之皆准的产品。"
+            },
+            {
+              "id": "ins-bias",
+              "title": "我的烦躁不够",
+              "body": "我被看时的烦躁，不能当成所有人的需求。"
+            }
           ]
         }
       ]
     },
     {
       "id": "reading",
-      "title": "阅读 · Maker",
-      "kind": "hub",
+      "title": "阅读",
       "children": [
         {
           "id": "maker-book",
-          "title": "Maker Movement in China",
-          "kind": "source",
+          "title": "英国中学科学设施图例",
+          "meta": "Maker Movement in China",
           "children": [
-            { "id": "rd-uk", "title": "英国中学科学设施图例", "body": "人—家具—邻接区位可度量。", "kind": "lit" },
-            { "id": "rd-desk", "title": "桌型改写交谈", "body": "六角/八角：交流↑噪音↑。", "kind": "lit" },
-            { "id": "rd-take", "title": "阅读总评", "body": "可带走的是区位关系图，不是运营清单。", "kind": "gray" }
+            {
+              "id": "rd-uk",
+              "title": "图例量的是关系",
+              "body": "人、家具、彼此挨着的位置，可以被量出来。"
+            },
+            {
+              "id": "rd-desk",
+              "title": "桌子会改交谈",
+              "body": "六角形、八角形的桌子，话变多，噪音也变多。"
+            },
+            {
+              "id": "rd-take",
+              "title": "能拿走的",
+              "body": "是这种区位关系怎么画，不是一份怎么运营的清单。"
+            }
           ]
         }
       ]
     },
     {
       "id": "tension-obs",
-      "title": "矛盾与观察",
-      "kind": "hub",
+      "title": "观察",
       "children": [
         {
           "id": "obs-core",
-          "title": "开题批次",
-          "kind": "topic",
+          "title": "开题时记下的",
           "children": [
-            { "id": "non-user", "title": "非使用者", "body": "看见有人工作使我安心与振奋。", "kind": "observe" },
-            { "id": "user", "title": "使用者", "body": "反复被观看烦躁；半成品需要保护。", "kind": "tension" },
-            { "id": "glass", "title": "同一扇玻璃", "body": "外面要生机，里面要保护。", "kind": "tension" },
-            { "id": "wip", "title": "半成品困境", "body": "误触/被扔/被当完成品；时间改写意义。", "kind": "phenomenon" }
+            {
+              "id": "non-user",
+              "title": "站在外面",
+              "body": "看见有人在工作，会安心，也会振奋。"
+            },
+            {
+              "id": "user",
+              "title": "坐在里面",
+              "body": "一次次被看，会烦。没做完的东西需要被保护。"
+            },
+            {
+              "id": "glass",
+              "title": "同一扇玻璃",
+              "body": "外面要生机，里面要保护。"
+            },
+            {
+              "id": "wip",
+              "title": "半成品",
+              "body": "会被碰到，被扔掉，或者被当成已经做好了。时间一变，同一件东西的意思就变了。"
+            }
           ]
         }
       ]
     },
     {
       "id": "inbox",
-      "title": "Inbox / 下一步",
-      "kind": "hub",
+      "title": "还在问",
       "children": [
         {
           "id": "next",
-          "title": "仍属调研",
-          "kind": "topic",
+          "title": "还没闭合的问题",
           "children": [
-            { "id": "ib-mf", "title": "Maker Faire 待写入", "body": "占用、围观、展示与保护如何同时发生。", "kind": "gray" },
-            { "id": "ib-verify", "title": "待验证 · 分时段", "body": "安全/舒适是否随时间改写？信号是否被读懂？", "kind": "gray" },
-            { "id": "ib-observe", "title": "观察表补字段", "body": "到离时间、剩余可感知信息、多角色视角。", "kind": "gray" },
-            { "id": "ib-next", "title": "下一步清单", "body": "英国图尺寸 · lab 实测 · 时间维证据加厚 · 不进方案细化。", "kind": "gray" }
+            {
+              "id": "ib-mf",
+              "title": "Maker Faire",
+              "body": "占着一个位置、被人围观、拿出来展示、同时又要保护，这些怎么发生在同一时刻。"
+            },
+            {
+              "id": "ib-verify",
+              "title": "时间会不会改写感受",
+              "body": "安全和舒适会不会随早晚改变。那些信号，别人到底读不读得懂。"
+            }
           ]
         }
       ]

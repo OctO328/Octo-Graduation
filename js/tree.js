@@ -1,155 +1,188 @@
 async function loadTree() {
   const base = document.body.dataset.dataBase || "../data/tree.json";
   const res = await fetch(base);
-  if (!res.ok) throw new Error("无法加载 tree.json");
+  if (!res.ok) throw new Error("missing");
   return res.json();
 }
 
-function kindClass(kind) {
-  return kind || "gray";
+function findBranch(data, id) {
+  const branches = data.branches || [];
+  if (!branches.length) return null;
+  if (!id) return branches[0];
+  for (const branch of branches) {
+    if (branch.id === id) return branch;
+    for (const child of branch.children || []) {
+      if (child.id === id) return branch;
+      if ((child.children || []).some((leaf) => leaf.id === id)) return branch;
+    }
+  }
+  return branches[0];
 }
 
-function renderLegend(el) {
-  const items = [
-    ["claim", "主张", "#7eb6e8"],
-    ["spark", "启发", "#f3c96b"],
-    ["observe", "观察", "#7dcf91"],
-    ["phenomenon", "现象", "#f0b27a"],
-    ["tension", "矛盾", "#e89ac4"],
-    ["lit", "文献/对接", "#b39ddb"],
-    ["source", "来源", "#6ecfc8"],
-    ["gray", "待验", "#b0b0b0"],
-  ];
-  el.innerHTML = items
-    .map(([k, label, c]) => `<span class="chip"><i class="dot" style="background:${c}"></i>${label}</span>`)
-    .join("");
+function labelPlacement(ang, x, y) {
+  const c = Math.cos(ang);
+  const s = Math.sin(ang);
+  if (c > 0.3) return { x: x + 14, y: y + 5, anchor: "start" };
+  if (c < -0.3) return { x: x - 14, y: y + 5, anchor: "end" };
+  if (s < 0) return { x: x, y: y - 18, anchor: "middle" };
+  return { x: x, y: y + 24, anchor: "middle" };
 }
 
-function renderHierarchy(container, data) {
-  container.innerHTML = "";
-  data.branches.forEach((b) => {
-    const det = document.createElement("details");
-    det.className = "branch";
-    det.open = b.id === "interview" || b.id === "meaning";
-    det.innerHTML = `<summary><span>${b.title}</span><span class="chip">一级分支</span></summary>`;
-    const body = document.createElement("div");
-    body.className = "branch-body";
-    (b.children || []).forEach((p) => {
-      const box = document.createElement("div");
-      box.className = "person";
-      const meta = p.meta ? `<span class="chip">${p.meta}</span>` : `<span class="chip">二级</span>`;
-      box.innerHTML = `<h3><span>${p.title}</span>${meta}</h3>`;
-      const leaves = document.createElement("div");
-      leaves.className = "leaves";
-      (p.children || []).forEach((leaf) => {
-        const card = document.createElement("article");
-        card.className = `leaf ${kindClass(leaf.kind)}`;
-        card.innerHTML = `<h4>${leaf.title}</h4><p>${leaf.body || ""}</p>`;
-        leaves.appendChild(card);
-      });
-      box.appendChild(leaves);
-      body.appendChild(box);
-    });
-    det.appendChild(body);
-    container.appendChild(det);
-  });
-}
-
-function polar(cx, cy, r, ang) {
-  return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
-}
-
-function renderRadial(svg, data) {
+function renderDiagram(svg, data, focusId, onPick) {
   const NS = "http://www.w3.org/2000/svg";
   while (svg.firstChild) svg.removeChild(svg.firstChild);
-  const vb = svg.viewBox.baseVal;
-  const W = vb && vb.width ? vb.width : 1200;
-  const H = vb && vb.height ? vb.height : 800;
+  const W = 960;
+  const H = 520;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   const cx = W / 2;
   const cy = H / 2;
   const branches = data.branches || [];
   const n = Math.max(branches.length, 1);
 
-  function line(x1, y1, x2, y2, opacity = 0.35) {
-    const p = document.createElementNS(NS, "path");
-    const mx = (x1 + x2) / 2;
-    const my = (y1 + y2) / 2;
-    // slight curve via quadratic
-    const cpx = mx - (y2 - y1) * 0.08;
-    const cpy = my + (x2 - x1) * 0.08;
-    p.setAttribute("d", `M ${x1} ${y1} Q ${cpx} ${cpy} ${x2} ${y2}`);
-    p.setAttribute("fill", "none");
-    p.setAttribute("stroke", "#466B4C");
-    p.setAttribute("stroke-width", "1.4");
-    p.setAttribute("opacity", String(opacity));
-    svg.appendChild(p);
-  }
+  const dot = document.createElementNS(NS, "circle");
+  dot.setAttribute("cx", cx);
+  dot.setAttribute("cy", cy);
+  dot.setAttribute("r", "5");
+  dot.setAttribute("fill", "#c83c2f");
+  svg.appendChild(dot);
 
-  function circle(x, y, r, fill, stroke = "none") {
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r);
-    c.setAttribute("fill", fill);
-    if (stroke !== "none") {
-      c.setAttribute("stroke", stroke);
-      c.setAttribute("stroke-width", "2");
-    }
-    svg.appendChild(c);
-    return c;
-  }
-
-  function text(x, y, str, cls, anchor = "middle") {
-    const t = document.createElementNS(NS, "text");
-    t.setAttribute("x", x); t.setAttribute("y", y);
-    t.setAttribute("text-anchor", anchor);
-    t.setAttribute("class", cls);
-    // wrap roughly
-    const max = 14;
-    if (str.length <= max) {
-      t.textContent = str;
-    } else {
-      const words = str;
-      const l1 = words.slice(0, max);
-      const l2 = words.slice(max, max * 2);
-      const tspan1 = document.createElementNS(NS, "tspan");
-      tspan1.setAttribute("x", x); tspan1.setAttribute("dy", "0"); tspan1.textContent = l1;
-      const tspan2 = document.createElementNS(NS, "tspan");
-      tspan2.setAttribute("x", x); tspan2.setAttribute("dy", "14"); tspan2.textContent = l2 + (words.length > max * 2 ? "…" : "");
-      t.appendChild(tspan1); t.appendChild(tspan2);
-    }
-    svg.appendChild(t);
-  }
-
-  // center
-  circle(cx, cy, 78, "#466B4C");
-  text(cx, cy - 6, "核心主张", "hub-label");
-  text(cx, cy + 18, data.center.title.slice(0, 12) + "…", "center-label");
-
-  branches.forEach((b, i) => {
+  branches.forEach((branch, i) => {
     const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-    const [hx, hy] = polar(cx, cy, 210, ang);
-    line(cx, cy, hx, hy, 0.45);
-    circle(hx, hy, 42, "#466B4C");
-    text(hx, hy + 4, b.title, "hub-label");
+    const r = 176;
+    const x = cx + r * Math.cos(ang);
+    const y = cy + r * Math.sin(ang);
+    const active = branch.id === focusId;
+    const x1 = cx + 18 * Math.cos(ang);
+    const y1 = cy + 18 * Math.sin(ang);
+    const mx = (x1 + x) / 2;
+    const my = (y1 + y) / 2;
+    const cpx = mx - (y - y1) * 0.16;
+    const cpy = my + (x - x1) * 0.16;
 
-    const kids = b.children || [];
-    kids.forEach((p, j) => {
-      const spread = Math.min(0.55, 0.18 * Math.max(kids.length, 1));
-      const a2 = ang - spread / 2 + (kids.length === 1 ? spread / 2 : (j * spread) / Math.max(kids.length - 1, 1));
-      const [px, py] = polar(cx, cy, 360, a2);
-      line(hx, hy, px, py, 0.3);
-      circle(px, py, 28, "#e8f0e9", "#466B4C");
-      text(px, py + 4, p.title.slice(0, 10), "node-label");
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", "M " + x1 + " " + y1 + " Q " + cpx + " " + cpy + " " + x + " " + y);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", active ? "#c83c2f" : "rgba(28,23,20,0.2)");
+    path.setAttribute("stroke-width", active ? "1.5" : "1");
+    svg.appendChild(path);
 
-      const leaves = p.children || [];
-      leaves.slice(0, 8).forEach((leaf, k) => {
-        const leafSpread = Math.min(0.42, 0.08 * Math.max(leaves.length, 1));
-        const a3 = a2 - leafSpread / 2 + (leaves.length === 1 ? leafSpread / 2 : (k * leafSpread) / Math.max(Math.min(leaves.length, 8) - 1, 1));
-        const [lx, ly] = polar(cx, cy, 500, a3);
-        line(px, py, lx, ly, 0.18);
-        circle(lx, ly, 7, "#f3c96b");
-      });
+    const end = document.createElementNS(NS, "circle");
+    end.setAttribute("cx", x);
+    end.setAttribute("cy", y);
+    end.setAttribute("r", active ? "4.5" : "3.5");
+    end.setAttribute("fill", active ? "#c83c2f" : "#1c1714");
+    svg.appendChild(end);
+
+    const place = labelPlacement(ang, x, y);
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-pressed", active ? "true" : "false");
+    g.setAttribute("aria-label", branch.title);
+    g.style.cursor = "pointer";
+
+    const width = Math.max(52, branch.title.length * 18);
+    const hitX = place.anchor === "start" ? place.x - 6 : place.anchor === "end" ? place.x - width : place.x - width / 2;
+    const hit = document.createElementNS(NS, "rect");
+    hit.setAttribute("x", hitX);
+    hit.setAttribute("y", place.y - 20);
+    hit.setAttribute("width", width + 10);
+    hit.setAttribute("height", 32);
+    hit.setAttribute("fill", "transparent");
+    g.appendChild(hit);
+
+    const text = document.createElementNS(NS, "text");
+    text.setAttribute("x", place.x);
+    text.setAttribute("y", place.y);
+    text.setAttribute("text-anchor", place.anchor);
+    text.setAttribute("class", active ? "hub-label is-active" : "hub-label");
+    text.textContent = branch.title;
+    g.appendChild(text);
+
+    const choose = () => onPick(branch.id);
+    g.addEventListener("click", choose);
+    g.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        choose();
+      }
     });
+    svg.appendChild(g);
   });
 }
 
-window.OctoMap = { loadTree, renderLegend, renderHierarchy, renderRadial };
+const QUOTE = "the problem is always time, it's not the space itself.";
+
+function renderBody(text) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  return p;
+}
+
+function renderReading(root, branch) {
+  root.innerHTML = "";
+  if (!branch) return;
+  const h2 = document.createElement("h2");
+  h2.id = branch.id;
+  h2.textContent = branch.title;
+  root.appendChild(h2);
+
+  (branch.children || []).forEach((child) => {
+    const article = document.createElement("article");
+    article.id = child.id;
+    article.className = "source";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = child.title;
+    article.appendChild(h3);
+
+    if (child.meta) {
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = child.meta;
+      article.appendChild(meta);
+    }
+
+    if (child.body) article.appendChild(renderBody(child.body));
+
+    (child.children || []).forEach((leaf) => {
+      if ((leaf.body || "").trim() === QUOTE) {
+        const quote = document.createElement("blockquote");
+        quote.id = leaf.id;
+        quote.textContent = QUOTE;
+        article.appendChild(quote);
+        return;
+      }
+      const note = document.createElement("div");
+      note.className = "note";
+      note.id = leaf.id;
+      if (leaf.title) {
+        const h4 = document.createElement("h4");
+        h4.textContent = leaf.title;
+        note.appendChild(h4);
+      }
+      if (leaf.body) note.appendChild(renderBody(leaf.body));
+      article.appendChild(note);
+    });
+
+    root.appendChild(article);
+  });
+}
+
+
+function renderSwitch(root, data, focusId, onPick) {
+  if (!root) return;
+  root.innerHTML = "";
+  (data.branches || []).forEach((branch) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = branch.title;
+    const active = branch.id === focusId;
+    button.className = active ? "is-active" : "";
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+    button.addEventListener("click", () => onPick(branch.id));
+    root.appendChild(button);
+  });
+}
+
+window.OctoMap = { loadTree, findBranch, renderDiagram, renderReading, renderSwitch };
