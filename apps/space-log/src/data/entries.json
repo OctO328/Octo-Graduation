@@ -1,9 +1,9 @@
 {
   "title": "Space Flow",
-  "scope": "工位区与开放场地 · 一周观察示例",
+  "scope": "左侧房间与右侧房间 · 一周观察示例",
   "timezone": "Asia/Shanghai",
-  "updated": "2026-12-02",
-  "schemaVersion": 5,
+  "updated": "2026-12-04",
+  "schemaVersion": 6,
   "activityTypes": [
     {
       "id": "prototype",
@@ -47,10 +47,10 @@
       "start": "2026-11-24T09:00:00+08:00",
       "end": "2026-11-24T09:40:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-door",
+      "stationId": "wr-door",
       "people": 2,
       "activity": "idle",
-      "note": "早到 · 通道",
+      "note": "南侧出入口",
       "images": []
     },
     {
@@ -58,10 +58,10 @@
       "start": "2026-11-24T09:20:00+08:00",
       "end": "2026-11-24T12:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-bench-a",
+      "stationId": "mou-work",
       "people": 3,
       "activity": "prototype",
-      "note": "北侧工位打样",
+      "note": "某工作区",
       "images": []
     },
     {
@@ -69,21 +69,21 @@
       "start": "2026-11-24T10:00:00+08:00",
       "end": "2026-11-24T13:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-bench-b",
+      "stationId": "practice-r1",
       "people": 4,
       "activity": "prototype",
-      "note": "北侧工位组装",
+      "note": "实践工作区",
       "images": []
     },
     {
       "id": "m4",
       "start": "2026-11-24T11:00:00+08:00",
       "end": "2026-11-24T12:30:00+08:00",
-      "roomId": "workshop",
-      "stationId": "ap-machine",
+      "roomId": "site",
+      "stationId": "xtool",
       "people": 2,
       "activity": "machine",
-      "note": "西侧设备",
+      "note": "XTool",
       "images": []
     },
     {
@@ -91,10 +91,10 @@
       "start": "2026-11-24T12:00:00+08:00",
       "end": "2026-11-24T12:40:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-collab",
+      "stationId": "bench-rs",
       "people": 5,
       "activity": "meeting",
-      "note": "南侧设备旁对方案",
+      "note": "工作台/工具区",
       "images": []
     },
     {
@@ -102,10 +102,10 @@
       "start": "2026-11-24T14:00:00+08:00",
       "end": "2026-11-24T17:30:00+08:00",
       "roomId": "workshop",
-      "stationId": "el-bench-a",
+      "stationId": "weld-w1",
       "people": 3,
       "activity": "electronics",
-      "note": "北侧工位电路",
+      "note": "焊接区",
       "images": []
     },
     {
@@ -113,10 +113,10 @@
       "start": "2026-11-24T15:00:00+08:00",
       "end": "2026-11-24T18:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "el-bench-b",
+      "stationId": "practice-r4",
       "people": 4,
       "activity": "electronics",
-      "note": "中部工位连测",
+      "note": "实践工作区",
       "images": []
     },
     {
@@ -124,10 +124,10 @@
       "start": "2026-11-24T16:00:00+08:00",
       "end": "2026-11-24T16:30:00+08:00",
       "roomId": "workshop",
-      "stationId": "el-storage",
+      "stationId": "material",
       "people": 1,
       "activity": "other",
-      "note": "东墙设备取件",
+      "note": "开源材料柜",
       "images": []
     },
     {
@@ -135,10 +135,10 @@
       "start": "2026-11-24T19:00:00+08:00",
       "end": "2026-11-24T22:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-bench-b",
+      "stationId": "octo-desk",
       "people": 3,
       "activity": "prototype",
-      "note": "夜场加急",
+      "note": "Octo办公桌",
       "images": []
     },
     {
@@ -146,21 +146,21 @@
       "start": "2026-11-24T20:00:00+08:00",
       "end": "2026-11-24T21:00:00+08:00",
       "roomId": "site",
-      "stationId": "el-collab",
+      "stationId": "sofa",
       "people": 6,
       "activity": "meeting",
-      "note": "场地体量旁讨论",
+      "note": "沙发",
       "images": []
     },
     {
       "id": "m11",
       "start": "2026-11-25T09:30:00+08:00",
       "end": "2026-11-25T11:30:00+08:00",
-      "roomId": "workshop",
-      "stationId": "ap-bench-a",
+      "roomId": "site",
+      "stationId": "print-3d",
       "people": 8,
       "activity": "class",
-      "note": "上午课程占满北侧工位",
+      "note": "3D打印区",
       "images": []
     },
     {
@@ -168,10 +168,10 @@
       "start": "2026-11-25T09:30:00+08:00",
       "end": "2026-11-25T11:30:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-machine",
+      "stationId": "xtool-print",
       "people": 2,
       "activity": "class",
-      "note": "同课设备演示",
+      "note": "XTOOL印刷机",
       "images": []
     },
     {
@@ -179,10 +179,10 @@
       "start": "2026-11-25T13:00:00+08:00",
       "end": "2026-11-25T16:00:00+08:00",
       "roomId": "site",
-      "stationId": "el-collab",
+      "stationId": "learn-1",
       "people": 5,
       "activity": "meeting",
-      "note": "开放场地讨论",
+      "note": "学习工作区",
       "images": []
     },
     {
@@ -190,10 +190,10 @@
       "start": "2026-11-25T14:00:00+08:00",
       "end": "2026-11-25T17:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "el-bench-a",
+      "stationId": "weld-e1",
       "people": 2,
       "activity": "electronics",
-      "note": "电路收尾",
+      "note": "焊接区",
       "images": []
     },
     {
@@ -201,10 +201,10 @@
       "start": "2026-11-26T10:00:00+08:00",
       "end": "2026-11-26T12:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-bench-b",
+      "stationId": "vecto-desk",
       "people": 1,
       "activity": "prototype",
-      "note": "低峰，一人制作",
+      "note": "Vecto办公桌",
       "images": []
     },
     {
@@ -212,10 +212,10 @@
       "start": "2026-11-26T15:00:00+08:00",
       "end": "2026-11-26T18:30:00+08:00",
       "roomId": "workshop",
-      "stationId": "el-bench-b",
+      "stationId": "drawer-e",
       "people": 3,
       "activity": "electronics",
-      "note": "下午回流",
+      "note": "工具抽屉",
       "images": []
     },
     {
@@ -226,18 +226,18 @@
       "stationId": "el-door",
       "people": 4,
       "activity": "idle",
-      "note": "场地通道聚散",
+      "note": "南侧出入口",
       "images": []
     },
     {
       "id": "m18",
       "start": "2026-11-27T11:00:00+08:00",
       "end": "2026-11-27T15:00:00+08:00",
-      "roomId": "workshop",
-      "stationId": "ap-bench-a",
+      "roomId": "site",
+      "stationId": "bambu",
       "people": 2,
       "activity": "prototype",
-      "note": "周四稳态",
+      "note": "Bambu",
       "images": []
     },
     {
@@ -245,10 +245,10 @@
       "start": "2026-11-27T13:00:00+08:00",
       "end": "2026-11-27T14:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-door",
+      "stationId": "wr-door",
       "people": 3,
       "activity": "idle",
-      "note": "访客从通道经过",
+      "note": "南侧出入口",
       "images": []
     },
     {
@@ -256,10 +256,10 @@
       "start": "2026-11-28T16:00:00+08:00",
       "end": "2026-11-28T21:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "ap-bench-b",
+      "stationId": "practice-r3",
       "people": 5,
       "activity": "prototype",
-      "note": "周五冲刺",
+      "note": "实践工作区",
       "images": []
     },
     {
@@ -267,10 +267,10 @@
       "start": "2026-11-28T17:00:00+08:00",
       "end": "2026-11-28T20:00:00+08:00",
       "roomId": "workshop",
-      "stationId": "el-bench-a",
+      "stationId": "weld-e2",
       "people": 3,
       "activity": "electronics",
-      "note": "并行电路",
+      "note": "焊接区",
       "images": []
     },
     {
@@ -278,10 +278,10 @@
       "start": "2026-11-28T19:30:00+08:00",
       "end": "2026-11-28T20:30:00+08:00",
       "roomId": "site",
-      "stationId": "el-collab",
+      "stationId": "learn-2",
       "people": 7,
       "activity": "meeting",
-      "note": "交付前讨论",
+      "note": "学习工作区",
       "images": []
     }
   ]

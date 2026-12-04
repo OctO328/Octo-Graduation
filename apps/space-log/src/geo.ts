@@ -35,9 +35,9 @@ export function slotInStation(st: Station, index: number, total: number) {
   return { x, y };
 }
 
-/** South entrance only. ap-door is an internal aisle, not the way in. */
+/** South door of the room this person is in. */
 export function doorId(roomId: string) {
-  void roomId;
+  if (roomId === "workshop") return "wr-door";
   return "el-door";
 }
 

@@ -38,7 +38,7 @@ export function MapView() {
                 height: `${b.height * 100}%`,
               }}
               onClick={() => setSelected(st.id)}
-              aria-label={st.name_zh}
+              aria-label={st.note_zh ? `${st.name_zh}。${st.note_zh}` : st.name_zh}
               title={st.name_zh}
             >
               {n > 0 && <span className="badge">{n}</span>}

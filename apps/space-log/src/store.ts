@@ -4,7 +4,7 @@ import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
 
-const LS_KEY = "octo-flow-v5-lineplan";
+const LS_KEY = "octo-flow-v6-flc";
 const ACCENT = "#C83C2F";
 
 function withSeedPalette(d: LogData): LogData {
@@ -27,7 +27,7 @@ const STATION_FALLBACK: Record<string, string> = {
 };
 
 function migrate(e: Entry): Entry {
-  const stationId = e.stationId || (e.zoneId === "electronic-lab" ? "el-bench-a" : "ap-bench-b");
+  const stationId = e.stationId || "learn-1";
   let roomId = e.roomId || "";
   if (roomId === "advanced-prototyping") roomId = "workshop";
   if (roomId === "electronic-lab") {
@@ -40,7 +40,7 @@ function migrate(e: Entry): Entry {
   return {
     ...e,
     roomId,
-    stationId: known ? stationId : STATION_FALLBACK[stationId] || "ap-bench-b",
+    stationId: known ? stationId : STATION_FALLBACK[stationId] || "learn-1",
   };
 }
 
@@ -102,7 +102,7 @@ export const useStore = create<Store>((set, get) => {
     meta: mapMeta as MapMeta,
     data,
     t: min + (max - min) * 0.35,
-    selectedStation: "ap-bench-b",
+    selectedStation: "learn-1",
     playing: false,
     setT: (t) => set({ t }),
     setSelectedStation: (id) => set({ selectedStation: id }),

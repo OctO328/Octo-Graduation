@@ -8,6 +8,7 @@ export type Station = {
   id: string;
   roomId: string;
   name_zh: string;
+  note_zh?: string;
   kind: string;
   poly: number[][];
 };

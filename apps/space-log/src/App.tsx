@@ -57,14 +57,18 @@ export default function App() {
   const selectedLabel = useMemo(() => {
     const st = meta.stations.find((s) => s.id === selected);
     const room = meta.rooms.find((r) => r.id === st?.roomId);
-    return { room: room?.name_zh || "", st: st?.name_zh || selected };
+    return {
+      room: room?.name_zh || "",
+      st: st?.name_zh || selected,
+      note: st?.note_zh || "",
+    };
   }, [meta, selected]);
 
   const story = useMemo(() => {
     if (!stats.people) return "此刻偏空。拖动时间，看人从南侧门口进来，在场地里走动，再离开。";
-    if (stats.workshop > stats.site * 1.4) return "人主要停在右侧工位与设备旁。";
-    if (stats.site > stats.workshop * 1.2) return "开放场地有聚集，进出仍走南侧门口。";
-    return "工位区与开放场地同时有人。";
+    if (stats.workshop > stats.site * 1.4) return "人主要停在右侧房间。";
+    if (stats.site > stats.workshop * 1.2) return "人主要停在左侧房间。";
+    return "左右两个房间同时有人。";
   }, [stats]);
 
   function exportJson() {
@@ -127,7 +131,7 @@ export default function App() {
             <span>{selectedLabel.room || "平面"}</span>
             {selectedLabel.st ? <span>{selectedLabel.st}</span> : null}
           </p>
-          <p className="map-note">{story}</p>
+          <p className="map-note">{selectedLabel.note || story}</p>
           <p className="map-count">
             {stats.people} 人在场
             <span className="sep" />
@@ -153,11 +157,11 @@ export default function App() {
           <b>{stats.people}</b>
         </p>
         <p>
-          <span>工位区</span>
+          <span>右侧房间</span>
           <b>{stats.workshop}</b>
         </p>
         <p>
-          <span>开放场地</span>
+          <span>左侧房间</span>
           <b>{stats.site}</b>
         </p>
         <p className="legend-m">
