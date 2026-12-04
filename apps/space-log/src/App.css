@@ -171,10 +171,29 @@ h1 {
   pointer-events: all;
   cursor: pointer;
   outline: none;
+  border: none;
+  border-radius: 0;
+  appearance: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
+.station-poly:focus,
 .station-poly:focus-visible {
   outline: none;
+  border: none;
+  border-radius: 0;
+  appearance: none;
+  box-shadow: none;
+}
+
+.station-layer:focus,
+.station-layer:focus-visible,
+.map-stage:focus-within {
+  outline: none;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none;
 }
 
 .map-pop {

@@ -52,6 +52,7 @@ export function MapView() {
             onMouseLeave={() => setTipId((cur) => (cur === st.id ? null : cur))}
             onFocus={() => setTipId(st.id)}
             onBlur={() => setTipId((cur) => (cur === st.id ? null : cur))}
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => setSelected(st.id)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
