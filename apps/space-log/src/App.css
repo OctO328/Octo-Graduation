@@ -140,44 +140,68 @@ h1 {
 }
 
 .overlay,
-.agent-layer {
+.agent-layer,
+.station-layer {
   position: absolute;
   inset: 0;
 }
 
-.station {
-  position: absolute;
-  border: 1px solid transparent;
-  background: transparent;
+.station-layer {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  z-index: 2;
+}
+
+.overlay {
+  pointer-events: none;
+  z-index: 3;
+}
+
+.agent-layer {
+  pointer-events: none;
+  z-index: 5;
+}
+
+.station-poly {
+  fill: transparent;
+  stroke: rgba(28, 23, 20, 0.22);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
   cursor: pointer;
-  padding: 0;
 }
 
-.station:hover {
-  background: rgba(200, 60, 47, 0.07);
+.station-poly:hover,
+.station-poly:focus-visible {
+  fill: rgba(200, 60, 47, 0.16);
+  stroke: rgba(200, 60, 47, 0.75);
+  stroke-width: 1.5px;
+  outline: none;
 }
 
-.station.active {
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
-  background: rgba(200, 60, 47, 0.08);
+.station-poly.active {
+  fill: rgba(200, 60, 47, 0.18);
+  stroke: var(--accent);
+  stroke-width: 2px;
 }
 
-.station.circulation {
-  border: 0;
+.station-poly.circulation {
+  fill: none;
+  stroke: none;
 }
 
-.station.circulation:hover,
-.station.circulation.active {
-  background: transparent;
-  outline: 1px dashed rgba(200, 60, 47, 0.55);
-  outline-offset: -1px;
+.station-poly.circulation:hover,
+.station-poly.circulation:focus-visible,
+.station-poly.circulation.active {
+  fill: none;
+  stroke: rgba(200, 60, 47, 0.55);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 3;
 }
 
 .badge {
   position: absolute;
-  top: 2px;
-  right: 2px;
   min-width: 16px;
   height: 16px;
   background: var(--accent);
