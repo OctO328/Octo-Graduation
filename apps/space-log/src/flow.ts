@@ -419,19 +419,48 @@ const PERSON_PALETTE = [
   "#00838F", // dark cyan
 ] as const;
 
-const RESIDENT_COLORS: Record<string, string> = {
-  "octo-desk": "#C83C2F",
-  "vecto-desk": "#1565C0",
-  "sav-desk": "#2E7D32",
+const RESIDENT_PERSON_COLORS: Record<string, string> = {
+  octo: "#C83C2F",
+  vecto: "#1565C0",
+  saverio: "#2E7D32",
 };
 
-export function isResidentStation(stationId: string) {
-  return stationId === "octo-desk" || stationId === "vecto-desk" || stationId === "sav-desk";
+const RESIDENT_STATION_PERSON: Record<string, string> = {
+  "octo-desk": "octo",
+  "vecto-desk": "vecto",
+  "sav-desk": "saverio",
+};
+
+export function resolveResidentId(personId?: string, stationId?: string) {
+  if (personId && RESIDENT_PERSON_COLORS[personId]) return personId;
+  if (stationId && RESIDENT_STATION_PERSON[stationId]) return RESIDENT_STATION_PERSON[stationId];
+  return null;
 }
 
-export function personColor(id: string, stationId?: string) {
-  if (stationId && RESIDENT_COLORS[stationId]) return RESIDENT_COLORS[stationId];
-  const i = hashSeed(id, 0) % PERSON_PALETTE.length;
+export function isResidentStation(stationId: string) {
+  return Boolean(RESIDENT_STATION_PERSON[stationId]);
+}
+
+export function isResidentAgent(personId?: string, stationId?: string) {
+  return Boolean(resolveResidentId(personId, stationId));
+}
+
+export type PersonColorOpts = {
+  stationId?: string;
+  groupId?: string;
+  personId?: string;
+};
+
+/** Residents keep fixed colors. Grouped classmates share one hue by groupId. Else per-person via id. */
+export function personColor(id: string, stationIdOrOpts?: string | PersonColorOpts) {
+  const opts: PersonColorOpts =
+    typeof stationIdOrOpts === "string" || stationIdOrOpts === undefined
+      ? { stationId: stationIdOrOpts }
+      : stationIdOrOpts;
+  const resident = resolveResidentId(opts.personId, opts.stationId);
+  if (resident) return RESIDENT_PERSON_COLORS[resident];
+  const key = opts.groupId || id;
+  const i = hashSeed(key, 0) % PERSON_PALETTE.length;
   return PERSON_PALETTE[i];
 }
 

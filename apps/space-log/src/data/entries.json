@@ -3,7 +3,7 @@
   "scope": "左侧房间与右侧房间 · 现场观察",
   "timezone": "Asia/Shanghai",
   "updated": "2026-12-06",
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "activityTypes": [
     {
       "id": "prototype",
@@ -73,18 +73,8 @@
       "people": 1,
       "activity": "prototype",
       "note": "Vecto",
-      "images": []
-    },
-    {
-      "id": "d1206-r-octo",
-      "start": "2026-12-06T17:00:00+08:00",
-      "end": "2026-12-06T23:00:00+08:00",
-      "roomId": "workshop",
-      "stationId": "octo-desk",
-      "people": 1,
-      "activity": "prototype",
-      "note": "Octo；拍摄视角：工作桌朝外",
-      "images": []
+      "images": [],
+      "personId": "vecto"
     },
     {
       "id": "d1206-l-learn3",
@@ -120,25 +110,78 @@
       "images": []
     },
     {
-      "id": "d1206-l-pink-laser",
+      "id": "d1206-r-octo-1",
+      "start": "2026-12-06T17:00:00+08:00",
+      "end": "2026-12-06T20:30:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "octo",
+      "note": "Octo",
+      "images": []
+    },
+    {
+      "id": "d1206-r-octo-2",
+      "start": "2026-12-06T20:30:00+08:00",
+      "end": "2026-12-06T21:30:00+08:00",
+      "roomId": "site",
+      "stationId": "practice-show",
+      "people": 1,
+      "activity": "meeting",
+      "personId": "octo",
+      "note": "Octo · 与激光切割区同学在窗边实践工作区边做边聊",
+      "images": []
+    },
+    {
+      "id": "d1206-r-octo-3",
+      "start": "2026-12-06T21:30:00+08:00",
+      "end": "2026-12-06T23:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "octo",
+      "note": "Octo",
+      "images": []
+    },
+    {
+      "id": "d1206-l-group-laser",
       "start": "2026-12-06T19:00:00+08:00",
       "end": "2026-12-06T20:30:00+08:00",
       "roomId": "site",
       "stationId": "laser-cut",
       "people": 1,
       "activity": "machine",
-      "note": "粉衣服女生 · 在激光切割区与窗边实践工作区之间来回",
+      "groupId": "g1206-window",
+      "personId": "classmate-window-a",
+      "note": "小组同学 A · 激光切割区（与实践工作区同学一组）",
       "images": []
     },
     {
-      "id": "d1206-l-pink-practice",
+      "id": "d1206-l-group-practice",
       "start": "2026-12-06T19:00:00+08:00",
       "end": "2026-12-06T20:30:00+08:00",
       "roomId": "site",
       "stationId": "practice-show",
       "people": 1,
       "activity": "prototype",
-      "note": "粉衣服女生 · 窗边实践工作区（与激光切割区来回）",
+      "groupId": "g1206-window",
+      "personId": "classmate-window-b",
+      "note": "小组同学 B · 窗边实践工作区（与激光切割区同学一组）",
+      "images": []
+    },
+    {
+      "id": "d1206-l-group-laser-chat",
+      "start": "2026-12-06T20:30:00+08:00",
+      "end": "2026-12-06T21:30:00+08:00",
+      "roomId": "site",
+      "stationId": "practice-show",
+      "people": 1,
+      "activity": "meeting",
+      "groupId": "g1206-window",
+      "personId": "classmate-window-a",
+      "note": "小组同学 A · 原激光切割区，与 Octo 在实践工作区边做边聊",
       "images": []
     }
   ]

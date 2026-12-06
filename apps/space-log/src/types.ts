@@ -41,6 +41,10 @@ export type Entry = {
   note?: string;
   images?: string[];
   zoneId?: string;
+  /** Classmates sharing this id render as the same color. */
+  groupId?: string;
+  /** Stable person key; residents use octo / vecto / saverio. */
+  personId?: string;
 };
 
 export type LogData = {
@@ -63,4 +67,6 @@ export type Agent = {
   label: string;
   start: number;
   end: number;
+  groupId?: string;
+  personId?: string;
 };

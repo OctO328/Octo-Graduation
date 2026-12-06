@@ -173,6 +173,8 @@ export const useStore = create<Store>((set, get) => {
             label: `${st?.name_zh || e.stationId} · ${label}`,
             start,
             end,
+            groupId: e.groupId,
+            personId: e.personId,
           });
         }
       }
