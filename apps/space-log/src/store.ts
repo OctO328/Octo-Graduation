@@ -1,12 +1,12 @@
 import { create } from "zustand";
 import type { Agent, AgentStop, Entry, LogData, MapMeta } from "./types";
+import { activityLegendColor, activityLabel } from "./activity";
 import { personColor } from "./flow";
 import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
 
 const LS_KEY = "octo-flow-v6-flc";
-const ACCENT = "#C83C2F";
 
 function withSeedPalette(d: LogData): LogData {
   const seedTypes = (seed as LogData).activityTypes;
@@ -153,12 +153,11 @@ export const useStore = create<Store>((set, get) => {
     agents: () => {
       const t = get().t;
       const all = get().data.entries || [];
-      const types = get().data.activityTypes;
       const stations = get().meta.stations;
       const list: Agent[] = [];
 
-      const actColor = (id: string) => types.find((a) => a.id === id)?.color || ACCENT;
-      const actLabel = (id: string) => types.find((a) => a.id === id)?.label || id;
+      const actColor = (id: string) => activityLegendColor(id);
+      const actLabel = (id: string) => activityLabel(id);
 
       // Named people: merge all their day segments into one agent when any segment is active.
       const byPerson = new Map<string, Entry[]>();

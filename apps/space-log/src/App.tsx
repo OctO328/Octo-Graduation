@@ -4,6 +4,7 @@ import { MapView } from "./components/MapView";
 import { Timeline } from "./components/Timeline";
 import { EntryForm } from "./components/EntryForm";
 import { EntryList } from "./components/EntryList";
+import { FIELD_KINDS, activityLabel } from "./activity";
 import { useStore } from "./store";
 import type { LogData } from "./types";
 import "./App.css";
@@ -166,14 +167,14 @@ export default function App() {
         <p className="legend-m">
           <span>方式</span>
           <span className="chips">
-            {data.activityTypes.map((a) => (
+            {FIELD_KINDS.map((a) => (
               <em key={a.id}>
-                <i style={{ background: a.color }} />
+                <i className="field-swatch" style={{ background: a.legend }} />
                 {a.label}
               </em>
             ))}
           </span>
-          <span className="legend-cap">圆点填充=人/小组；外圈颜色=此刻在做什么</span>
+          <span className="legend-cap">浅色场域=活动氛围；圆点填充=人/小组</span>
         </p>
       </section>
 
@@ -212,8 +213,7 @@ export default function App() {
                 {agentList.map((a) => {
                   const st = meta.stations.find((s) => s.id === a.stationId);
                   const room = meta.rooms.find((r) => r.id === st?.roomId);
-                  const actLabel =
-                    data.activityTypes.find((x) => x.id === a.activity)?.label || a.activity;
+                  const actLabel = activityLabel(a.activity);
                   const who =
                     a.personId === "octo"
                       ? "Octo"
@@ -230,13 +230,7 @@ export default function App() {
                     "";
                   return (
                     <article key={a.id} className="live-row">
-                      <i
-                        className="dot"
-                        style={{
-                          background: a.color,
-                          boxShadow: `0 0 0 2px ${a.activityColor}`,
-                        }}
-                      />
+                      <i className="dot" style={{ background: a.color }} />
                       <div>
                         <div className="lc-top">
                           {who} · {actLabel}

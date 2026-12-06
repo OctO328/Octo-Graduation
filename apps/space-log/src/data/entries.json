@@ -3,42 +3,27 @@
   "scope": "左侧房间与右侧房间 · 现场观察",
   "timezone": "Asia/Shanghai",
   "updated": "2026-12-06",
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "activityTypes": [
     {
       "id": "prototype",
       "label": "制作",
-      "color": "#FF6F00"
-    },
-    {
-      "id": "electronics",
-      "label": "电路",
-      "color": "#2979FF"
+      "color": "#E6C7B0"
     },
     {
       "id": "meeting",
       "label": "讨论",
-      "color": "#00C853"
+      "color": "#B7D0C2"
     },
     {
       "id": "class",
       "label": "课程",
-      "color": "#AA00FF"
+      "color": "#C9B8D8"
     },
     {
       "id": "machine",
       "label": "设备",
-      "color": "#FFD600"
-    },
-    {
-      "id": "idle",
-      "label": "路过",
-      "color": "#78909C"
-    },
-    {
-      "id": "other",
-      "label": "其他",
-      "color": "#FF1744"
+      "color": "#B8C6D4"
     }
   ],
   "entries": [
@@ -49,7 +34,7 @@
       "roomId": "workshop",
       "stationId": "weld-w1",
       "people": 1,
-      "activity": "electronics",
+      "activity": "prototype",
       "note": "汉西区电子工作台（map 焊接区西侧 weld-w1）；视角：Octo工作桌朝外",
       "images": []
     },

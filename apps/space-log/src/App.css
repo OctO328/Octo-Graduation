@@ -239,13 +239,30 @@ h1 {
   pointer-events: none;
 }
 
+.field-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.activity-field {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(0.6px);
+  pointer-events: none;
+  z-index: 3;
+}
+
 .agent {
   position: absolute;
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  border: 2px solid #fff;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.06);
   pointer-events: none;
   z-index: 5;
 }
@@ -397,6 +414,11 @@ h1 {
   align-items: center;
 }
 
+.legend-m i.field-swatch {
+  border-radius: 50%;
+  opacity: 0.95;
+  box-shadow: inset 0 0 0 1px rgba(28, 23, 20, 0.08);
+}
 .legend-m i {
   width: 6px;
   height: 6px;
