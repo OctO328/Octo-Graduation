@@ -409,6 +409,18 @@ function join(parts: Knot[][]): Knot[] {
 }
 
 
+/** True when the current route segment is a walk, not a station hold (incl. door transit). */
+export function routeIsMoving(knots: Knot[], u: number): boolean {
+  const t = clamp(u, 0, 1);
+  if (!knots.length || t <= knots[0].t) return false;
+  let i = 1;
+  while (i < knots.length - 1 && knots[i].t < t) i++;
+  const a = knots[i - 1];
+  const b = knots[Math.min(i, knots.length - 1)];
+  if (b.t - a.t <= 1e-6) return false;
+  return hypot(a, b) >= 0.008;
+}
+
 export function sampleRoute(knots: Knot[], u: number, drift: boolean, phase: number): Pt {
   const t = clamp(u, 0, 1);
   if (!knots.length) return { x: 0.2, y: 0.95 };

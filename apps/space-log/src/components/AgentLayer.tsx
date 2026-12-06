@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useMemo, useRef } from "react";
 import { fieldMeta, washKind } from "../activity";
-import { buildRoute, hashSeed, isResidentAgent, sampleRoute } from "../flow";
+import { buildRoute, hashSeed, isResidentAgent, routeIsMoving, sampleRoute } from "../flow";
 import { useStore } from "../store";
 import type { Agent } from "../types";
 
@@ -36,7 +36,6 @@ const CLASS_MAX_SPAN = 0.13;
 
 /** Padding beyond the circumradius: ~2.5 person-dot diameters (14px on a ~1200px-wide map). */
 const FIELD_PAD = 0.028;
-const SOLO_PAD = 0.022;
 
 function sep(a: Placed, b: Placed) {
   const dx = a.x - b.x;
@@ -123,12 +122,14 @@ function clusterFields(placed: Placed[]): FieldBlob[] {
       }
     }
 
+    // A field exists only while 2+ people are gathered. Lone walkers keep no halo.
+    if (group.length < 2) continue;
+
     const meta = fieldMeta(kind);
     if (!meta) continue;
 
     const { cx, cy, r } = circumcircle(group);
-    const pad = group.length === 1 ? SOLO_PAD : FIELD_PAD;
-    const radius = r + pad;
+    const radius = r + FIELD_PAD;
 
     out.push({
       id: `field:${kind}:${group
@@ -189,11 +190,14 @@ export function AgentLayer() {
       const phase = (hashSeed(a.id, a.start) % 1000) / 100;
       const pt = sampleRoute(knots, u, !reduce, phase);
       const st = stations.find((s) => s.id === a.stationId);
+      const transit =
+        a.activity === "idle" ||
+        routeIsMoving(knots, u);
       return {
         agent: a,
         x: pt.x,
         y: pt.y,
-        kind: washKind(a.activity),
+        kind: transit ? null : washKind(a.activity),
         roomId: a.roomId || st?.roomId || "",
       };
     });
