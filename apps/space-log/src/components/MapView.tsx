@@ -26,14 +26,7 @@ function popupStyle(st: Station): CSSProperties {
 export function MapView() {
   const meta = useStore((s) => s.meta);
   const setSelected = useStore((s) => s.setSelectedStation);
-  const active = useStore((s) => s.activeEntries);
-  const entries = active();
   const [tipId, setTipId] = useState<string | null>(null);
-
-  const counts: Record<string, number> = {};
-  for (const e of entries) {
-    counts[e.stationId] = (counts[e.stationId] || 0) + (Number(e.people) || 0);
-  }
 
   const tip = meta.stations.find((st) => st.id === tipId) ?? null;
 
@@ -67,27 +60,6 @@ export function MapView() {
           />
         ))}
       </svg>
-      <div className="overlay">
-        {meta.stations.map((st) => {
-          const n = counts[st.id] || 0;
-          if (n <= 0) return null;
-          const b = polyBox(st.poly);
-          return (
-            <span
-              key={st.id}
-              className="badge"
-              style={{
-                left: `${(b.left + b.width) * 100}%`,
-                top: `${b.top * 100}%`,
-                transform: "translate(-100%, 0)",
-                marginTop: 2,
-              }}
-            >
-              {n}
-            </span>
-          );
-        })}
-      </div>
       <AgentLayer />
       {tip ? (
         <div className="map-pop" style={popupStyle(tip)} role="tooltip">

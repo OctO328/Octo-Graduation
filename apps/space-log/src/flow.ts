@@ -399,6 +399,42 @@ export function varyColor(hex: string, index: number) {
   return `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
 }
 
+/** Strong, clearly distinct person hues. Stable for a given id via hashSeed. */
+const PERSON_PALETTE = [
+  "#E53935", // red
+  "#1E88E5", // blue
+  "#43A047", // green
+  "#FB8C00", // orange
+  "#8E24AA", // purple
+  "#00ACC1", // cyan
+  "#F9A825", // amber
+  "#D81B60", // magenta
+  "#3949AB", // indigo
+  "#00897B", // teal
+  "#7CB342", // lime
+  "#5E35B1", // deep purple
+  "#039BE5", // light blue
+  "#C0CA33", // lime yellow
+  "#EC407A", // pink
+  "#00838F", // dark cyan
+] as const;
+
+const RESIDENT_COLORS: Record<string, string> = {
+  "octo-desk": "#C83C2F",
+  "vecto-desk": "#1565C0",
+  "sav-desk": "#2E7D32",
+};
+
+export function isResidentStation(stationId: string) {
+  return stationId === "octo-desk" || stationId === "vecto-desk" || stationId === "sav-desk";
+}
+
+export function personColor(id: string, stationId?: string) {
+  if (stationId && RESIDENT_COLORS[stationId]) return RESIDENT_COLORS[stationId];
+  const i = hashSeed(id, 0) % PERSON_PALETTE.length;
+  return PERSON_PALETTE[i];
+}
+
 export function buildRoute(opts: {
   id: string;
   start: number;

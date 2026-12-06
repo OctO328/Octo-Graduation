@@ -241,13 +241,21 @@ h1 {
 
 .agent {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
   border-radius: 50%;
   border: 1.5px solid #fff;
   pointer-events: none;
   z-index: 5;
+}
+
+.agent.resident {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-width: 2px;
+  z-index: 6;
 }
 
 .map-caption {

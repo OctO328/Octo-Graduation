@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import { buildRoute, hashSeed, sampleRoute, varyColor } from "../flow";
+import { buildRoute, hashSeed, isResidentStation, personColor, sampleRoute } from "../flow";
 import { useStore } from "../store";
 
 export function AgentLayer() {
@@ -45,7 +45,9 @@ export function AgentLayer() {
           const u = Number.isFinite(a.start) ? (t - a.start) / span : 0;
           const phase = (hashSeed(a.id, a.start) % 1000) / 100;
           const pt = sampleRoute(knots, u, !reduce, phase);
-          const color = varyColor(a.color, a.index);
+          const color = personColor(a.id, a.stationId);
+          const resident = isResidentStation(a.stationId);
+          const cls = resident ? "agent resident" : "agent";
           const left = `${pt.x * 100}%`;
           const top = `${pt.y * 100}%`;
 
@@ -53,7 +55,7 @@ export function AgentLayer() {
             return (
               <div
                 key={a.id}
-                className="agent"
+                className={cls}
                 title={a.label}
                 style={{ left, top, background: color, opacity: 1 }}
               />
@@ -63,7 +65,7 @@ export function AgentLayer() {
           return (
             <motion.div
               key={a.id}
-              className="agent"
+              className={cls}
               title={a.label}
               initial={false}
               animate={{ left, top, opacity: 1 }}
