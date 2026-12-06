@@ -183,6 +183,30 @@
       "personId": "classmate-window-a",
       "note": "小组同学 A · 原激光切割区，与 Octo 在实践工作区边做边聊",
       "images": []
+    },
+    {
+      "id": "d1206-l-saverio-desk",
+      "start": "2026-12-06T14:30:00+08:00",
+      "end": "2026-12-06T18:00:00+08:00",
+      "roomId": "site",
+      "stationId": "sav-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "saverio",
+      "note": "Saverio · 自己的工位；在工位与窗边实践工作区之间来回，帮同学收尾项目",
+      "images": []
+    },
+    {
+      "id": "d1206-l-saverio-practice",
+      "start": "2026-12-06T14:30:00+08:00",
+      "end": "2026-12-06T18:00:00+08:00",
+      "roomId": "site",
+      "stationId": "practice-show",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "saverio",
+      "note": "Saverio · 窗边实践工作区；帮其他同学完成项目（与 sav-desk 来回）",
+      "images": []
     }
   ]
 }
