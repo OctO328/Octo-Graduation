@@ -38,21 +38,20 @@ export default function App() {
   const agentList = agents();
 
   const stats = useMemo(() => {
-    const people = act.reduce((s, e) => s + (Number(e.people) || 0), 0);
     const byRoom: Record<string, number> = {};
-    for (const e of act) {
-      const rid = meta.stations.find((s) => s.id === e.stationId)?.roomId || e.roomId || "";
-      byRoom[rid] = (byRoom[rid] || 0) + (Number(e.people) || 0);
+    for (const a of agentList) {
+      const rid = a.roomId || meta.stations.find((s) => s.id === a.stationId)?.roomId || "";
+      byRoom[rid] = (byRoom[rid] || 0) + 1;
     }
     return {
-      people,
-      stations: new Set(act.map((e) => e.stationId)).size,
+      people: agentList.length,
+      stations: new Set(agentList.map((a) => a.stationId)).size,
       workshop: byRoom["workshop"] || 0,
       site: byRoom["site"] || 0,
       events: act.length,
       dots: agentList.length,
     };
-  }, [act, agentList.length, meta.stations]);
+  }, [act.length, agentList, meta.stations]);
 
   const selectedLabel = useMemo(() => {
     const st = meta.stations.find((s) => s.id === selected);
@@ -174,6 +173,7 @@ export default function App() {
               </em>
             ))}
           </span>
+          <span className="legend-cap">圆点填充=人/小组；外圈颜色=此刻在做什么</span>
         </p>
       </section>
 
@@ -203,28 +203,48 @@ export default function App() {
           <motion.div key={panel} className="below-body" {...panelMotion}>
             {panel === "live" && (
               <div className="live-grid">
-                {!act.length && (
+                {!agentList.length && (
                   <div className="empty">
                     <p>这一刻没有在场记录</p>
                     <span>拖动时间，或点播放</span>
                   </div>
                 )}
-                {act.map((e) => {
-                  const st = meta.stations.find((s) => s.id === e.stationId);
+                {agentList.map((a) => {
+                  const st = meta.stations.find((s) => s.id === a.stationId);
                   const room = meta.rooms.find((r) => r.id === st?.roomId);
-                  const color = data.activityTypes.find((a) => a.id === e.activity)?.color || "#C83C2F";
-                  const label = data.activityTypes.find((a) => a.id === e.activity)?.label || e.activity;
+                  const actLabel =
+                    data.activityTypes.find((x) => x.id === a.activity)?.label || a.activity;
+                  const who =
+                    a.personId === "octo"
+                      ? "Octo"
+                      : a.personId === "vecto"
+                        ? "Vecto"
+                        : a.personId === "saverio"
+                          ? "Saverio"
+                          : a.groupId
+                            ? "同组同学"
+                            : "同学";
+                  const note =
+                    a.stops?.find((s) => t >= s.start && t <= s.end)?.note ||
+                    a.stops?.[0]?.note ||
+                    "";
                   return (
-                    <article key={e.id} className="live-row">
-                      <i className="dot" style={{ background: color }} />
+                    <article key={a.id} className="live-row">
+                      <i
+                        className="dot"
+                        style={{
+                          background: a.color,
+                          boxShadow: `0 0 0 2px ${a.activityColor}`,
+                        }}
+                      />
                       <div>
                         <div className="lc-top">
-                          {e.people} 人 · {label}
+                          {who} · {actLabel}
                         </div>
                         <h3>
                           {room?.name_zh} · {st?.name_zh}
                         </h3>
-                        <p>{e.note || "—"}</p>
+                        <p>{note || a.label || "—"}</p>
                       </div>
                     </article>
                   );

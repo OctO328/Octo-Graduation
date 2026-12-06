@@ -56,6 +56,15 @@ export type LogData = {
   schemaVersion?: number;
 };
 
+export type AgentStop = {
+  stationId: string;
+  start: number;
+  end: number;
+  activity: string;
+  entryId: string;
+  note?: string;
+};
+
 export type Agent = {
   id: string;
   entryId: string;
@@ -69,4 +78,8 @@ export type Agent = {
   end: number;
   groupId?: string;
   personId?: string;
+  activity: string;
+  activityColor: string;
+  /** Multi-stop itinerary for one person (Saverio / Octo). */
+  stops?: AgentStop[];
 };

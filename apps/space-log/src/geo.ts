@@ -35,7 +35,17 @@ export function slotInStation(st: Station, index: number, total: number) {
   return { x, y };
 }
 
-/** South door of the room this person is in. */
+/** Prefer the room's own south doors; still expose both rooms' doors for RNG. */
+export function doorsForRoom(roomId: string): string[] {
+  if (roomId === "workshop") return ["wr-door", "wr-door-e"];
+  return ["el-door", "el-door-e"];
+}
+
+export function allSouthDoors(): string[] {
+  return ["el-door", "el-door-e", "wr-door", "wr-door-e"];
+}
+
+/** @deprecated use doorsForRoom / seeded pick — kept for callers */
 export function doorId(roomId: string) {
   if (roomId === "workshop") return "wr-door";
   return "el-door";

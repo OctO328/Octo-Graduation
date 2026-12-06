@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import type { Agent, Entry, LogData, MapMeta } from "./types";
+import type { Agent, AgentStop, Entry, LogData, MapMeta } from "./types";
+import { personColor } from "./flow";
 import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
@@ -150,31 +151,95 @@ export const useStore = create<Store>((set, get) => {
       });
     },
     agents: () => {
-      const act = get().activeEntries();
+      const t = get().t;
+      const all = get().data.entries || [];
       const types = get().data.activityTypes;
+      const stations = get().meta.stations;
       const list: Agent[] = [];
-      for (const e of act) {
-        const color = types.find((a) => a.id === e.activity)?.color || ACCENT;
-        const label = types.find((a) => a.id === e.activity)?.label || e.activity;
-        const n = Math.max(0, Math.min(14, Number(e.people) || 0));
-        const st = get().meta.stations.find((s) => s.id === e.stationId);
+
+      const actColor = (id: string) => types.find((a) => a.id === id)?.color || ACCENT;
+      const actLabel = (id: string) => types.find((a) => a.id === id)?.label || id;
+
+      // Named people: merge all their day segments into one agent when any segment is active.
+      const byPerson = new Map<string, Entry[]>();
+      const anon: Entry[] = [];
+      for (const e of all) {
+        if (e.personId) {
+          const arr = byPerson.get(e.personId) || [];
+          arr.push(e);
+          byPerson.set(e.personId, arr);
+        } else {
+          anon.push(e);
+        }
+      }
+
+      for (const [personId, entries] of byPerson) {
+        const stops: AgentStop[] = entries
+          .map((e) => {
+            const start = new Date(e.start).getTime();
+            const endRaw = new Date(e.end || e.start).getTime();
+            const end = Number.isFinite(endRaw) && endRaw > start ? endRaw : start + 60_000;
+            return {
+              stationId: e.stationId,
+              start,
+              end,
+              activity: e.activity,
+              entryId: e.id,
+              note: e.note,
+            };
+          })
+          .sort((a, b) => a.start - b.start);
+        const start = Math.min(...stops.map((s) => s.start));
+        const end = Math.max(...stops.map((s) => s.end));
+        if (t < start || t > end) continue;
+        const cur = [...stops].reverse().find((s) => t >= s.start && t <= s.end) || stops[0];
+        const st = stations.find((s) => s.id === cur.stationId);
+        const activity = cur.activity;
+        const id = `person:${personId}`;
+        list.push({
+          id,
+          entryId: cur.entryId,
+          stationId: cur.stationId,
+          roomId: st?.roomId || "workshop",
+          color: personColor(id, { stationId: cur.stationId, personId, groupId: entries[0]?.groupId }),
+          index: 0,
+          total: 1,
+          label: `${st?.name_zh || cur.stationId} · ${actLabel(activity)}`,
+          start,
+          end,
+          groupId: entries.find((e) => e.groupId)?.groupId,
+          personId,
+          activity,
+          activityColor: actColor(activity),
+          stops,
+        });
+      }
+
+      for (const e of anon) {
         const start = new Date(e.start).getTime();
         const endRaw = new Date(e.end || e.start).getTime();
         const end = Number.isFinite(endRaw) && endRaw > start ? endRaw : start + 60_000;
+        if (t < start || t > end) continue;
+        const n = Math.max(0, Math.min(14, Number(e.people) || 0));
+        const st = stations.find((s) => s.id === e.stationId);
+        const activity = e.activity;
         for (let i = 0; i < n; i++) {
+          const id = `${e.id}#${i}`;
           list.push({
-            id: `${e.id}#${i}`,
+            id,
             entryId: e.id,
             stationId: e.stationId,
             roomId: e.roomId || st?.roomId || "workshop",
-            color,
+            color: personColor(id, { stationId: e.stationId, groupId: e.groupId, personId: e.personId }),
             index: i,
             total: n,
-            label: `${st?.name_zh || e.stationId} · ${label}`,
+            label: `${st?.name_zh || e.stationId} · ${actLabel(activity)}`,
             start,
             end,
             groupId: e.groupId,
             personId: e.personId,
+            activity,
+            activityColor: actColor(activity),
           });
         }
       }

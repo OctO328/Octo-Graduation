@@ -1,5 +1,5 @@
 import type { Station } from "./types";
-import { doorId } from "./geo";
+import { doorsForRoom } from "./geo";
 import navJson from "./data/nav.json";
 
 export type Pt = { x: number; y: number };
@@ -79,10 +79,25 @@ function dedupe(pts: Pt[], min = 0.001): Pt[] {
   return out;
 }
 
+function inBounds(cell: Cell) {
+  return cell.c >= 0 && cell.r >= 0 && cell.c < COLS && cell.r < ROWS;
+}
+
 function inside(cell: Cell, room: RoomSide) {
-  if (cell.c < 0 || cell.r < 0 || cell.c >= COLS || cell.r >= ROWS) return false;
+  if (!inBounds(cell)) return false;
   if (room === "site" ? cell.c > SPLIT : cell.c <= SPLIT) return false;
   return WALK[cell.r * COLS + cell.c] === 1;
+}
+
+/** South corridor wall gap between rooms — treat as walkable for indoor cross-room paths. */
+function isBridge(cell: Cell) {
+  return cell.c >= 219 && cell.c <= 224 && cell.r >= 157 && cell.r <= 181;
+}
+
+function insideGlobal(cell: Cell) {
+  if (!inBounds(cell)) return false;
+  if (WALK[cell.r * COLS + cell.c] === 1) return true;
+  return isBridge(cell);
 }
 
 function cellPt(cell: Cell): Pt {
@@ -183,61 +198,66 @@ function astar(start: Cell, goal: Cell, room: RoomSide): Cell[] {
   return [start];
 }
 
-function los(a: Cell, b: Cell, room: RoomSide) {
-  const x0 = a.c;
-  const y0 = a.r;
-  const x1 = b.c;
-  const y1 = b.r;
-  let dx = Math.abs(x1 - x0);
-  let dy = Math.abs(y1 - y0);
-  if (Math.max(dx, dy) > 40) return false;
-  if (!inside(a, room) || !inside(b, room)) return false;
-  let x = x0;
-  let y = y0;
-  let n = 1 + dx + dy;
-  const sx = x1 > x0 ? 1 : -1;
-  const sy = y1 > y0 ? 1 : -1;
-  let err = dx - dy;
-  dx *= 2;
-  dy *= 2;
-  while (n > 0) {
-    if (!inside({ c: x, r: y }, room)) return false;
-    if (x === x1 && y === y1) return true;
-    if (err > 0) {
-      x += sx;
-      err -= dy;
-    } else if (err < 0) {
-      y += sy;
-      err += dx;
-    } else {
-      if (!inside({ c: x + sx, r: y }, room) || !inside({ c: x, r: y + sy }, room)) return false;
-      x += sx;
-      y += sy;
-      err = err - dy + dx;
-      n -= 1;
+
+
+
+function astarWalk(
+  start: Cell,
+  goal: Cell,
+  can: (cell: Cell) => boolean,
+): Cell[] {
+  if (!can(start) || !can(goal)) return [start];
+  if (start.c === goal.c && start.r === goal.r) return [start];
+  const startK = start.r * COLS + start.c;
+  const goalK = goal.r * COLS + goal.c;
+  const gScore = new Map<number, number>();
+  const prev = new Map<number, number>();
+  gScore.set(startK, 0);
+  const heap: HeapItem[] = [
+    { f: Math.abs(start.c - goal.c) + Math.abs(start.r - goal.r), g: 0, k: startK },
+  ];
+  const closed = new Uint8Array(COLS * ROWS);
+  while (heap.length) {
+    const cur = heapPop(heap);
+    if (!cur || closed[cur.k]) continue;
+    closed[cur.k] = 1;
+    if (cur.k === goalK) {
+      const out: Cell[] = [];
+      let k = goalK;
+      while (true) {
+        out.push({ c: k % COLS, r: Math.floor(k / COLS) });
+        if (k === startK) break;
+        const parent = prev.get(k);
+        if (parent === undefined) return [start];
+        k = parent;
+      }
+      out.reverse();
+      return out;
     }
-    n -= 1;
+    const c = cur.k % COLS;
+    const r = Math.floor(cur.k / COLS);
+    for (const [dc, dr] of DIRS) {
+      const nc = c + dc;
+      const nr = r + dr;
+      if (!can({ c: nc, r: nr })) continue;
+      const nk = nr * COLS + nc;
+      if (closed[nk]) continue;
+      const ng = cur.g + 1;
+      const old = gScore.get(nk);
+      if (old !== undefined && ng >= old) continue;
+      gScore.set(nk, ng);
+      prev.set(nk, cur.k);
+      heapPush(heap, {
+        f: ng + Math.abs(nc - goal.c) + Math.abs(nr - goal.r),
+        g: ng,
+        k: nk,
+      });
+    }
   }
-  return inside({ c: x1, r: y1 }, room);
+  return [start];
 }
 
-function pull(path: Cell[], room: RoomSide): Cell[] {
-  if (path.length < 3) return path;
-  const out: Cell[] = [path[0]];
-  let i = 0;
-  while (i < path.length - 1) {
-    const limit = Math.min(path.length - 1, i + 40);
-    let best = i + 1;
-    for (let k = i + 1; k <= limit; k++) {
-      if (los(path[i], path[k], room)) best = k;
-    }
-    out.push(path[best]);
-    i = best;
-  }
-  return out;
-}
-
-function densify(cells: Cell[]): Pt[] {
+function densifyGlobal(cells: Cell[]): Pt[] {
   if (!cells.length) return [];
   const pts: Pt[] = [];
   const push = (p: Pt) => {
@@ -283,31 +303,57 @@ function fan(cell: Cell, index: number, total: number, room: RoomSide): Cell {
   return found[Math.abs(index) % found.length];
 }
 
+function roomOf(stationId: string, stations: Station[]): RoomSide {
+  const st = stations.find((s) => s.id === stationId);
+  return st?.roomId === "workshop" ? "workshop" : "site";
+}
+
+function pickDoorId(homeRoom: RoomSide, rng: () => number): string {
+  const own = doorsForRoom(homeRoom);
+  const other = doorsForRoom(homeRoom === "site" ? "workshop" : "site");
+  // Bias to own room (~68%), but often use the other south door (~32%).
+  const pool = rng() < 0.68 ? own : other;
+  return pool[Math.floor(rng() * pool.length)] || own[0];
+}
+
 function pickSecondary(
   room: RoomSide,
   stationId: string,
   stations: Station[],
   rng: () => number,
   fallback: Cell,
-): Cell {
-  const pool = stations.filter(
+): { cell: Cell; stationId?: string; crossRoom: boolean } {
+  const same = stations.filter(
     (s) => s.roomId === room && s.id !== stationId && s.kind !== "circulation" && approaches[s.id],
+  );
+  const otherRoom: RoomSide = room === "site" ? "workshop" : "site";
+  const other = stations.filter(
+    (s) => s.roomId === otherRoom && s.kind !== "circulation" && approaches[s.id],
   );
   const openList = opens[room] ?? [];
   const roll = rng();
-  if ((roll < 0.34 || pool.length === 0) && openList.length) {
-    const pick = openList[Math.floor(rng() * openList.length)];
-    return asCell(pick, fallback);
+  // ~22% chance of a cross-room errand when possible
+  if (roll < 0.22 && other.length) {
+    const pick = other[Math.floor(rng() * other.length)];
+    return { cell: asCell(approaches[pick.id], fallback), stationId: pick.id, crossRoom: true };
   }
-  if (pool.length) {
-    const pick = pool[Math.floor(rng() * pool.length)];
-    return asCell(approaches[pick.id], fallback);
+  if ((roll < 0.42 || same.length === 0) && openList.length) {
+    const pick = openList[Math.floor(rng() * openList.length)];
+    return { cell: asCell(pick, fallback), crossRoom: false };
+  }
+  if (same.length) {
+    const pick = same[Math.floor(rng() * same.length)];
+    return { cell: asCell(approaches[pick.id], fallback), stationId: pick.id, crossRoom: false };
+  }
+  if (other.length && rng() < 0.5) {
+    const pick = other[Math.floor(rng() * other.length)];
+    return { cell: asCell(approaches[pick.id], fallback), stationId: pick.id, crossRoom: true };
   }
   if (openList.length) {
     const pick = openList[Math.floor(rng() * openList.length)];
-    return asCell(pick, fallback);
+    return { cell: asCell(pick, fallback), crossRoom: false };
   }
-  return fallback;
+  return { cell: fallback, crossRoom: false };
 }
 
 function stamp(pts: Pt[], t0: number, t1: number): Knot[] {
@@ -362,9 +408,6 @@ function join(parts: Knot[][]): Knot[] {
   return out;
 }
 
-function toPts(path: Cell[], room: RoomSide): Pt[] {
-  return densify(pull(path, room));
-}
 
 export function sampleRoute(knots: Knot[], u: number, drift: boolean, phase: number): Pt {
   const t = clamp(u, 0, 1);
@@ -464,6 +507,25 @@ export function personColor(id: string, stationIdOrOpts?: string | PersonColorOp
   return PERSON_PALETTE[i];
 }
 
+export function pathCells(from: Cell, to: Cell, preferRoom?: RoomSide): Cell[] {
+  if (preferRoom) {
+    const local = reach(from, to, preferRoom);
+    if (local) return local;
+  }
+  const global = astarWalk(from, to, insideGlobal);
+  const end = global[global.length - 1];
+  if (end && end.c === to.c && end.r === to.r) return global;
+  return [from];
+}
+
+function toPtsGlobal(path: Cell[]): Pt[] {
+  return densifyGlobal(path);
+}
+
+function approachCell(stationId: string, fallback: Cell): Cell {
+  return asCell(approaches[stationId], fallback);
+}
+
 export function buildRoute(opts: {
   id: string;
   start: number;
@@ -472,48 +534,139 @@ export function buildRoute(opts: {
   index: number;
   total: number;
   stations: Station[];
+  /** Optional multi-stop itinerary in absolute ms; used for personId merges. */
+  stops?: { stationId: string; start: number; end: number }[];
 }): Knot[] {
   const crowd = Math.max(1, opts.total | 0);
-  const st = opts.stations.find((s) => s.id === opts.stationId);
-  const room: RoomSide = st?.roomId === "workshop" ? "workshop" : "site";
-  const door = doors[doorId(room)];
-  if (!door) {
+  const rng = mulberry32(hashSeed(opts.id, opts.start));
+  const stops = opts.stops && opts.stops.length
+    ? opts.stops
+    : [{ stationId: opts.stationId, start: opts.start, end: opts.end }];
+
+  const homeId = stops[0].stationId;
+  const homeRoom = roomOf(homeId, opts.stations);
+  const enterDoorId = pickDoorId(homeRoom, rng);
+  const exitDoorId = pickDoorId(roomOf(stops[stops.length - 1].stationId, opts.stations), rng);
+  const enterDoor = doors[enterDoorId];
+  const exitDoor = doors[exitDoorId];
+  if (!enterDoor || !exitDoor) {
     return [
       { x: 0.2, y: 0.95, t: 0 },
       { x: 0.2, y: 0.95, t: 1 },
     ];
   }
-  const outside = asCell(door.outCell, { c: 87, r: 185 });
-  const insideDoor = asCell(door.inCell, outside);
-  const base = asCell(approaches[opts.stationId], insideDoor);
-  const spread = fan(inside(base, room) ? base : insideDoor, opts.index, crowd, room);
-  const inbound =
-    reach(outside, spread, room) ??
-    reach(outside, base, room) ??
-    reach(outside, insideDoor, room) ??
-    [outside];
-  const homeCell = inbound[inbound.length - 1] ?? outside;
-  const homePt = cellPt(homeCell);
-  if (opts.end - opts.start < 1000) return hold(homePt, 0, 1);
 
-  const rng = mulberry32(hashSeed(opts.id, opts.start));
-  const secBase = pickSecondary(room, opts.stationId, opts.stations, rng, homeCell);
-  const secSpread = fan(inside(secBase, room) ? secBase : homeCell, opts.index, crowd, room);
-  const mid =
-    reach(homeCell, secSpread, room) ?? reach(homeCell, secBase, room) ?? [homeCell];
-  const secCell = mid[mid.length - 1] ?? homeCell;
-  const outbound = reach(secCell, outside, room) ?? [secCell];
+  const outsideIn = asCell(enterDoor.outCell, { c: 87, r: 185 });
+  const insideIn = asCell(enterDoor.inCell, outsideIn);
+  const outsideOut = asCell(exitDoor.outCell, outsideIn);
 
-  const enterEnd = clamp(0.15 + (rng() - 0.5) * 0.05, 0.11, 0.2);
-  const mid0 = clamp(0.36 + (rng() - 0.5) * 0.08, enterEnd + 0.1, 0.5);
-  const arrive = mid0 + (0.68 - mid0) * (0.36 + rng() * 0.1);
-  const mid1 = clamp(0.74 + (rng() - 0.5) * 0.06, arrive + 0.06, 0.86);
+  const firstBase = approachCell(homeId, insideIn);
+  const firstRoom = roomOf(homeId, opts.stations);
+  const firstSpread = fan(
+    inside(firstBase, firstRoom) ? firstBase : insideIn,
+    opts.index,
+    crowd,
+    firstRoom,
+  );
 
-  return join([
-    stamp(toPts(inbound, room), 0, enterEnd),
-    hold(homePt, enterEnd, mid0),
-    stamp(toPts(mid, room), mid0, arrive),
-    hold(cellPt(secCell), arrive, mid1),
-    stamp(toPts(outbound, room), mid1, 1),
-  ]);
+  // Enter: outside → door → (optional indoor cross) → first station
+  const inbound = pathCells(outsideIn, firstSpread);
+  const homeCell = inbound[inbound.length - 1] ?? firstSpread;
+  const spanMs = Math.max(opts.end - opts.start, 1);
+  if (spanMs < 1000) return hold(cellPt(homeCell), 0, 1);
+
+  const parts: Knot[][] = [];
+  const enterEnd = clamp(0.12 + (rng() - 0.5) * 0.04, 0.08, 0.16);
+  parts.push(stamp(toPtsGlobal(inbound), 0, enterEnd));
+
+  // Build normalized stop windows inside (enterEnd .. exitStart)
+  const exitStart = clamp(0.82 + (rng() - 0.5) * 0.04, 0.76, 0.88);
+  const usable = Math.max(exitStart - enterEnd, 0.2);
+
+  // For overlapping multi-home (same start/end, different stations): oscillate
+  const overlapping =
+    stops.length >= 2 &&
+    stops.every((s) => Math.abs(s.start - stops[0].start) < 60_000 && Math.abs(s.end - stops[0].end) < 60_000);
+
+  type Seg = { stationId: string; t0: number; t1: number };
+  const segs: Seg[] = [];
+  if (overlapping) {
+    const ids = [...new Set(stops.map((s) => s.stationId))];
+    const trips = 3 + Math.floor(rng() * 3); // 3..5 hops
+    const slice = usable / trips;
+    let cur = enterEnd;
+    let toggle = 0;
+    for (let i = 0; i < trips; i++) {
+      const id = ids[toggle % ids.length];
+      const t1 = i === trips - 1 ? exitStart : cur + slice;
+      segs.push({ stationId: id, t0: cur, t1 });
+      cur = t1;
+      toggle++;
+    }
+  } else if (stops.length === 1) {
+    segs.push({ stationId: stops[0].stationId, t0: enterEnd, t1: exitStart });
+  } else {
+    const sorted = [...stops].sort((a, b) => a.start - b.start);
+    for (const s of sorted) {
+      const t0 = enterEnd + usable * clamp((s.start - opts.start) / spanMs, 0, 1);
+      const t1 = enterEnd + usable * clamp((s.end - opts.start) / spanMs, 0, 1);
+      segs.push({ stationId: s.stationId, t0: Math.min(t0, t1 - 0.02), t1: Math.max(t1, t0 + 0.02) });
+    }
+    // normalize into [enterEnd, exitStart]
+    const s0 = segs[0].t0;
+    const s1 = segs[segs.length - 1].t1;
+    const span = Math.max(s1 - s0, 1e-6);
+    for (const s of segs) {
+      s.t0 = enterEnd + usable * ((s.t0 - s0) / span);
+      s.t1 = enterEnd + usable * ((s.t1 - s0) / span);
+    }
+  }
+
+  let prevCell = homeCell;
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    const room = roomOf(seg.stationId, opts.stations);
+    const base = approachCell(seg.stationId, prevCell);
+    const spread = fan(inside(base, room) ? base : prevCell, opts.index, crowd, room);
+    if (i === 0) {
+      // already entered near first station; hold
+      parts.push(hold(cellPt(spread), seg.t0, seg.t1));
+      prevCell = spread;
+      continue;
+    }
+    const walk = pathCells(prevCell, spread);
+    const walkEnd = clamp(seg.t0 + (seg.t1 - seg.t0) * 0.28, seg.t0 + 0.01, seg.t1 - 0.02);
+    parts.push(stamp(toPtsGlobal(walk), seg.t0, walkEnd));
+    parts.push(hold(cellPt(spread), walkEnd, seg.t1));
+    prevCell = spread;
+  }
+
+  // Optional same/cross-room errand inside last long hold for single-stop agents
+  if (!overlapping && stops.length === 1) {
+    const last = segs[0];
+    const mid0 = clamp(last.t0 + (last.t1 - last.t0) * (0.35 + rng() * 0.1), last.t0 + 0.05, last.t1 - 0.15);
+    const mid1 = clamp(last.t1 - (last.t1 - last.t0) * (0.18 + rng() * 0.08), mid0 + 0.06, last.t1 - 0.04);
+    const sec = pickSecondary(roomOf(last.stationId, opts.stations), last.stationId, opts.stations, rng, prevCell);
+    const secRoom = sec.stationId ? roomOf(sec.stationId, opts.stations) : roomOf(last.stationId, opts.stations);
+    const secSpread = fan(
+      inside(sec.cell, secRoom) ? sec.cell : prevCell,
+      opts.index,
+      crowd,
+      secRoom,
+    );
+    // rebuild last hold split with errand
+    parts.pop(); // remove last hold
+    parts.push(hold(cellPt(prevCell), last.t0, mid0));
+    const toSec = pathCells(prevCell, secSpread);
+    parts.push(stamp(toPtsGlobal(toSec), mid0, mid0 + (mid1 - mid0) * 0.45));
+    parts.push(hold(cellPt(secSpread), mid0 + (mid1 - mid0) * 0.45, mid1));
+    const back = pathCells(secSpread, prevCell);
+    parts.push(stamp(toPtsGlobal(back), mid1, last.t1));
+    prevCell = prevCell;
+  }
+
+  const outbound = pathCells(prevCell, outsideOut);
+  parts.push(stamp(toPtsGlobal(outbound), exitStart, 1));
+  return join(parts);
 }
+

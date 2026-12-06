@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Entry } from "../types";
 import { useStore } from "../store";
+import { personColor } from "../flow";
 import { EntryForm } from "./EntryForm";
 
 function fmt(iso: string) {
@@ -32,6 +33,9 @@ export function EntryList() {
   function actColor(id: string) {
     return data.activityTypes.find((a) => a.id === id)?.color || "#C83C2F";
   }
+  function rowColor(e: Entry) {
+    return personColor(e.id, { stationId: e.stationId, groupId: e.groupId, personId: e.personId });
+  }
 
   return (
     <div>
@@ -46,7 +50,7 @@ export function EntryList() {
       <div className="list">
         {sorted.map((e) => (
           <article key={e.id} className="entry">
-            <div className="bar" style={{ background: actColor(e.activity) }} />
+            <div className="bar" style={{ background: rowColor(e), boxShadow: `inset -3px 0 0 ${actColor(e.activity)}` }} />
             <div>
               <h3>
                 {label(e.stationId)} · {actLabel(e.activity)} · {e.people}人

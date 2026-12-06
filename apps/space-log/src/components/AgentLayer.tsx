@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import { buildRoute, hashSeed, isResidentAgent, personColor, sampleRoute } from "../flow";
+import { buildRoute, hashSeed, isResidentAgent, sampleRoute } from "../flow";
 import { useStore } from "../store";
 
 export function AgentLayer() {
@@ -14,7 +14,8 @@ export function AgentLayer() {
 
   const live = new Set<string>();
   for (const a of list) {
-    const key = `${a.id}|${a.start}|${a.end}|${a.stationId}|${a.index}|${a.total}`;
+    const stopKey = (a.stops || []).map((s) => `${s.stationId}:${s.start}:${s.end}`).join(",");
+    const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}`;
     live.add(key);
     if (!cache.current.has(key)) {
       cache.current.set(
@@ -27,6 +28,7 @@ export function AgentLayer() {
           index: a.index,
           total: a.total,
           stations,
+          stops: a.stops?.map((s) => ({ stationId: s.stationId, start: s.start, end: s.end })),
         }),
       );
     }
@@ -39,21 +41,22 @@ export function AgentLayer() {
     <div className="agent-layer">
       <AnimatePresence>
         {list.map((a) => {
-          const key = `${a.id}|${a.start}|${a.end}|${a.stationId}|${a.index}|${a.total}`;
+          const stopKey = (a.stops || []).map((s) => `${s.stationId}:${s.start}:${s.end}`).join(",");
+          const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}`;
           const knots = cache.current.get(key) || [];
           const span = Math.max(a.end - a.start, 1);
           const u = Number.isFinite(a.start) ? (t - a.start) / span : 0;
           const phase = (hashSeed(a.id, a.start) % 1000) / 100;
           const pt = sampleRoute(knots, u, !reduce, phase);
-          const color = personColor(a.id, {
-            stationId: a.stationId,
-            groupId: a.groupId,
-            personId: a.personId,
-          });
           const resident = isResidentAgent(a.personId, a.stationId);
           const cls = resident ? "agent resident" : "agent";
           const left = `${pt.x * 100}%`;
           const top = `${pt.y * 100}%`;
+          const style = {
+            background: a.color,
+            borderColor: a.activityColor || "#fff",
+            boxShadow: `0 0 0 2px ${a.activityColor || "transparent"}`,
+          } as const;
 
           if (reduce) {
             return (
@@ -61,7 +64,7 @@ export function AgentLayer() {
                 key={a.id}
                 className={cls}
                 title={a.label}
-                style={{ left, top, background: color, opacity: 1 }}
+                style={{ left, top, opacity: 1, ...style }}
               />
             );
           }
@@ -83,7 +86,7 @@ export function AgentLayer() {
                     }
                   : { duration: 0 }
               }
-              style={{ background: color }}
+              style={style}
             />
           );
         })}
