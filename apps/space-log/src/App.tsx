@@ -174,7 +174,7 @@ export default function App() {
               </em>
             ))}
           </span>
-          <span className="legend-cap">浅色场域=活动氛围；圆点填充=人/小组</span>
+          <span className="legend-cap">浅色场域=讨论/课程氛围；圆点填充=人/小组</span>
         </p>
       </section>
 

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useMemo, useRef } from "react";
-import { fieldMeta, simplifyActivity, type FieldKind } from "../activity";
+import { fieldMeta, washKind } from "../activity";
 import { buildRoute, hashSeed, isResidentAgent, sampleRoute } from "../flow";
 import { useStore } from "../store";
 import type { Agent } from "../types";
@@ -9,73 +9,126 @@ type Placed = {
   agent: Agent;
   x: number;
   y: number;
-  kind: FieldKind | null;
+  kind: "talk" | "class" | null;
+  roomId: string;
 };
 
 type FieldBlob = {
   id: string;
-  kind: FieldKind;
+  kind: "talk" | "class";
   cx: number;
   cy: number;
   radius: number;
-  opacity: number;
   wash: string;
 };
 
-const CLUSTER_DIST = 0.085;
+/** Map plan aspect (width/height). Distances are in width-fractions so a circle stays circular on screen. */
+const MAP_ASPECT = 3600 / 1720;
+
+/** Link only immediately adjacent seats (~a bit over half a table). */
+const CLUSTER_LINK = 0.038;
+
+/** Discussion: at most ~3–4 adjacent seats across. */
+const TALK_MAX_SPAN = 0.10;
+
+/** Course: used slice of a room, still not a whole classroom. */
+const CLASS_MAX_SPAN = 0.13;
+
+/** Padding beyond the circumradius: ~2.5 person-dot diameters (14px on a ~1200px-wide map). */
+const FIELD_PAD = 0.028;
+const SOLO_PAD = 0.022;
+
+function sep(a: Placed, b: Placed) {
+  const dx = a.x - b.x;
+  const dy = (a.y - b.y) / MAP_ASPECT;
+  return Math.hypot(dx, dy);
+}
+
+function circumcircle(group: Placed[]): { cx: number; cy: number; r: number } {
+  if (group.length === 1) return { cx: group[0].x, cy: group[0].y, r: 0 };
+  if (group.length === 2) {
+    return {
+      cx: (group[0].x + group[1].x) / 2,
+      cy: (group[0].y + group[1].y) / 2,
+      r: sep(group[0], group[1]) / 2,
+    };
+  }
+  // n is tiny (2–4). Brute-force minimum enclosing circle in width-fraction metric.
+  let best: { cx: number; cy: number; r: number } | null = null;
+  const covers = (c: { cx: number; cy: number; r: number }) =>
+    group.every((p) => {
+      const dx = p.x - c.cx;
+      const dy = (p.y - c.cy) / MAP_ASPECT;
+      return Math.hypot(dx, dy) <= c.r + 1e-9;
+    });
+  const consider = (c: { cx: number; cy: number; r: number }) => {
+    if (!covers(c)) return;
+    if (!best || c.r < best.r) best = c;
+  };
+  for (let i = 0; i < group.length; i++) {
+    for (let j = i + 1; j < group.length; j++) consider(circumcircle([group[i], group[j]]));
+  }
+  for (let i = 0; i < group.length; i++) {
+    for (let j = i + 1; j < group.length; j++) {
+      for (let k = j + 1; k < group.length; k++) {
+        const A = group[i];
+        const B = group[j];
+        const C = group[k];
+        const ax = A.x;
+        const ay = A.y / MAP_ASPECT;
+        const bx = B.x;
+        const by = B.y / MAP_ASPECT;
+        const cx = C.x;
+        const cy = C.y / MAP_ASPECT;
+        const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+        if (Math.abs(d) < 1e-12) continue;
+        const a2 = ax * ax + ay * ay;
+        const b2 = bx * bx + by * by;
+        const c2 = cx * cx + cy * cy;
+        const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
+        const uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
+        const r = Math.hypot(ax - ux, ay - uy);
+        consider({ cx: ux, cy: uy * MAP_ASPECT, r });
+      }
+    }
+  }
+  return best || circumcircle(group.slice(0, 2));
+}
 
 function clusterFields(placed: Placed[]): FieldBlob[] {
-  const eligible = placed.filter((p) => p.kind);
+  const eligible = placed.filter((p) => p.kind === "talk" || p.kind === "class");
   const used = new Set<string>();
   const out: FieldBlob[] = [];
 
   for (const seed of eligible) {
     if (used.has(seed.agent.id)) continue;
-    const kind = seed.kind as FieldKind;
-    const group: Placed[] = [];
-    const queue = [seed];
+    const kind = seed.kind as "talk" | "class";
+    const maxSpan = kind === "talk" ? TALK_MAX_SPAN : CLASS_MAX_SPAN;
+    const group: Placed[] = [seed];
     used.add(seed.agent.id);
-    while (queue.length) {
-      const cur = queue.pop()!;
-      group.push(cur);
+    let grew = true;
+    while (grew) {
+      grew = false;
       for (const other of eligible) {
         if (used.has(other.agent.id) || other.kind !== kind) continue;
-        const sameStation = other.agent.stationId === cur.agent.stationId;
-        const dist = Math.hypot(other.x - cur.x, other.y - cur.y);
-        if (sameStation || dist <= CLUSTER_DIST) {
-          used.add(other.agent.id);
-          queue.push(other);
-        }
+        if (other.roomId !== seed.roomId) continue;
+        const near = group.some((g) => sep(g, other) <= CLUSTER_LINK);
+        if (!near) continue;
+        const trial = [...group, other];
+        const span = Math.max(...trial.flatMap((a) => trial.map((b) => sep(a, b))));
+        if (span > maxSpan) continue;
+        group.push(other);
+        used.add(other.agent.id);
+        grew = true;
       }
     }
 
     const meta = fieldMeta(kind);
     if (!meta) continue;
 
-    // Solo make/machine: skip field. Solo talk/class: tiny soft wash.
-    if (group.length === 1 && (kind === "make" || kind === "machine")) continue;
-
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    let sx = 0;
-    let sy = 0;
-    for (const g of group) {
-      minX = Math.min(minX, g.x);
-      maxX = Math.max(maxX, g.x);
-      minY = Math.min(minY, g.y);
-      maxY = Math.max(maxY, g.y);
-      sx += g.x;
-      sy += g.y;
-    }
-    const cx = sx / group.length;
-    const cy = sy / group.length;
-    const spread = Math.max(maxX - minX, maxY - minY);
-    const pad = group.length === 1 ? 0.028 : 0.038;
-    const radius = Math.max(0.032, spread * 0.55 + pad + (group.length > 2 ? 0.012 : 0));
-    const opacity =
-      group.length === 1 ? 0.55 * meta.strength : Math.min(1, (0.75 + group.length * 0.06) * meta.strength);
+    const { cx, cy, r } = circumcircle(group);
+    const pad = group.length === 1 ? SOLO_PAD : FIELD_PAD;
+    const radius = r + pad;
 
     out.push({
       id: `field:${kind}:${group
@@ -86,7 +139,6 @@ function clusterFields(placed: Placed[]): FieldBlob[] {
       cx,
       cy,
       radius,
-      opacity,
       wash: meta.wash,
     });
   }
@@ -136,15 +188,16 @@ export function AgentLayer() {
       const u = Number.isFinite(a.start) ? (t - a.start) / span : 0;
       const phase = (hashSeed(a.id, a.start) % 1000) / 100;
       const pt = sampleRoute(knots, u, !reduce, phase);
+      const st = stations.find((s) => s.id === a.stationId);
       return {
         agent: a,
         x: pt.x,
         y: pt.y,
-        kind: simplifyActivity(a.activity),
+        kind: washKind(a.activity),
+        roomId: a.roomId || st?.roomId || "",
       };
     });
-    // list identity + t + reduce drive placement
-  }, [list, t, reduce]);
+  }, [list, t, reduce, stations]);
 
   const fields = useMemo(() => clusterFields(placed), [placed]);
 
@@ -152,7 +205,8 @@ export function AgentLayer() {
     <div className="agent-layer">
       <div className="field-layer" aria-hidden>
         {fields.map((f) => {
-          const size = f.radius * 2 * 100;
+          const widthPct = f.radius * 2 * 100;
+          const heightPct = f.radius * 2 * MAP_ASPECT * 100;
           return (
             <div
               key={f.id}
@@ -160,10 +214,9 @@ export function AgentLayer() {
               style={{
                 left: `${f.cx * 100}%`,
                 top: `${f.cy * 100}%`,
-                width: `${size}%`,
-                height: `${size}%`,
+                width: `${widthPct}%`,
+                height: `${heightPct}%`,
                 background: f.wash,
-                opacity: f.opacity,
               }}
             />
           );
