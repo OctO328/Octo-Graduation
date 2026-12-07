@@ -430,6 +430,58 @@
       "personId": "octo"
     },
     {
+      "id": "d1205-octo-1",
+      "start": "2026-12-05T13:30:00+08:00",
+      "end": "2026-12-05T14:30:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "meeting",
+      "note": "Octo · 与朋友在办公桌区域讨论",
+      "images": [],
+      "personId": "octo",
+      "groupId": "g1205-desk"
+    },
+    {
+      "id": "d1205-friend-1",
+      "start": "2026-12-05T13:30:00+08:00",
+      "end": "2026-12-05T14:30:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "meeting",
+      "note": "朋友 · 与 Octo 在办公桌区域讨论",
+      "images": [],
+      "personId": "c1205-friend",
+      "groupId": "g1205-desk"
+    },
+    {
+      "id": "d1205-octo-2",
+      "start": "2026-12-05T22:00:00+08:00",
+      "end": "2026-12-05T23:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "meeting",
+      "note": "Octo · 与朋友在办公桌区域讨论",
+      "images": [],
+      "personId": "octo",
+      "groupId": "g1205-desk"
+    },
+    {
+      "id": "d1205-friend-2",
+      "start": "2026-12-05T22:00:00+08:00",
+      "end": "2026-12-05T23:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "meeting",
+      "note": "朋友 · 与 Octo 在办公桌区域讨论",
+      "images": [],
+      "personId": "c1205-friend",
+      "groupId": "g1205-desk"
+    },
+    {
       "id": "d1206-r-hanxi",
       "start": "2026-12-06T17:00:00+08:00",
       "end": "2026-12-06T22:00:00+08:00",
