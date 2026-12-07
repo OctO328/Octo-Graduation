@@ -198,6 +198,37 @@
               "body": "桌上的剪刀一类，最大的困扰是分不清是公共的还是私人的、到底有没有归属、能不能用。公共的才敢直接拿，私人的怕冒犯。希望能有标签把两类分开。\n\n「这个剪刀到底是有归属人的吗，能用吗？」"
             }
           ]
+        },
+        {
+          "id": "peer-lab-e",
+          "title": "实验室现场 · 同学 E",
+          "children": [
+            {
+              "id": "rs-e-fit",
+              "title": "这个空间适合做什么",
+              "body": "E 以前就知道这里，也路过看过，但直到有需要在这里展示或动手做的设计项目，才真正进来用。会来打印、试东西，或找一个可以做项目的地方。偏理论、文本或数字的工作，不一定需要这个空间。"
+            },
+            {
+              "id": "rs-e-pass",
+              "title": "路过时怎么看",
+              "body": "以前路过时，看见里面有人，会觉得这是个有意思、适合工作的地方。今天进来，也觉得这里很舒服。"
+            },
+            {
+              "id": "rs-e-approach",
+              "title": "靠近和打断",
+              "body": "今天是小组一起做。问到有没有被打断、有没有注意到有人过来，E 觉得此刻还好，没有被影响。"
+            },
+            {
+              "id": "rs-e-visible",
+              "title": "可见性",
+              "body": "要看当时在做什么。有时希望别人看见自己正在做的事，必要时可以帮忙；有时只想自己专心。今天已经对小组打开，有人过来也还好，因为是一起面对的；如果独自工作，有时就不会那么开放。\n\n「Sometimes I want people to see what I'm doing so they can help me if necessary.」\n\n「If I'm working alone, maybe sometimes it's not that open.」"
+            },
+            {
+              "id": "rs-e-public",
+              "title": "什么算公共的，什么算私人的",
+              "body": "今天是第一次在这儿用这里的设备。看到机器不会直接上手，觉得应该先问、先得到允许。有的设备并不显眼，是经人告知位置后才找到并使用的。\n\n「It would be better to ask someone to get permission first.」"
+            }
+          ]
         }
       ]
     },
