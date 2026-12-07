@@ -793,13 +793,13 @@
     {
       "id": "d1207-octo",
       "start": "2026-12-07T14:00:00+08:00",
-      "end": "2026-12-07T21:00:00+08:00",
+      "end": "2026-12-07T20:30:00+08:00",
       "roomId": "workshop",
       "stationId": "octo-desk",
       "people": 1,
       "activity": "prototype",
       "personId": "octo",
-      "note": "Octo · 下午两点到晚上九点一直在体源电子实验室自己的工位",
+      "note": "Octo · 下午两点到晚上八点半一直在体源电子实验室自己的工位",
       "images": []
     },
     {
