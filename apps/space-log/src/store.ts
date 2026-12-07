@@ -6,7 +6,7 @@ import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
 
-const LS_KEY = "octo-flow-v6-flc";
+const LS_KEY = "octo-flow-v7-flc";
 
 function withSeedPalette(d: LogData): LogData {
   const seedTypes = (seed as LogData).activityTypes;
@@ -188,10 +188,19 @@ export const useStore = create<Store>((set, get) => {
             };
           })
           .sort((a, b) => a.start - b.start);
-        const start = Math.min(...stops.map((s) => s.start));
-        const end = Math.max(...stops.map((s) => s.end));
-        if (t < start || t > end) continue;
-        const cur = [...stops].reverse().find((s) => t >= s.start && t <= s.end) || stops[0];
+        // Only the current calendar day, and only while a stop is actually active.
+        // Otherwise Friday/Sunday visits would fill Saturday, and lunch-to-evening
+        // gaps would still show someone in the room.
+        const dayKey = (ms: number) =>
+          new Date(ms).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+        const today = dayKey(t);
+        const dayStops = stops.filter(
+          (s) => dayKey(s.start) === today || dayKey(Math.max(s.start, s.end - 1)) === today,
+        );
+        const cur = [...dayStops].reverse().find((s) => t >= s.start && t <= s.end);
+        if (!cur || !dayStops.length) continue;
+        const start = Math.min(...dayStops.map((s) => s.start));
+        const end = Math.max(...dayStops.map((s) => s.end));
         const st = stations.find((s) => s.id === cur.stationId);
         const activity = cur.activity;
         const id = `person:${personId}`;
@@ -210,7 +219,7 @@ export const useStore = create<Store>((set, get) => {
           personId,
           activity,
           activityColor: actColor(activity),
-          stops,
+          stops: dayStops,
         });
       }
 
@@ -241,6 +250,23 @@ export const useStore = create<Store>((set, get) => {
             activityColor: actColor(activity),
           });
         }
+      }
+
+      // Named people used to all sit at index 0 / total 1, so two people at one
+      // desk stacked. Spread everyone currently at the same station.
+      const byStation = new Map<string, Agent[]>();
+      for (const a of list) {
+        const arr = byStation.get(a.stationId) || [];
+        arr.push(a);
+        byStation.set(a.stationId, arr);
+      }
+      for (const group of byStation.values()) {
+        group.sort((a, b) => a.id.localeCompare(b.id));
+        const n = group.length;
+        group.forEach((a, i) => {
+          a.index = i;
+          a.total = n;
+        });
       }
       return list;
     },
