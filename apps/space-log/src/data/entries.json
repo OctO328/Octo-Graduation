@@ -708,13 +708,13 @@
     {
       "id": "d1207-saverio-desk-2",
       "start": "2026-12-07T15:00:00+08:00",
-      "end": "2026-12-07T18:00:00+08:00",
+      "end": "2026-12-07T18:30:00+08:00",
       "roomId": "site",
       "stationId": "sav-desk",
       "people": 1,
       "activity": "prototype",
       "personId": "saverio",
-      "note": "沙威 · 回到自己工位；十八点半照片时已离开，结束记到十八点",
+      "note": "沙威 · 回到自己工位；约十八点半暂时出门，不是当天离开",
       "images": []
     },
     {
