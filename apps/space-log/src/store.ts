@@ -6,7 +6,7 @@ import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
 
-const LS_KEY = "octo-flow-v7-flc";
+const LS_KEY = "octo-flow-v8-flc";
 
 function withSeedPalette(d: LogData): LogData {
   const seedTypes = (seed as LogData).activityTypes;
@@ -197,10 +197,39 @@ export const useStore = create<Store>((set, get) => {
         const dayStops = stops.filter(
           (s) => dayKey(s.start) === today || dayKey(Math.max(s.start, s.end - 1)) === today,
         );
-        const cur = [...dayStops].reverse().find((s) => t >= s.start && t <= s.end);
-        if (!cur || !dayStops.length) continue;
-        const start = Math.min(...dayStops.map((s) => s.start));
-        const end = Math.max(...dayStops.map((s) => s.end));
+        if (!dayStops.length) continue;
+
+        // Split one calendar day into contiguous visits. A new visit starts when
+        // the next stop begins more than ~20 minutes after the running visit's
+        // max end (overlapping / back-to-back stays, e.g. desk+practice with the
+        // same window, stay in one visit). Each visit gets its own enter/exit
+        // door walk via buildRoute(start/end/stops of that visit only).
+        const GAP_MS = 20 * 60_000;
+        const visits: AgentStop[][] = [];
+        let curVisit: AgentStop[] = [];
+        let visitMaxEnd = -Infinity;
+        for (const s of dayStops) {
+          if (curVisit.length && s.start > visitMaxEnd + GAP_MS) {
+            visits.push(curVisit);
+            curVisit = [];
+            visitMaxEnd = -Infinity;
+          }
+          curVisit.push(s);
+          visitMaxEnd = Math.max(visitMaxEnd, s.end);
+        }
+        if (curVisit.length) visits.push(curVisit);
+
+        const visit = visits.find((v) => {
+          const vs = Math.min(...v.map((s) => s.start));
+          const ve = Math.max(...v.map((s) => s.end));
+          return t >= vs && t <= ve;
+        });
+        if (!visit) continue;
+
+        const cur = [...visit].reverse().find((s) => t >= s.start && t <= s.end);
+        if (!cur) continue;
+        const start = Math.min(...visit.map((s) => s.start));
+        const end = Math.max(...visit.map((s) => s.end));
         const st = stations.find((s) => s.id === cur.stationId);
         const activity = cur.activity;
         const id = `person:${personId}`;
@@ -219,7 +248,7 @@ export const useStore = create<Store>((set, get) => {
           personId,
           activity,
           activityColor: actColor(activity),
-          stops: dayStops,
+          stops: visit,
         });
       }
 
