@@ -61,29 +61,47 @@ function loadData(): LogData {
   return withSeedPalette(d);
 }
 
-function rangeOf(entries: Entry[]) {
-  if (!entries.length) {
-    const n = Date.now();
-    return { min: n - 86400000, max: n + 86400000 };
-  }
-  let min = Infinity;
-  let max = -Infinity;
+/** Asia/Shanghai calendar day key (YYYY-MM-DD). */
+function dayKey(ms: number) {
+  return new Date(ms).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+}
+
+/** Unique Shanghai days that have at least one usage entry, ascending. */
+function availableDatesOf(entries: Entry[]): string[] {
+  const set = new Set<string>();
   for (const e of entries) {
     const a = new Date(e.start).getTime();
     const b = new Date(e.end || e.start).getTime();
-    min = Math.min(min, a);
-    max = Math.max(max, b);
+    if (Number.isFinite(a)) set.add(dayKey(a));
+    if (Number.isFinite(b)) set.add(dayKey(Math.max(a, b - 1)));
   }
-  return { min: min - 3600000, max: max + 3600000 };
+  return [...set].sort();
+}
+
+/**
+ * Playable window for one Shanghai calendar day: 09:00 → 24:00 (next midnight),
+ * plus a short door-exit pad so a leave-at-24:00 walk can finish.
+ */
+function dayWindow(dateStr: string): { min: number; max: number } {
+  const min = new Date(`${dateStr}T09:00:00+08:00`).getTime();
+  const midnight = new Date(`${dateStr}T00:00:00+08:00`).getTime() + 24 * 60 * 60 * 1000;
+  if (!Number.isFinite(min) || !Number.isFinite(midnight)) {
+    const n = Date.now();
+    return { min: n, max: n + 15 * 60 * 60 * 1000 };
+  }
+  return { min, max: midnight + DOOR_EXIT_MS };
 }
 
 type Store = {
   meta: MapMeta;
   data: LogData;
   t: number;
+  /** Selected Asia/Shanghai day (YYYY-MM-DD). UI state, not persisted with log data. */
+  selectedDate: string;
   selectedStation: string;
   playing: boolean;
   setT: (t: number) => void;
+  setSelectedDate: (date: string) => void;
   setSelectedStation: (id: string) => void;
   setPlaying: (p: boolean) => void;
   upsertEntry: (e: Entry) => void;
@@ -91,6 +109,8 @@ type Store = {
   importData: (d: LogData) => void;
   resetData: () => void;
   persist: () => void;
+  availableDates: () => string[];
+  /** Playable slider/playback window for the selected day (09:00–24:00 + exit pad). */
   range: () => { min: number; max: number };
   activeEntries: () => Entry[];
   agents: () => Agent[];
@@ -98,14 +118,25 @@ type Store = {
 
 export const useStore = create<Store>((set, get) => {
   const data = loadData();
-  const { min, max } = rangeOf(data.entries);
+  const dates0 = availableDatesOf(data.entries);
+  const selectedDate0 =
+    dates0[dates0.length - 1] ||
+    dayKey(Date.now());
+  const win0 = dayWindow(selectedDate0);
   return {
     meta: mapMeta as MapMeta,
     data,
-    t: min + (max - min) * 0.35,
+    t: win0.min,
+    selectedDate: selectedDate0,
     selectedStation: "learn-1",
     playing: false,
     setT: (t) => set({ t }),
+    setSelectedDate: (date) => {
+      const dates = availableDatesOf(get().data.entries);
+      const next = dates.includes(date) ? date : dates[dates.length - 1] || date;
+      const win = dayWindow(next);
+      set({ selectedDate: next, t: win.min });
+    },
     setSelectedStation: (id) => set({ selectedStation: id }),
     setPlaying: (p) => set({ playing: p }),
     persist: () => {
@@ -128,20 +159,28 @@ export const useStore = create<Store>((set, get) => {
     },
     importData: (d) => {
       const next = withSeedPalette({ ...d, entries: (d.entries || []).map(migrate) });
-      set({ data: next });
+      const dates = availableDatesOf(next.entries);
+      const selectedDate = dates[dates.length - 1] || get().selectedDate;
+      const win = dayWindow(selectedDate);
+      set({ data: next, selectedDate, t: win.min });
       get().persist();
-      const r = rangeOf(next.entries);
-      set({ t: r.min + (r.max - r.min) * 0.35 });
     },
     resetData: () => {
       localStorage.removeItem(LS_KEY);
       const d = withSeedPalette(structuredClone(seed) as LogData);
       d.entries = (d.entries || []).map(migrate);
-      set({ data: d });
-      const r = rangeOf(d.entries);
-      set({ t: r.min + (r.max - r.min) * 0.35 });
+      const dates = availableDatesOf(d.entries);
+      const selectedDate = dates[dates.length - 1] || dayKey(Date.now());
+      const win = dayWindow(selectedDate);
+      set({ data: d, selectedDate, t: win.min });
     },
-    range: () => rangeOf(get().data.entries),
+    availableDates: () => availableDatesOf(get().data.entries),
+    range: () => {
+      const dates = availableDatesOf(get().data.entries);
+      let date = get().selectedDate;
+      if (!dates.includes(date)) date = dates[dates.length - 1] || date;
+      return dayWindow(date);
+    },
     activeEntries: () => {
       const t = get().t;
       return get().data.entries.filter((e) => {

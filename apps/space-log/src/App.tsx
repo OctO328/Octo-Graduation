@@ -9,14 +9,27 @@ import { useStore } from "./store";
 import type { LogData } from "./types";
 import "./App.css";
 
-function fmtClock(ts: number) {
-  const d = new Date(ts);
-  const p = (n: number) => String(n).padStart(2, "0");
-  const wd = ["日", "一", "二", "三", "四", "五", "六"][d.getDay()];
+function fmtClock(ts: number, selectedDate?: string) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(ts));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || "";
+  const day = selectedDate || `${get("year")}-${get("month")}-${get("day")}`;
+  const midnight = new Date(`${day}T00:00:00+08:00`).getTime() + 24 * 60 * 60 * 1000;
+  const atEndPad = ts >= midnight;
+  const weekday = ["日", "一", "二", "三", "四", "五", "六"][
+    new Date(`${day}T12:00:00+08:00`).getUTCDay()
+  ];
   return {
-    date: `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`,
-    wd: `周${wd}`,
-    time: `${p(d.getHours())}:${p(d.getMinutes())}`,
+    date: day.replace(/-/g, "."),
+    wd: `周${weekday}`,
+    time: atEndPad ? "24:00" : `${get("hour")}:${get("minute")}`,
   };
 }
 
@@ -30,11 +43,12 @@ export default function App() {
   const importData = useStore((s) => s.importData);
   const resetData = useStore((s) => s.resetData);
   const t = useStore((s) => s.t);
+  const selectedDate = useStore((s) => s.selectedDate);
   const playing = useStore((s) => s.playing);
   const [panel, setPanel] = useState<"live" | "add" | "list">("live");
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const clock = fmtClock(t);
+  const clock = fmtClock(t, selectedDate);
   const act = active();
   const agentList = agents();
 

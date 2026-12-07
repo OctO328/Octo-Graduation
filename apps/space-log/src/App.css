@@ -371,6 +371,70 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.date-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.date-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 10px 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.date-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.date-chip.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(200, 60, 47, 0.06);
+}
+
+.date-chip-main {
+  font-weight: 500;
+}
+
+.date-chip-sub {
+  opacity: 0.8;
+  font-size: 0.6875rem;
+}
+
+.ticks-day {
+  position: relative;
+  height: 1.1em;
+  margin-top: 2px;
+}
+
+.ticks-day span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.ticks-day span:first-child {
+  transform: translateX(0);
+}
+
+.ticks-day span:last-child {
+  transform: translateX(-100%);
+}
+
+
 .metrics {
   display: flex;
   flex-wrap: wrap;
