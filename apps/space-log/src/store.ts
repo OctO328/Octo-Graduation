@@ -1,12 +1,12 @@
 import { create } from "zustand";
 import type { Agent, AgentStop, Entry, LogData, MapMeta } from "./types";
 import { activityLegendColor, activityLabel } from "./activity";
-import { personColor } from "./flow";
+import { DOOR_ENTER_MS, DOOR_EXIT_MS, personColor } from "./flow";
 import seed from "./data/entries.json";
 import mapMeta from "./data/map-meta.json";
 import { normalizeRoomId } from "./geo";
 
-const LS_KEY = "octo-flow-v8-flc";
+const LS_KEY = "octo-flow-v9-flc";
 
 function withSeedPalette(d: LogData): LogData {
   const seedTypes = (seed as LogData).activityTypes;
@@ -219,17 +219,21 @@ export const useStore = create<Store>((set, get) => {
         }
         if (curVisit.length) visits.push(curVisit);
 
+        // Visible during a short enter pad before the visit and exit pad after it,
+        // so the door walk can start at the recorded leave time without eating the stay.
+        // Pads are << visit-gap (20 min), so disjoint same-day visits stay split.
         const visit = visits.find((v) => {
           const vs = Math.min(...v.map((s) => s.start));
           const ve = Math.max(...v.map((s) => s.end));
-          return t >= vs && t <= ve;
+          return t >= vs - DOOR_ENTER_MS && t <= ve + DOOR_EXIT_MS;
         });
         if (!visit) continue;
 
-        const cur = [...visit].reverse().find((s) => t >= s.start && t <= s.end);
-        if (!cur) continue;
-        const start = Math.min(...visit.map((s) => s.start));
-        const end = Math.max(...visit.map((s) => s.end));
+        const visitStart = Math.min(...visit.map((s) => s.start));
+        const visitEnd = Math.max(...visit.map((s) => s.end));
+        const cur =
+          [...visit].reverse().find((s) => t >= s.start && t <= s.end) ||
+          (t < visitStart ? visit[0] : visit[visit.length - 1]);
         const st = stations.find((s) => s.id === cur.stationId);
         const activity = cur.activity;
         const id = `person:${personId}`;
@@ -242,8 +246,8 @@ export const useStore = create<Store>((set, get) => {
           index: 0,
           total: 1,
           label: `${st?.name_zh || cur.stationId} · ${actLabel(activity)}`,
-          start,
-          end,
+          start: visitStart - DOOR_ENTER_MS,
+          end: visitEnd + DOOR_EXIT_MS,
           groupId: entries.find((e) => e.groupId)?.groupId,
           personId,
           activity,
@@ -253,10 +257,10 @@ export const useStore = create<Store>((set, get) => {
       }
 
       for (const e of anon) {
-        const start = new Date(e.start).getTime();
+        const visitStart = new Date(e.start).getTime();
         const endRaw = new Date(e.end || e.start).getTime();
-        const end = Number.isFinite(endRaw) && endRaw > start ? endRaw : start + 60_000;
-        if (t < start || t > end) continue;
+        const visitEnd = Number.isFinite(endRaw) && endRaw > visitStart ? endRaw : visitStart + 60_000;
+        if (t < visitStart - DOOR_ENTER_MS || t > visitEnd + DOOR_EXIT_MS) continue;
         const n = Math.max(0, Math.min(14, Number(e.people) || 0));
         const st = stations.find((s) => s.id === e.stationId);
         const activity = e.activity;
@@ -271,8 +275,8 @@ export const useStore = create<Store>((set, get) => {
             index: i,
             total: n,
             label: `${st?.name_zh || e.stationId} · ${actLabel(activity)}`,
-            start,
-            end,
+            start: visitStart - DOOR_ENTER_MS,
+            end: visitEnd + DOOR_EXIT_MS,
             groupId: e.groupId,
             personId: e.personId,
             activity,

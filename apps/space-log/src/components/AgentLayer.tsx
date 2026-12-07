@@ -28,14 +28,20 @@ const MAP_ASPECT = 3600 / 1720;
 /** Link only immediately adjacent seats (~a bit over half a table). */
 const CLUSTER_LINK = 0.038;
 
+/** Course can bridge the two columns of the E-Lab practice cluster (~0.08–0.09 apart). */
+const CLASS_CLUSTER_LINK = 0.095;
+
 /** Discussion: at most ~3–4 adjacent seats across. */
 const TALK_MAX_SPAN = 0.10;
 
-/** Course: used slice of a room, still not a whole classroom. */
-const CLASS_MAX_SPAN = 0.13;
+/** Course: practice-r1..r6 span ~0.125; allow the workshop wash, not the whole E-Lab. */
+const CLASS_MAX_SPAN = 0.16;
 
 /** Padding beyond the circumradius: ~2.5 person-dot diameters (14px on a ~1200px-wide map). */
 const FIELD_PAD = 0.028;
+
+/** Hard minimum between any two dots (width-fraction, aspect-corrected via sep). */
+const MIN_DOT_SEP = 0.022;
 
 function sep(a: Placed, b: Placed) {
   const dx = a.x - b.x;
@@ -111,7 +117,8 @@ function clusterFields(placed: Placed[]): FieldBlob[] {
       for (const other of eligible) {
         if (used.has(other.agent.id) || other.kind !== kind) continue;
         if (other.roomId !== seed.roomId) continue;
-        const near = group.some((g) => sep(g, other) <= CLUSTER_LINK);
+        const link = kind === "class" ? CLASS_CLUSTER_LINK : CLUSTER_LINK;
+        const near = group.some((g) => sep(g, other) <= link);
         if (!near) continue;
         const trial = [...group, other];
         const span = Math.max(...trial.flatMap((a) => trial.map((b) => sep(a, b))));
@@ -142,6 +149,46 @@ function clusterFields(placed: Placed[]): FieldBlob[] {
       radius,
       wash: meta.wash,
     });
+  }
+  return out;
+}
+
+
+function separateDots(placed: Placed[]): Placed[] {
+  if (placed.length < 2) return placed;
+  const out = placed.map((p) => ({ ...p }));
+  for (let iter = 0; iter < 10; iter++) {
+    for (let i = 0; i < out.length; i++) {
+      for (let j = i + 1; j < out.length; j++) {
+        let d = sep(out[i], out[j]);
+        if (d >= MIN_DOT_SEP) continue;
+        // Identical / nearly identical: pick a deterministic push axis from ids.
+        let ux: number;
+        let uy: number;
+        if (d < 1e-8) {
+          const h = (out[i].agent.id + out[j].agent.id).length * 17 + iter * 3;
+          const ang = (h % 360) * (Math.PI / 180);
+          ux = Math.cos(ang);
+          uy = Math.sin(ang);
+          d = 1e-8;
+        } else {
+          const dx = out[i].x - out[j].x;
+          const dy = (out[i].y - out[j].y) / MAP_ASPECT;
+          const len = Math.hypot(dx, dy) || 1;
+          ux = dx / len;
+          uy = dy / len;
+        }
+        const push = (MIN_DOT_SEP - d) / 2;
+        out[i].x += ux * push;
+        out[i].y += uy * push * MAP_ASPECT;
+        out[j].x -= ux * push;
+        out[j].y -= uy * push * MAP_ASPECT;
+      }
+    }
+  }
+  for (const p of out) {
+    p.x = Math.max(0.02, Math.min(0.98, p.x));
+    p.y = Math.max(0.02, Math.min(0.98, p.y));
   }
   return out;
 }
@@ -181,7 +228,7 @@ export function AgentLayer() {
   }
 
   const placed: Placed[] = useMemo(() => {
-    return list.map((a) => {
+    const raw = list.map((a) => {
       const stopKey = (a.stops || []).map((s) => `${s.stationId}:${s.start}:${s.end}`).join(",");
       const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}`;
       const knots = cache.current.get(key) || [];
@@ -201,6 +248,7 @@ export function AgentLayer() {
         roomId: a.roomId || st?.roomId || "",
       };
     });
+    return separateDots(raw);
   }, [list, t, reduce, stations]);
 
   const fields = useMemo(() => clusterFields(placed), [placed]);

@@ -20,6 +20,10 @@ const doors = navJson.doors as Record<string, DoorRec>;
 const approaches = navJson.approaches as Record<string, number[]>;
 const opens = navJson.opens as Record<string, number[][]>;
 
+/** Fixed enter/exit walk duration on the timeline (not a % of the visit). */
+export const DOOR_ENTER_MS = 2 * 60_000;
+export const DOOR_EXIT_MS = 2.5 * 60_000;
+
 const DIRS = [
   [1, 0],
   [-1, 0],
@@ -287,20 +291,30 @@ function reach(from: Cell, to: Cell, room: RoomSide): Cell[] | null {
 }
 
 function fan(cell: Cell, index: number, total: number, room: RoomSide): Cell {
+  // Gather a ring of walkable cells and assign distinct slots so index 0..n-1
+  // do not wrap onto the same cell when the crowd is larger than a tiny ring.
   const want = Math.max(total, 1);
   const found: Cell[] = [];
-  if (inside(cell, room)) found.push(cell);
-  for (let rad = 1; found.length < want && rad <= 4; rad++) {
+  const seen = new Set<string>();
+  const add = (n: Cell) => {
+    const k = `${n.c},${n.r}`;
+    if (seen.has(k) || !inside(n, room)) return;
+    seen.add(k);
+    found.push(n);
+  };
+  add(cell);
+  for (let rad = 1; found.length < Math.max(want + 4, 12) && rad <= 12; rad++) {
     for (let dc = -rad; dc <= rad; dc++) {
       for (let dr = -rad; dr <= rad; dr++) {
         if (Math.max(Math.abs(dc), Math.abs(dr)) !== rad) continue;
-        const n = { c: cell.c + dc, r: cell.r + dr };
-        if (inside(n, room)) found.push(n);
+        add({ c: cell.c + dc, r: cell.r + dr });
       }
     }
   }
   if (!found.length) return cell;
-  return found[Math.abs(index) % found.length];
+  const i = Math.abs(index);
+  if (i < found.length) return found[i];
+  return found[i % found.length];
 }
 
 function roomOf(stationId: string, stations: Station[]): RoomSide {
@@ -588,11 +602,20 @@ export function buildRoute(opts: {
   if (spanMs < 1000) return hold(cellPt(homeCell), 0, 1);
 
   const parts: Knot[][] = [];
-  const enterEnd = clamp(0.12 + (rng() - 0.5) * 0.04, 0.08, 0.16);
+  // Enter/exit take a short fixed clock time (~2–2.5 min), not ~12%/18% of a long stay.
+  // opts.start/end are expected to be padded by DOOR_ENTER_MS / DOOR_EXIT_MS in the store,
+  // so the person stays at the station until the recorded leave time, then walks out quickly.
+  const enterEnd = clamp(DOOR_ENTER_MS / spanMs, 0.002, 0.2);
+  const exitDur = clamp(DOOR_EXIT_MS / spanMs, 0.002, 0.2);
+  let exitStart = 1 - exitDur;
+  if (exitStart - enterEnd < 0.35) {
+    // Very short visits: keep a usable middle, still bias door walks short.
+    const mid = Math.max(0.35, 1 - enterEnd - exitDur);
+    exitStart = enterEnd + mid;
+  }
   parts.push(stamp(toPtsGlobal(inbound), 0, enterEnd));
 
-  // Build normalized stop windows inside (enterEnd .. exitStart)
-  const exitStart = clamp(0.82 + (rng() - 0.5) * 0.04, 0.76, 0.88);
+  // Build stop windows inside (enterEnd .. exitStart)
   const usable = Math.max(exitStart - enterEnd, 0.2);
 
   // For overlapping multi-home (same start/end, different stations): oscillate
@@ -619,18 +642,13 @@ export function buildRoute(opts: {
     segs.push({ stationId: stops[0].stationId, t0: enterEnd, t1: exitStart });
   } else {
     const sorted = [...stops].sort((a, b) => a.start - b.start);
+    // Absolute clock mapping: with padded opts.start/end, a stop at the recorded
+    // visit start lands at enterEnd and a stop at the recorded leave lands at exitStart.
     for (const s of sorted) {
-      const t0 = enterEnd + usable * clamp((s.start - opts.start) / spanMs, 0, 1);
-      const t1 = enterEnd + usable * clamp((s.end - opts.start) / spanMs, 0, 1);
-      segs.push({ stationId: s.stationId, t0: Math.min(t0, t1 - 0.02), t1: Math.max(t1, t0 + 0.02) });
-    }
-    // normalize into [enterEnd, exitStart]
-    const s0 = segs[0].t0;
-    const s1 = segs[segs.length - 1].t1;
-    const span = Math.max(s1 - s0, 1e-6);
-    for (const s of segs) {
-      s.t0 = enterEnd + usable * ((s.t0 - s0) / span);
-      s.t1 = enterEnd + usable * ((s.t1 - s0) / span);
+      let t0 = clamp((s.start - opts.start) / spanMs, enterEnd, exitStart);
+      let t1 = clamp((s.end - opts.start) / spanMs, enterEnd, exitStart);
+      if (t1 - t0 < 0.02) t1 = Math.min(exitStart, t0 + 0.02);
+      segs.push({ stationId: s.stationId, t0, t1 });
     }
   }
 
