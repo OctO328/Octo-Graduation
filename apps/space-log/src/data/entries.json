@@ -1152,12 +1152,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "sav-desk",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "class",
       "personId": "saverio",
       "groupId": "g1208-am-mz",
-      "note": "沙威 · 「制造万物」课程授课（八点至十一点）",
+      "note": "沙威 · 「制造万物」课程授课（学习工作区座椅，不四处走动）",
       "images": []
     },
     {
@@ -1177,12 +1177,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "practice-l1",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-01",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 1 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 1 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1190,12 +1190,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "practice-l2",
+      "stationId": "learn-2",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-02",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 2 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 2 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1203,12 +1203,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "practice-l3",
+      "stationId": "learn-3",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-03",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 3 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 3 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1216,12 +1216,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "practice-show",
+      "stationId": "learn-4",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-04",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 4 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 4 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1234,7 +1234,7 @@
       "activity": "class",
       "personId": "c1208-mz-05",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 5 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 5 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1247,7 +1247,7 @@
       "activity": "class",
       "personId": "c1208-mz-06",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 6 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 6 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1260,7 +1260,7 @@
       "activity": "class",
       "personId": "c1208-mz-07",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 7 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 7 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1273,7 +1273,7 @@
       "activity": "class",
       "personId": "c1208-mz-08",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 8 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 8 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1281,12 +1281,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "sofa",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-09",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 9 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 9 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1294,12 +1294,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "bench-ls",
+      "stationId": "learn-2",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-10",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 10 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 10 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1307,12 +1307,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "drawer-ln",
+      "stationId": "learn-3",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-11",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 11 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 11 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1320,12 +1320,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "notice",
+      "stationId": "learn-4",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-12",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 12 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 12 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1333,12 +1333,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "showcase",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-13",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 13 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 13 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1346,12 +1346,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "shelf-printer",
+      "stationId": "learn-2",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-14",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 14 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 14 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1359,12 +1359,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "laser-cut",
+      "stationId": "learn-3",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-15",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 15 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 15 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1372,12 +1372,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "practice-l1",
+      "stationId": "learn-4",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-16",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 16 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 16 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1385,12 +1385,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "practice-l2",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-17",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 17 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 17 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1398,12 +1398,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "learn-1",
+      "stationId": "learn-2",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-18",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 18 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 18 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1411,12 +1411,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "learn-2",
+      "stationId": "learn-3",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-19",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 19 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 19 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1424,12 +1424,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "sofa",
+      "stationId": "learn-4",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-20",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 20 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 20 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1437,12 +1437,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "bench-ls",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-21",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 21 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 21 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1450,12 +1450,12 @@
       "start": "2026-12-08T08:00:00+08:00",
       "end": "2026-12-08T11:00:00+08:00",
       "roomId": "site",
-      "stationId": "learn-3",
+      "stationId": "learn-2",
       "people": 1,
       "activity": "class",
       "personId": "c1208-mz-22",
       "groupId": "g1208-am-mz",
-      "note": "制造万物课程同学 22 · 万物实验室（约 20–25 人）",
+      "note": "制造万物课程同学 22 · 只坐在学习工作区座椅（约 20–25 人）",
       "images": []
     },
     {
@@ -1620,7 +1620,7 @@
       "activity": "meeting",
       "personId": "saverio",
       "groupId": "g1208-weekly",
-      "note": "沙威 · 十六点至十八点在万物实验室学习工作区开每周例会（与另一位老师、Octo、Vecto 及三名同学）",
+      "note": "沙威 · 十六点至十八点在学习工作区座椅开周会（不四处走动）",
       "images": []
     },
     {
@@ -1633,7 +1633,7 @@
       "activity": "meeting",
       "personId": "c1208-teacher",
       "groupId": "g1208-weekly",
-      "note": "另一位老师 · 十六点至十八点在学习工作区参加每周例会",
+      "note": "另一位老师 · 十六点至十八点坐在学习工作区座椅参加周会",
       "images": []
     },
     {
@@ -1646,7 +1646,7 @@
       "activity": "meeting",
       "personId": "octo",
       "groupId": "g1208-weekly",
-      "note": "Octo · 十六点至十八点在学习工作区周会（与 Vecto、三名同学和老师）",
+      "note": "Octo · 十六点至十八点坐在学习工作区座椅周会",
       "images": []
     },
     {
@@ -1659,7 +1659,7 @@
       "activity": "meeting",
       "personId": "vecto",
       "groupId": "g1208-weekly",
-      "note": "Vecto · 十六点至十八点在学习工作区周会",
+      "note": "Vecto · 十六点至十八点坐在学习工作区座椅周会",
       "images": []
     },
     {
@@ -1667,12 +1667,12 @@
       "start": "2026-12-08T16:00:00+08:00",
       "end": "2026-12-08T18:00:00+08:00",
       "roomId": "site",
-      "stationId": "sofa",
+      "stationId": "learn-1",
       "people": 1,
       "activity": "meeting",
       "personId": "c1208-meet-1",
       "groupId": "g1208-weekly",
-      "note": "周会同学 1 · 十六点至十八点在学习工作区与 Octo、Vecto 和老师一起",
+      "note": "周会同学 · 十六点至十八点坐在学习工作区座椅",
       "images": []
     },
     {
@@ -1680,12 +1680,12 @@
       "start": "2026-12-08T16:00:00+08:00",
       "end": "2026-12-08T18:00:00+08:00",
       "roomId": "site",
-      "stationId": "notice",
+      "stationId": "learn-2",
       "people": 1,
       "activity": "meeting",
       "personId": "c1208-meet-2",
       "groupId": "g1208-weekly",
-      "note": "周会同学 2 · 十六点至十八点在学习工作区与 Octo、Vecto 和老师一起",
+      "note": "周会同学 · 十六点至十八点坐在学习工作区座椅",
       "images": []
     },
     {
@@ -1693,12 +1693,12 @@
       "start": "2026-12-08T16:00:00+08:00",
       "end": "2026-12-08T18:00:00+08:00",
       "roomId": "site",
-      "stationId": "drawer-ln",
+      "stationId": "learn-3",
       "people": 1,
       "activity": "meeting",
       "personId": "c1208-meet-3",
       "groupId": "g1208-weekly",
-      "note": "周会同学 3 · 十六点至十八点在学习工作区与 Octo、Vecto 和老师一起",
+      "note": "周会同学 · 十六点至十八点坐在学习工作区座椅",
       "images": []
     }
   ]

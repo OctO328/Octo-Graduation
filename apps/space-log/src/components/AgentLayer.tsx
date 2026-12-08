@@ -205,7 +205,7 @@ export function AgentLayer() {
   const live = new Set<string>();
   for (const a of list) {
     const stopKey = (a.stops || []).map((s) => `${s.stationId}:${s.start}:${s.end}`).join(",");
-    const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}`;
+    const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}|${a.activity || ""}`;
     live.add(key);
     if (!cache.current.has(key)) {
       cache.current.set(
@@ -219,6 +219,7 @@ export function AgentLayer() {
           total: a.total,
           stations,
           stops: a.stops?.map((s) => ({ stationId: s.stationId, start: s.start, end: s.end })),
+          activity: a.activity,
         }),
       );
     }
@@ -230,7 +231,7 @@ export function AgentLayer() {
   const placed: Placed[] = useMemo(() => {
     const raw = list.map((a) => {
       const stopKey = (a.stops || []).map((s) => `${s.stationId}:${s.start}:${s.end}`).join(",");
-      const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}`;
+      const key = `${a.id}|${a.start}|${a.end}|${stopKey}|${a.index}|${a.total}|${a.activity || ""}`;
       const knots = cache.current.get(key) || [];
       const span = Math.max(a.end - a.start, 1);
       const u = Number.isFinite(a.start) ? (t - a.start) / span : 0;

@@ -562,6 +562,8 @@ export function buildRoute(opts: {
   stations: Station[];
   /** Optional multi-stop itinerary in absolute ms; used for personId merges. */
   stops?: { stationId: string; start: number; end: number }[];
+  /** class / meeting stay seated — skip mid-stay wander errands */
+  activity?: string;
 }): Knot[] {
   const crowd = Math.max(1, opts.total | 0);
   const rng = mulberry32(hashSeed(opts.id, opts.start));
@@ -671,8 +673,10 @@ export function buildRoute(opts: {
     prevCell = spread;
   }
 
-  // Optional same/cross-room errand inside last long hold for single-stop agents
-  if (!overlapping && stops.length === 1) {
+  // Optional same/cross-room errand inside last long hold for single-stop agents.
+  // Class and meeting stay on their seats — no mid-stay wander.
+  const stayPut = opts.activity === "class" || opts.activity === "meeting";
+  if (!overlapping && stops.length === 1 && !stayPut) {
     const last = segs[0];
     const mid0 = clamp(last.t0 + (last.t1 - last.t0) * (0.35 + rng() * 0.1), last.t0 + 0.05, last.t1 - 0.15);
     const mid1 = clamp(last.t1 - (last.t1 - last.t0) * (0.18 + rng() * 0.08), mid0 + 0.06, last.t1 - 0.04);
