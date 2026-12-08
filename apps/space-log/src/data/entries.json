@@ -1157,7 +1157,19 @@
       "activity": "class",
       "personId": "saverio",
       "groupId": "g1208-am-mz",
-      "note": "沙威 · 「制造万物」课程授课",
+      "note": "沙威 · 「制造万物」课程授课（八点至十一点）",
+      "images": []
+    },
+    {
+      "id": "d1208-saverio-noon",
+      "start": "2026-12-08T11:00:00+08:00",
+      "end": "2026-12-08T13:00:00+08:00",
+      "roomId": "site",
+      "stationId": "sav-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "saverio",
+      "note": "沙威 · 课后中午仍在万物实验室工位；十三点至十六点离开",
       "images": []
     },
     {
@@ -1575,6 +1587,30 @@
       "images": []
     },
     {
+      "id": "d1208-vecto-desk",
+      "start": "2026-12-08T13:00:00+08:00",
+      "end": "2026-12-08T16:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "vecto-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "vecto",
+      "note": "Vecto · 一点起一直在体源电子实验室自己工位，四点去周会",
+      "images": []
+    },
+    {
+      "id": "d1208-octo-desk",
+      "start": "2026-12-08T13:30:00+08:00",
+      "end": "2026-12-08T16:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "octo",
+      "note": "Octo · 一点半起在体源电子实验室自己工位，四点去周会",
+      "images": []
+    },
+    {
       "id": "d1208-meet-saverio",
       "start": "2026-12-08T16:00:00+08:00",
       "end": "2026-12-08T17:30:00+08:00",
@@ -1584,7 +1620,7 @@
       "activity": "meeting",
       "personId": "saverio",
       "groupId": "g1208-weekly",
-      "note": "沙威 · 万物实验室学习工作区每周例会（7 人）",
+      "note": "沙威 · 十六点回到万物实验室学习工作区开每周例会（7 人；十三点至十六点不在）",
       "images": []
     },
     {
@@ -1610,7 +1646,7 @@
       "activity": "meeting",
       "personId": "octo",
       "groupId": "g1208-weekly",
-      "note": "Octo · 万物实验室学习工作区每周例会（7 人）",
+      "note": "Octo · 四点从工位到万物实验室学习工作区参加每周例会（7 人）",
       "images": []
     },
     {
@@ -1623,7 +1659,7 @@
       "activity": "meeting",
       "personId": "vecto",
       "groupId": "g1208-weekly",
-      "note": "Vecto · 万物实验室学习工作区每周例会（7 人）",
+      "note": "Vecto · 四点从工位到万物实验室学习工作区参加每周例会（7 人）",
       "images": []
     },
     {
