@@ -2,7 +2,7 @@
   "title": "Space Flow",
   "scope": "左侧房间与右侧房间 · 现场观察",
   "timezone": "Asia/Shanghai",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "schemaVersion": 9,
   "activityTypes": [
     {
@@ -1461,7 +1461,7 @@
     {
       "id": "d1208-c1207-a-core",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r4",
       "people": 1,
@@ -1474,7 +1474,7 @@
     {
       "id": "d1208-c1207-a-work",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r5",
       "people": 1,
@@ -1487,7 +1487,7 @@
     {
       "id": "d1208-c1207-c-core",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r4",
       "people": 1,
@@ -1500,7 +1500,7 @@
     {
       "id": "d1208-c1207-c-work",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "weld-w1",
       "people": 1,
@@ -1513,7 +1513,7 @@
     {
       "id": "d1208-c1207-black-core",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r4",
       "people": 1,
@@ -1526,7 +1526,7 @@
     {
       "id": "d1208-c1207-black-work",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r3",
       "people": 1,
@@ -1539,7 +1539,7 @@
     {
       "id": "d1208-c1207-greycap-core",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r4",
       "people": 1,
@@ -1552,7 +1552,7 @@
     {
       "id": "d1208-c1207-greycap-work",
       "start": "2026-12-08T13:30:00+08:00",
-      "end": "2026-12-08T18:00:00+08:00",
+      "end": "2026-12-08T19:30:00+08:00",
       "roomId": "workshop",
       "stationId": "practice-r2",
       "people": 1,
@@ -1699,6 +1699,67 @@
       "personId": "c1208-meet-3",
       "groupId": "g1208-weekly",
       "note": "周会同学 · 十六点至十八点坐在学习工作区座椅",
+      "images": []
+    },
+    {
+      "id": "d1208-elab-remain",
+      "start": "2026-12-08T19:30:00+08:00",
+      "end": "2026-12-08T22:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "practice-r4",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1208-elab-remain",
+      "groupId": "g1208-elab-4",
+      "note": "电子实验室四人组中留下的一位 · 十九点半后与 Octo 一起留到二十二点",
+      "images": []
+    },
+    {
+      "id": "d1208-octo-evening",
+      "start": "2026-12-08T19:30:00+08:00",
+      "end": "2026-12-08T22:00:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "octo",
+      "note": "Octo · 十九点半后与电子实验室四人组中留下的一位一起待到二十二点",
+      "images": []
+    },
+    {
+      "id": "d1208-print-boy",
+      "start": "2026-12-08T21:00:00+08:00",
+      "end": "2026-12-08T21:30:00+08:00",
+      "roomId": "site",
+      "stationId": "print-3d",
+      "people": 1,
+      "activity": "machine",
+      "personId": "c1208-print-boy",
+      "note": "万物实验室男生 · 二十一点至二十一点半在做 3D 打印",
+      "images": []
+    },
+    {
+      "id": "d1208-learn-girl-1",
+      "start": "2026-12-08T20:30:00+08:00",
+      "end": "2026-12-08T22:30:00+08:00",
+      "roomId": "site",
+      "stationId": "learn-1",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1208-learn-girl-1",
+      "note": "万物实验室女生之一 · 二十点半至二十二点半在学习工作区自习",
+      "images": []
+    },
+    {
+      "id": "d1208-learn-girl-2",
+      "start": "2026-12-08T20:30:00+08:00",
+      "end": "2026-12-08T22:30:00+08:00",
+      "roomId": "site",
+      "stationId": "learn-2",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1208-learn-girl-2",
+      "note": "万物实验室女生之二 · 二十点半至二十二点半在学习工作区自习",
       "images": []
     }
   ]
