@@ -2632,6 +2632,92 @@
       "personId": "c1201-leftover",
       "note": "遗留项目的同学 · 下午三点五十左右，Octo 在电子实验室实践工作区的桌子上发现同学遗留下来的项目 · 推断这个人大约两点半到三点半在这里 · 具体是实践工作区哪一张桌子未分开说",
       "images": []
+    },
+    {
+      "id": "d1130-left-practice",
+      "start": "2026-11-30T12:30:00+08:00",
+      "end": "2026-11-30T13:30:00+08:00",
+      "roomId": "workshop",
+      "stationId": "practice-r1",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1130-left-practice",
+      "note": "电子实验室左边实践工作区同学 · 可能十二点半左右过来，做到一点半离开，人不在了 · 一点五十拍摄时电脑和作品还放在这张桌上 · 两点十分到两点十五左右把东西拿走",
+      "images": []
+    },
+    {
+      "id": "d1130-tool-1",
+      "start": "2026-11-30T16:30:00+08:00",
+      "end": "2026-11-30T16:35:00+08:00",
+      "roomId": "workshop",
+      "stationId": "bench-rs",
+      "people": 1,
+      "activity": "other",
+      "personId": "c1130-tool-1",
+      "groupId": "g1130-tool-2",
+      "note": "工具台同学 1 · 下午四点半，两个同学从电子实验室左边门进来，在左下方工具台找工具 · 停留大约五分钟离开",
+      "images": []
+    },
+    {
+      "id": "d1130-tool-2",
+      "start": "2026-11-30T16:30:00+08:00",
+      "end": "2026-11-30T16:35:00+08:00",
+      "roomId": "workshop",
+      "stationId": "bench-rs",
+      "people": 1,
+      "activity": "other",
+      "personId": "c1130-tool-2",
+      "groupId": "g1130-tool-2",
+      "note": "工具台同学 2 · 下午四点半，两个同学从电子实验室左边门进来，在左下方工具台找工具 · 停留大约五分钟离开",
+      "images": []
+    },
+    {
+      "id": "d1130-weld-left",
+      "start": "2026-11-30T17:00:00+08:00",
+      "end": "2026-11-30T17:30:00+08:00",
+      "roomId": "workshop",
+      "stationId": "weld-w1",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1130-weld-left",
+      "note": "左侧焊接区同学 · 下午五点来到电子实验室左边的焊接区，忙自己的事情，做到五点半左右",
+      "images": []
+    },
+    {
+      "id": "d1130-right-practice",
+      "start": "2026-11-30T18:00:00+08:00",
+      "end": "2026-11-30T18:20:00+08:00",
+      "roomId": "workshop",
+      "stationId": "practice-r4",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1130-right-practice",
+      "note": "右侧实践工作区同学 · 下午六点十五拍摄，这个同学从外边进来，到电子实验室右侧实践工作区忙了一阵 · 大约六点到六点二十",
+      "images": []
+    },
+    {
+      "id": "d1130-weld-right",
+      "start": "2026-11-30T19:00:00+08:00",
+      "end": "2026-11-30T22:30:00+08:00",
+      "roomId": "workshop",
+      "stationId": "weld-e1",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1130-weld-right",
+      "note": "右侧焊接区同学 · 晚上七点左右就在电子实验室右边的焊接区做自己的事情 · 九点四十四还在 · 晚上十点远处还是这个人 · 一直待到将近十点半",
+      "images": []
+    },
+    {
+      "id": "d1130-octo-desk-girl",
+      "start": "2026-11-30T21:45:00+08:00",
+      "end": "2026-11-30T22:15:00+08:00",
+      "roomId": "workshop",
+      "stationId": "octo-desk",
+      "people": 1,
+      "activity": "prototype",
+      "personId": "c1130-octo-desk-girl",
+      "note": "女生 · 晚上十点拍摄，近处这个女生在 Octo 的工作区简单忙一些事情 · 大约九点四十五来，待到十点十五",
+      "images": []
     }
   ]
 }
